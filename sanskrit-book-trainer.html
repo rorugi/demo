@@ -106,10 +106,9 @@ input[type=text],select,textarea{font:inherit;font-size:16px;padding:10px 12px;b
 .principles li{margin-bottom:.5em}
 /* learn */
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.ltabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:8px 0;margin-bottom:10px;background:var(--bg);border-bottom:1px solid var(--line)}
-.ltabs a{flex:none}
-@media(min-width:900px){.ltabs{position:sticky;top:var(--toph,58px);z-index:5}}
-.chap{scroll-margin-top:calc(var(--toph,58px) + 70px);padding-bottom:28px;margin-bottom:28px;border-bottom:2px solid var(--line)}
+.ltabs{padding:8px 0;margin-bottom:10px;background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:var(--toph,58px);z-index:5}
+.ltabs select{width:100%;max-width:440px;font:inherit;font-weight:600;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--sur);color:var(--ink)}
+.chap{scroll-margin-top:calc(var(--toph,58px) - 2px);padding-bottom:28px;margin-bottom:28px;border-bottom:2px solid var(--line)}
 .chap .l2>h2:first-child{color:var(--red)}
 .ltools{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 14px}
 .ltools .small{max-width:70ch}
@@ -397,7 +396,7 @@ span.dv{font-size:1.4em;line-height:1}
 <!-- LEARN -->
 <section class="view band" id="v-learn"><div class="wrap">
  <h1>All chapters on one page</h1>
- <p class="mut">All 40 chapters condensed, with exam traps and memory aids, in order on one page. Jump with the chapter bar; each chapter ends with questions to test yourself.</p>
+ <p class="mut">All 40 chapters condensed, with exam traps and memory aids, in order on one page. Jump with the chapter list; each chapter ends with questions to test yourself.</p>
  <nav class="ltabs scroll" id="ltabs" aria-label="Chapters"></nav>
  <div class="ltools"><span class="small mut" id="cmhint">Colour a section or a self-test question with the circle next to it (e.g. green = know it, yellow = mostly, orange = shaky, red = repeat, blue = working on it, gray = later). The clock icon next to a colour removes it again after 1 hour … 1 year — a reminder to look at it again. To comment, select any text in the notes and click <b>Comment</b>.</span><a class="small" href="#comments">All comments and marks →</a></div>
  <article class="note" id="lnote"></article>
@@ -476,6 +475,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.7.13 Learn: the chapter bar is a dropdown (stays at the top while reading; status colour shown as a dot).
 0.7.12 About: update check is just the button; the list of changes is condensed (full list kept here).
 0.7.11 The heart in the heading is plain red, no outline.
 0.7.10 “Sanskrit, by heart” ends in a small red heart.
@@ -2644,7 +2644,7 @@ function decorateNotes(){
  applyMarks();document.querySelectorAll('#lnote [data-lid]').forEach(el=>renderCm(el.dataset.lid))}
 function applyMarks(){const now=Date.now();document.querySelectorAll('#lnote [data-hid]').forEach(w=>{const m=S.marks[w.dataset.hid];const c=mEff(m);w.dataset.c=c;const box=w.querySelector(':scope>h2>.mctl,:scope>h3>.mctl,:scope>.mctl');if(!box)return;const sel=box.querySelector('.mstat'),du=box.querySelector('.mdur');sel.dataset.c=c;
   const on=c&&m.exp;du.hidden=!c;du.classList.toggle('on',!!on);du.title=on?'Status is removed in '+leftTxt(m.exp-now)+' ('+new Date(m.exp).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})+')':'Remove this status automatically after…'});
- document.querySelectorAll('#ltabs [data-lt]').forEach(a=>{const w=document.querySelector(`#chap-${a.dataset.lt.toLowerCase()} .l2`);const c=w&&w.dataset.c;a.style.boxShadow=c?`inset 5px 0 0 ${MHEX[c]}`:''});updCmCount()}
+ document.querySelectorAll('#ltabs [data-lt]').forEach(a=>{const w=document.querySelector(`#chap-${a.dataset.lt.toLowerCase()} .l2`);const c=w&&w.dataset.c;a.textContent=(c?({red:'🔴',orange:'🟠',yellow:'🟡',blue:'🔵',gray:'⚪',green:'🟢'}[c]||'')+' ':'')+a.dataset.t});updCmCount()}
 function updCmCount(){const n=Object.values(S.comments).filter(c=>c&&!c.del).length,m=Object.values(S.marks).filter(mEff).length;const el=$('#cmcount');if(el)el.textContent=n||m?`(${n} · ${m})`:''}
 const liveCm=id=>{const c=S.comments[id];return c&&!c.del?c:null};
 function tombCm(id){const o=S.comments[id]||{};S.comments[id]={del:1,t:Date.now(),ch:o.ch,x:o.x}}
@@ -2705,13 +2705,13 @@ $('#cmlist').addEventListener('click',e=>{const g=e.target.closest('[data-goto]'
 
 function renderLearn(sub){
  if(!learnBuilt){const tabs=[['0','How to study'],...CHAPS.map(c=>[c.id,c.id+' · '+c.t])];
-  $('#ltabs').innerHTML=tabs.map(([id,t])=>`<a class="btn chip" style="text-decoration:none" href="#learn-${id.toLowerCase()}" data-lt="${id}" aria-pressed="false">${esc(t)}</a>`).join('');
+  $('#ltabs').innerHTML=`<select id="lsel" aria-label="Chapter">${tabs.map(([id,t])=>`<option value="${id}" data-lt="${id}" data-t="${esc(t)}">${esc(t)}</option>`).join('')}</select>`;
   $('#lnote').innerHTML=tabs.map(([id])=>{const qs=CQ.filter(c=>c[0]==id);return `<section class="chap" id="chap-${id.toLowerCase()}" data-ch="${id}">${mark(NOTES[id]())}${qs.length?`<h3>Check yourself</h3><div class="qa">${qs.map(c=>`<div class="qi"><details><summary>${mark(esc(c[1]))}</summary>${ans(c[2])}</details></div>`).join('')}</div><div class="row" style="margin-top:18px"><button class="pri" data-revch="${id}">Review chapter ${id} cards</button><button data-drillch="${id}">Drill chapter ${id}</button></div>`:''}</section>`}).join('');
   learnBuilt=true;decorateNotes();
-  try{lspy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const id=e.target.dataset.ch;document.querySelectorAll('#ltabs [data-lt]').forEach(a=>{const on=a.dataset.lt==id;a.setAttribute('aria-pressed',on);if(on){const t=$('#ltabs'),ar=a.getBoundingClientRect(),tr=t.getBoundingClientRect();if(ar.left<tr.left||ar.right>tr.right)t.scrollTo({left:t.scrollLeft+ar.left-tr.left-(tr.width-ar.width)/2,behavior:'smooth'})}})}},{rootMargin:'-30% 0px -65% 0px'});document.querySelectorAll('.chap').forEach(c=>lspy.observe(c))}catch(e){}}
+  try{lspy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const id=e.target.dataset.ch;const ls=$('#lsel');if(ls&&document.activeElement!==ls)ls.value=id}},{rootMargin:'-30% 0px -65% 0px'});document.querySelectorAll('.chap').forEach(c=>lspy.observe(c))}catch(e){}}
  const el=sub?document.getElementById('chap-'+sub.toLowerCase()):null;
  requestAnimationFrame(()=>{if(pendingLine)revealPending();else if(el)el.scrollIntoView();else window.scrollTo(0,0)})}
-$('#ltabs').addEventListener('click',e=>{const a=e.target.closest('[data-lt]');if(!a)return;if(location.hash.toLowerCase()=='#learn-'+a.dataset.lt.toLowerCase()){e.preventDefault();document.getElementById('chap-'+a.dataset.lt.toLowerCase())?.scrollIntoView()}});
+$('#ltabs').addEventListener('change',e=>{const v=e.target.value.toLowerCase();e.target.blur();if(location.hash.toLowerCase()=='#learn-'+v)document.getElementById('chap-'+v)?.scrollIntoView();else location.hash='#learn-'+v});
 function setTopH(){const h=document.querySelector('.top');if(h)document.documentElement.style.setProperty('--toph',h.offsetHeight+'px')}
 setTopH();window.addEventListener('resize',setTopH);
 
@@ -2947,7 +2947,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.7.12';
+const VERSION='0.7.13';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
