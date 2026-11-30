@@ -107,8 +107,8 @@ input[type=text],select,textarea{font:inherit;font-size:16px;padding:10px 12px;b
 /* learn */
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
 .ltabs{padding:8px 0;margin-bottom:10px;background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:var(--toph,58px);z-index:5}
-.ltabs{contain:inline-size}.ltabs select{display:block;box-sizing:border-box;width:100%;max-width:440px;text-overflow:ellipsis;font:inherit;font-weight:600;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--sur);color:var(--ink)}
-.chap{scroll-margin-top:calc(var(--toph,58px) - 2px);padding-bottom:28px;margin-bottom:28px;border-bottom:2px solid var(--line)}
+.lflt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:6px;font-size:12px;color:var(--mut)}.lflt label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}.lflt input{width:15px;height:15px;margin:0;accent-color:var(--ink)}.lflt i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px dashed var(--mut)}.lflt i[data-c=red]{background:#d93a2b;border:0}.lflt i[data-c=orange]{background:#d98839;border:0}.lflt i[data-c=yellow]{background:#e9b500;border:0}.lflt i[data-c=blue]{background:#2f6fdb;border:0}.lflt i[data-c=gray]{background:#8f8a86;border:0}.lflt i[data-c=green]{background:#2e9e5b;border:0}.lflt .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#lnote .fhide{display:none!important}#lnote .fpart>:not(h2):not(h3):not(.sec):not(.qa){display:none}#lnote .fpart>.qa>:not(.sec){display:none}#lfnone{margin:6px 0 0}.ltabs{contain:inline-size}.ltabs select{display:block;box-sizing:border-box;width:100%;max-width:440px;text-overflow:ellipsis;font:inherit;font-weight:600;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--sur);color:var(--ink)}
+.chap{scroll-margin-top:calc(var(--toph,58px) + 26px);padding-bottom:28px;margin-bottom:28px;border-bottom:2px solid var(--line)}
 .chap .l2>h2:first-child{color:var(--red)}
 .ltools{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 14px}
 .ltools .small{max-width:70ch}
@@ -212,7 +212,7 @@ ul.al{margin:6px 0 0;padding-left:22px}ul.al li{margin:3px 0}.ca p{margin:0 0 4p
 .svform{display:grid;gap:10px;margin-top:10px}.svform label{display:grid;gap:4px;font-size:14px;font-weight:600}.svform input{width:100%}
 .svmsg{min-height:1.4em;font-size:14px}.svmsg.bad{color:var(--bad)}.svmsg.ok{color:var(--ok)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:60;padding:16px}.modal[hidden]{display:none}
-.stgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0 18px}.stgrid div{background:var(--sur);border-radius:12px;padding:12px 14px}.stgrid b{display:block;font-size:1.45rem;line-height:1.2}.stgrid span{font-size:13px;color:var(--mut)}.stbars{display:flex;align-items:flex-end;gap:4px;height:110px;margin:8px 0 4px}.stbars div{flex:1;height:100%;display:flex;flex-direction:column-reverse;min-width:0}.stbars i{flex:none;min-height:0}.stbars i{display:block;background:var(--red);border-radius:3px 3px 0 0}.stbars i.c{background:color-mix(in srgb,var(--red) 45%,var(--bg));border-radius:0}.stlab{display:flex;gap:4px;font-size:10px;color:var(--mut)}.stlab span{flex:1;text-align:center;min-width:0;overflow:hidden}.stkey{display:flex;gap:14px;font-size:13px;color:var(--mut);align-items:center}.stkey i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--red);margin-right:5px;vertical-align:-1px}.stkey i.c{background:color-mix(in srgb,var(--red) 45%,var(--bg))}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0 18px}.stgrid div{background:var(--sur);border-radius:12px;padding:12px 14px}.stgrid b{display:block;font-size:1.45rem;line-height:1.2}.stgrid span{font-size:13px;color:var(--mut)}.stref{position:absolute;left:0;right:0;border-top:1.5px dotted var(--mut);height:0;pointer-events:none}.stref em{position:absolute;left:0;bottom:2px;font-style:normal;font-size:10px;color:var(--mut);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:0 3px;border-radius:3px}.stbars{position:relative;display:flex;align-items:flex-end;gap:4px;height:110px;margin:8px 0 4px}.stbars div{flex:1;height:100%;display:flex;flex-direction:column-reverse;min-width:0}.stbars i{flex:none;min-height:0}.stbars i{display:block;background:var(--red);border-radius:3px 3px 0 0}.stbars i.c{background:color-mix(in srgb,var(--red) 45%,var(--bg));border-radius:0}.stlab{display:flex;gap:4px;font-size:10px;color:var(--mut)}.stlab span{flex:1;text-align:center;min-width:0;overflow:hidden}.stkey{display:flex;gap:14px;font-size:13px;color:var(--mut);align-items:center}.stkey i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--red);margin-right:5px;vertical-align:-1px}.stkey i.c{background:color-mix(in srgb,var(--red) 45%,var(--bg))}
 .mbox{position:relative;background:var(--bg);color:var(--ink);border-radius:16px;max-width:620px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:24px clamp(18px,4vw,32px)}
 .mclose{position:absolute;top:10px;right:10px;width:44px;height:44px;padding:0;font-size:24px;line-height:1;background:transparent;border:0}
 .ovsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
@@ -475,6 +475,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.7.15 Statistics chart has a dotted reference line (e.g. 30 min). Learn: checkboxes under the chapter dropdown show only sections with the chosen status (none, red, orange, yellow, blue, gray, green).
 0.7.14 Fix: wide tables in Learn (e.g. Ch 31) scroll inside their own box instead of widening the page on phones, so the header and chapter dropdown stay in place.
 0.7.13 Learn: the chapter bar is a dropdown (stays at the top while reading; status colour shown as a dot).
 0.7.12 About: update check is just the button; the list of changes is condensed (full list kept here).
@@ -2645,7 +2646,12 @@ function decorateNotes(){
  applyMarks();document.querySelectorAll('#lnote [data-lid]').forEach(el=>renderCm(el.dataset.lid))}
 function applyMarks(){const now=Date.now();document.querySelectorAll('#lnote [data-hid]').forEach(w=>{const m=S.marks[w.dataset.hid];const c=mEff(m);w.dataset.c=c;const box=w.querySelector(':scope>h2>.mctl,:scope>h3>.mctl,:scope>.mctl');if(!box)return;const sel=box.querySelector('.mstat'),du=box.querySelector('.mdur');sel.dataset.c=c;
   const on=c&&m.exp;du.hidden=!c;du.classList.toggle('on',!!on);du.title=on?'Status is removed in '+leftTxt(m.exp-now)+' ('+new Date(m.exp).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})+')':'Remove this status automatically after…'});
- document.querySelectorAll('#ltabs [data-lt]').forEach(a=>{const w=document.querySelector(`#chap-${a.dataset.lt.toLowerCase()} .l2`);const c=w&&w.dataset.c;a.textContent=(c?({red:'🔴',orange:'🟠',yellow:'🟡',blue:'🔵',gray:'⚪',green:'🟢'}[c]||'')+' ':'')+a.dataset.t});updCmCount()}
+ document.querySelectorAll('#ltabs [data-lt]').forEach(a=>{const w=document.querySelector(`#chap-${a.dataset.lt.toLowerCase()} .l2`);const c=w&&w.dataset.c;a.textContent=(c?({red:'🔴',orange:'🟠',yellow:'🟡',blue:'🔵',gray:'⚪',green:'🟢'}[c]||'')+' ':'')+a.dataset.t});applyLFilter();updCmCount()}
+function applyLFilter(){const F=new Set(S.settings.lflt||[]),root=document.getElementById('lnote');if(!root)return;root.querySelectorAll('.fhide,.fpart').forEach(e=>e.classList.remove('fhide','fpart'));
+ const opts=document.querySelectorAll('#lsel option'),none=document.getElementById('lfnone');if(!F.size){opts.forEach(o=>o.hidden=false);if(none)none.hidden=true;return}
+ const eff=w=>{for(let p=w;p;p=p.parentElement.closest('[data-hid]')){if(p.dataset.c)return p.dataset.c}return 'none'};const vis=new Map();let any=false;
+ [...root.querySelectorAll('[data-hid]')].reverse().forEach(w=>{const own=F.has(eff(w)),kids=[...w.querySelectorAll('[data-hid]')],kv=kids.some(k=>vis.get(k));const show=own||kv;vis.set(w,show);if(!show)w.classList.add('fhide');else if(!own)w.classList.add('fpart')});
+ root.querySelectorAll('.chap').forEach(c=>{const u=[...c.querySelectorAll('[data-hid]')],on=u.some(w=>vis.get(w));c.classList.toggle('fhide',!on);if(on)any=true;const o=[...opts].find(o=>o.value==c.dataset.ch);if(o)o.hidden=!on});if(none)none.hidden=any}
 function updCmCount(){const n=Object.values(S.comments).filter(c=>c&&!c.del).length,m=Object.values(S.marks).filter(mEff).length;const el=$('#cmcount');if(el)el.textContent=n||m?`(${n} · ${m})`:''}
 const liveCm=id=>{const c=S.comments[id];return c&&!c.del?c:null};
 function tombCm(id){const o=S.comments[id]||{};S.comments[id]={del:1,t:Date.now(),ch:o.ch,x:o.x}}
@@ -2706,13 +2712,13 @@ $('#cmlist').addEventListener('click',e=>{const g=e.target.closest('[data-goto]'
 
 function renderLearn(sub){
  if(!learnBuilt){const tabs=[['0','How to study'],...CHAPS.map(c=>[c.id,c.id+' · '+c.t])];
-  $('#ltabs').innerHTML=`<select id="lsel" aria-label="Chapter">${tabs.map(([id,t])=>`<option value="${id}" data-lt="${id}" data-t="${esc(t)}">${esc(t)}</option>`).join('')}</select>`;
+  $('#ltabs').innerHTML=`<select id="lsel" aria-label="Chapter">${tabs.map(([id,t])=>`<option value="${id}" data-lt="${id}" data-t="${esc(t)}">${esc(t)}</option>`).join('')}</select><div class="lflt" id="lflt" role="group" aria-label="Show only sections with this status"><span>Show only:</span>${[['none','no status'],['red','red'],['orange','orange'],['yellow','yellow'],['blue','blue'],['gray','gray'],['green','green']].map(([c,l])=>`<label title="${l}"><input type="checkbox" value="${c}"${(S.settings.lflt||[]).includes(c)?' checked':''}><i data-c="${c}"></i><span class="sr">${l}</span></label>`).join('')}</div><p class="small mut" id="lfnone" hidden>No section has this status.</p>`;
   $('#lnote').innerHTML=tabs.map(([id])=>{const qs=CQ.filter(c=>c[0]==id);return `<section class="chap" id="chap-${id.toLowerCase()}" data-ch="${id}">${mark(NOTES[id]())}${qs.length?`<h3>Check yourself</h3><div class="qa">${qs.map(c=>`<div class="qi"><details><summary>${mark(esc(c[1]))}</summary>${ans(c[2])}</details></div>`).join('')}</div><div class="row" style="margin-top:18px"><button class="pri" data-revch="${id}">Review chapter ${id} cards</button><button data-drillch="${id}">Drill chapter ${id}</button></div>`:''}</section>`}).join('');
   learnBuilt=true;decorateNotes();document.querySelectorAll('#lnote table').forEach(t=>{if(t.closest('.tscroll'))return;const w=document.createElement('div');w.className='tscroll';t.replaceWith(w);w.appendChild(t)});
   try{lspy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const id=e.target.dataset.ch;const ls=$('#lsel');if(ls&&document.activeElement!==ls)ls.value=id}},{rootMargin:'-30% 0px -65% 0px'});document.querySelectorAll('.chap').forEach(c=>lspy.observe(c))}catch(e){}}
  const el=sub?document.getElementById('chap-'+sub.toLowerCase()):null;
  requestAnimationFrame(()=>{if(pendingLine)revealPending();else if(el)el.scrollIntoView();else window.scrollTo(0,0)})}
-$('#ltabs').addEventListener('change',e=>{const v=e.target.value.toLowerCase();e.target.blur();if(location.hash.toLowerCase()=='#learn-'+v)document.getElementById('chap-'+v)?.scrollIntoView();else location.hash='#learn-'+v});
+$('#ltabs').addEventListener('change',e=>{if(e.target.type=='checkbox'){S.settings.lflt=[...document.querySelectorAll('#lflt input:checked')].map(i=>i.value);save();applyLFilter();return}const v=e.target.value.toLowerCase();e.target.blur();if(location.hash.toLowerCase()=='#learn-'+v)document.getElementById('chap-'+v)?.scrollIntoView();else location.hash='#learn-'+v});
 function setTopH(){const h=document.querySelector('.top');if(h)document.documentElement.style.setProperty('--toph',h.offsetHeight+'px')}
 setTopH();window.addEventListener('resize',setTopH);
 
@@ -2950,7 +2956,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.7.14';
+const VERSION='0.7.15';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
@@ -2997,7 +3003,7 @@ function renderStats(){window.__timeTick&&window.__timeTick();if(!S.time||!S.tim
   <div><b>${revT}</b><span>cards reviewed today</span></div><div><b>${rev}</b><span>reviews in total</span></div>
   <div><b>${seen}</b><span>of ${CARDS.length} cards started</span></div><div><b>${nl}</b><span>of ${NUGS.length} nuggets learned</span></div></div>
   <h3 style="margin:0">Last 14 days</h3><div class="stkey"><span><i></i>learning</span><span><i class="c"></i>of which flashcards</span></div>
-  <div class="stbars" role="img" aria-label="Minutes per day, last 14 days">${days.map(k=>{const [l,c]=D[k]||[0,0];return `<div title="${k}: ${fmtDur(l)} learning, ${fmtDur(c)} flashcards"><i class="c" style="height:${c/max*100}%"></i><i style="height:${Math.max(0,l-c)/max*100}%"></i></div>`}).join('')}</div>
+  <div class="stbars" role="img" aria-label="Minutes per day, last 14 days">${(()=>{const ref=[60,120,300,600,900,1200,1800,2700,3600,5400,7200,10800,14400,21600].reduce((a,b)=>Math.abs(b-max/2)<Math.abs(a-max/2)?b:a);return `<span class="stref" style="bottom:${ref/max*100}%"><em>${ref>=3600?ref/3600+' h':ref/60+' min'}</em></span>`})()}${days.map(k=>{const [l,c]=D[k]||[0,0];return `<div title="${k}: ${fmtDur(l)} learning, ${fmtDur(c)} flashcards"><i class="c" style="height:${c/max*100}%"></i><i style="height:${Math.max(0,l-c)/max*100}%"></i></div>`}).join('')}</div>
   <div class="stlab">${days.map(k=>`<span>${+k.slice(-2)}</span>`).join('')}</div>`}
 {const m=$('#stats');const close=()=>{m.hidden=true};
  $('#statbtn').onclick=()=>{$('#menu').hidden=true;$('#menubtn').setAttribute('aria-expanded','false');renderStats();m.hidden=false;$('#statx').focus()};
