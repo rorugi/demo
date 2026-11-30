@@ -8,7 +8,7 @@
   "display": "standalone",
   "orientation": "any",
   "background_color": "#ffffff",
-  "theme_color": "#b8261a",
+  "theme_color": "#c2460a",
   "icons": [
     { "src": "sanskrit-trainer-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "sanskrit-trainer-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
