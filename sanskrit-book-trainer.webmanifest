@@ -1,0 +1,17 @@
+{
+  "id": "./sanskrit-book-trainer.html",
+  "name": "Sanskrit Book Trainer",
+  "short_name": "Sanskrit",
+  "description": "Learn a 40-chapter Sanskrit course by heart: notes, FSRS reviews, drills and mock exams.",
+  "start_url": "./sanskrit-book-trainer.html#today",
+  "scope": "./sanskrit-book-trainer",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#b8261a",
+  "icons": [
+    { "src": "sanskrit-trainer-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "sanskrit-trainer-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "sanskrit-trainer-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
