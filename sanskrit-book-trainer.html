@@ -107,7 +107,7 @@ input[type=text],select,textarea{font:inherit;font-size:16px;padding:10px 12px;b
 /* learn */
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
 .ltabs{padding:8px 0;margin-bottom:10px;background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:var(--toph,58px);z-index:5}
-.ltabs select{width:100%;max-width:440px;font:inherit;font-weight:600;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--sur);color:var(--ink)}
+.ltabs{contain:inline-size}.ltabs select{display:block;box-sizing:border-box;width:100%;max-width:440px;text-overflow:ellipsis;font:inherit;font-weight:600;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--sur);color:var(--ink)}
 .chap{scroll-margin-top:calc(var(--toph,58px) - 2px);padding-bottom:28px;margin-bottom:28px;border-bottom:2px solid var(--line)}
 .chap .l2>h2:first-child{color:var(--red)}
 .ltools{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 14px}
@@ -475,6 +475,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.7.14 Fix: wide tables in Learn (e.g. Ch 31) scroll inside their own box instead of widening the page on phones, so the header and chapter dropdown stay in place.
 0.7.13 Learn: the chapter bar is a dropdown (stays at the top while reading; status colour shown as a dot).
 0.7.12 About: update check is just the button; the list of changes is condensed (full list kept here).
 0.7.11 The heart in the heading is plain red, no outline.
@@ -2707,7 +2708,7 @@ function renderLearn(sub){
  if(!learnBuilt){const tabs=[['0','How to study'],...CHAPS.map(c=>[c.id,c.id+' · '+c.t])];
   $('#ltabs').innerHTML=`<select id="lsel" aria-label="Chapter">${tabs.map(([id,t])=>`<option value="${id}" data-lt="${id}" data-t="${esc(t)}">${esc(t)}</option>`).join('')}</select>`;
   $('#lnote').innerHTML=tabs.map(([id])=>{const qs=CQ.filter(c=>c[0]==id);return `<section class="chap" id="chap-${id.toLowerCase()}" data-ch="${id}">${mark(NOTES[id]())}${qs.length?`<h3>Check yourself</h3><div class="qa">${qs.map(c=>`<div class="qi"><details><summary>${mark(esc(c[1]))}</summary>${ans(c[2])}</details></div>`).join('')}</div><div class="row" style="margin-top:18px"><button class="pri" data-revch="${id}">Review chapter ${id} cards</button><button data-drillch="${id}">Drill chapter ${id}</button></div>`:''}</section>`}).join('');
-  learnBuilt=true;decorateNotes();
+  learnBuilt=true;decorateNotes();document.querySelectorAll('#lnote table').forEach(t=>{if(t.closest('.tscroll'))return;const w=document.createElement('div');w.className='tscroll';t.replaceWith(w);w.appendChild(t)});
   try{lspy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const id=e.target.dataset.ch;const ls=$('#lsel');if(ls&&document.activeElement!==ls)ls.value=id}},{rootMargin:'-30% 0px -65% 0px'});document.querySelectorAll('.chap').forEach(c=>lspy.observe(c))}catch(e){}}
  const el=sub?document.getElementById('chap-'+sub.toLowerCase()):null;
  requestAnimationFrame(()=>{if(pendingLine)revealPending();else if(el)el.scrollIntoView();else window.scrollTo(0,0)})}
@@ -2857,6 +2858,8 @@ function finishExam(){clearInterval(exTimer);if(!ex)return;delete S.exCur;const 
 /* ================= REFERENCE ================= */
 let rcur='letters';
 const RT=[['letters','Letters'],['signs','Vowel signs & conjuncts'],['sounds','Sound grid'],['verbs','Verb tables'],['cases','Cases'],['nouns','Noun tables'],['grades','Vowel grades & classes'],['ptc','Participles etc.'],['sandhi','Sandhi'],['nouns2','ī/ū & consonant stems'],['ath','Impf, potential, athematic'],['pron','Pronouns'],['verbs2','Future, middle, perfect …'],['verbs3','Desiderative, aorist …'],['nouns3','s/nt/i/u/ṛ/n-stems'],['vocab','Vocabulary'],['conv','Converter']];
+const wrapTables=root=>root.querySelectorAll('table').forEach(t=>{if(t.closest('.tscroll'))return;const w=document.createElement('div');w.className='tscroll';t.replaceWith(w);w.appendChild(t)});
+try{new MutationObserver(()=>{const r=document.getElementById('rbody');if(r&&r.querySelector('table:not(.tscroll table)'))wrapTables(r)}).observe(document.getElementById('rbody'),{childList:true,subtree:true})}catch(e){}
 function renderRef(){
  $('#rtabs').innerHTML=RT.map(([k,t])=>`<button class="chip" data-rt="${k}" aria-pressed="${k==rcur}">${t}</button>`).join('');
  const b=$('#rbody');
@@ -2947,7 +2950,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.7.13';
+const VERSION='0.7.14';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
