@@ -107,7 +107,7 @@ input[type=text],select,textarea{font:inherit;font-size:16px;padding:10px 12px;b
 /* learn */
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
 .ltabs{padding:8px 0;margin-bottom:10px;background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:var(--toph,58px);z-index:5}
-.lflt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin-top:6px;font-size:12px;color:var(--mut)}.lflt label{display:inline-flex;cursor:pointer}.lflt input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border-radius:5px;border:2px solid var(--fc,var(--mut));background:transparent;cursor:pointer;display:grid;place-items:center}.lflt input[value=none]{border-style:dashed;--fc:var(--mut)}.lflt input[value=red]{--fc:#d93a2b}.lflt input[value=orange]{--fc:#d98839}.lflt input[value=yellow]{--fc:#e9b500}.lflt input[value=blue]{--fc:#2f6fdb}.lflt input[value=gray]{--fc:#8f8a86}.lflt input[value=green]{--fc:#2e9e5b}.lflt input:checked{background:var(--fc);border-style:solid}.lflt input[value=none]:checked{background:transparent;border-style:dashed}.lflt input[value=none]:checked::after{border-color:var(--ink)!important}.lflt input:checked::after{content:'';width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) translateY(-1px)}.lflt .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#lnote .fhide{display:none!important}#lnote .fpart>:not(h2):not(h3):not(.sec):not(.qa){display:none}#lnote .fpart>.qa>:not(.sec){display:none}#lfnone{margin:6px 0 0}.ltabs{contain:inline-size}.ltabs select{display:block;box-sizing:border-box;width:100%;max-width:440px;text-overflow:ellipsis;font:inherit;font-weight:600;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--sur);color:var(--ink)}
+.recent{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 14px}.rchip{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:999px;background:var(--sur);overflow:hidden}.rchip button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;min-height:34px;padding:4px 4px 4px 12px;cursor:pointer;box-shadow:none}.rchip button[data-rpin]{padding:4px 10px 4px 4px;color:var(--mut);font-weight:400}.rchip.pin button[data-rpin]{color:var(--yel)}.rchip button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}.rclr{border:0;background:none;color:var(--mut);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;min-height:0;padding:4px;box-shadow:none}.lflt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin-top:6px;font-size:12px;color:var(--mut)}.lflt label{display:inline-flex;cursor:pointer}.lflt input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border-radius:5px;border:2px solid var(--fc,var(--mut));background:transparent;cursor:pointer;display:grid;place-items:center}.lflt input[value=none]{border-style:dashed;--fc:var(--mut)}.lflt input[value=red]{--fc:#d93a2b}.lflt input[value=orange]{--fc:#d98839}.lflt input[value=yellow]{--fc:#e9b500}.lflt input[value=blue]{--fc:#2f6fdb}.lflt input[value=gray]{--fc:#8f8a86}.lflt input[value=green]{--fc:#2e9e5b}.lflt input:checked{background:var(--fc);border-style:solid}.lflt input[value=none]:checked{background:transparent;border-style:dashed}.lflt input[value=none]:checked::after{border-color:var(--ink)!important}.lflt input:checked::after{content:'';width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) translateY(-1px)}.lflt .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#lnote .fhide{display:none!important}#lnote .fpart>:not(h2):not(h3):not(.sec):not(.qa){display:none}#lnote .fpart>.qa>:not(.sec){display:none}#lfnone{margin:6px 0 0}.ltabs{contain:inline-size}.ltabs select{display:block;box-sizing:border-box;width:100%;max-width:440px;text-overflow:ellipsis;font:inherit;font-weight:600;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--sur);color:var(--ink)}
 .chap{scroll-margin-top:calc(var(--toph,58px) + 26px);padding-bottom:28px;margin-bottom:28px;border-bottom:2px solid var(--line)}
 .chap .l2>h2:first-child{color:var(--red)}
 .ltools{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 14px}
@@ -475,6 +475,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.7.20 Search remembers the last 8 terms you actually used (Enter, opening a result, a 2.5 s pause, example chips, search links); star keeps a term; stored and synced with progress.
 0.7.19 “What are stops?” card lists all 25 stops in a table by place and kind.
 0.7.18 Conjunct examples on the gaṇeśa and conjunct-formation cards show IAST next to the Devanāgarī.
 0.7.17 n → ṇ card: each example names the blocking sound (e.g. kṛntati: n before t).
@@ -2114,6 +2115,7 @@ function mergeProgress(x,quiet){if(!x||typeof x!='object'||typeof x.cards!='obje
  let added=0,updated=0;for(const [id,c] of Object.entries(x.cards)){if(!CARD[id]||!c||typeof c.due!='number')continue;const m=S.cards[id];if(!m){S.cards[id]=c;added++}else if((c.last||0)>(m.last||0)){S.cards[id]=c;updated++}}
  for(const [d,l] of Object.entries(x.log||{})){const m=S.log[d]||(S.log[d]={});for(const k of ['r','n','ok','d'])m[k]=Math.max(m[k]||0,+l[k]||0)}
  for(const e of (x.exams||[])){if(!e||!e.t)continue;const m=S.exams.find(y=>y.t==e.t);if(!m)S.exams.push(e);else if(!m.items&&e.items)m.items=e.items}pruneExams();examsDirty=true;
+ if(Array.isArray(x.recent)){const M=new Map();for(const r of [...x.recent,...(S.recent||[])]){if(!r||typeof r.q!='string'||!r.q.trim()||r.q.length>60)continue;const k=rkey(r.q),m=M.get(k);if(!m||(+r.t||0)>(+m.t||0))M.set(k,{q:r.q,t:+r.t||0,...(r.pin?{pin:true}:{})})}S.recent=[...M.values()].sort((a,b)=>b.t-a.t);pruneRecent()}
  for(const k of ['marks','comments'])for(const [id,v] of Object.entries(x[k]||{})){if(!v||typeof v!='object')continue;const m=S[k][id];if(!m||(v.t||0)>(m.t||0))S[k][id]=v}
  for(const [t,d] of Object.entries(x.drill||{})){if(!S.drill[t]||(d.t||0)>(S.drill[t].t||0))S.drill[t]=d}
  if(x.time&&x.time.d){S.time=S.time||{d:{}};for(const [k,v] of Object.entries(x.time.d)){const m=S.time.d[k]||(S.time.d[k]=[0,0]);if(Array.isArray(v)){m[0]=Math.max(m[0],+v[0]||0);m[1]=Math.max(m[1],+v[1]||0)}}}
@@ -2960,7 +2962,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.7.19';
+const VERSION='0.7.20';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
@@ -3248,10 +3250,17 @@ function termHTML(t,open){const h=t.sk?`<span class="dv">${dev(t.n)}</span> <i c
  <div class="srm small"><span class="srtag">Grammar term</span> <a href="#learn-${t.ch}">Ch ${t.ch}</a>${t.a.length?` · <span class="mut">also: ${esc(t.a.filter(a=>/[a-z]/i.test(a)).slice(0,4).join(', '))}</span>`:''}</div>
  ${t.rel?`<div class="small" style="margin-top:6px">See also: ${t.rel.map(r=>`<button type="button" class="chip" data-sq="${esc(r)}">${esc(r)}</button>`).join(' ')}</div>`:''}
  ${t.tb?`<details class="srx"${open?' open':''}><summary>Sandhi table</summary>${TFN[t.tb]()}</details>`:''}</article>`}
-let sqLast='';
+let sqLast='',sqT=0;
+const rkey=q=>fold(String(q).trim().toLowerCase());
+function addRecent(q){q=String(q||'').trim();if(q.length<2||q.length>60)return;if(!searchWords(q).length&&!searchTerms(q).length)return;const L=S.recent=S.recent||[],k=rkey(q),i=L.findIndex(x=>rkey(x.q)==k);
+ if(i==0&&L[0].q==q&&Date.now()-L[0].t<6e4)return;const o=i>=0?L.splice(i,1)[0]:{q};o.q=q;o.t=Date.now();L.unshift(o);pruneRecent();save()}
+function pruneRecent(){const L=S.recent||[];let n=0,p=0;S.recent=L.filter(x=>x&&x.q&&(x.pin?++p<=8:++n<=8))}
+function recentHTML(){const L=(S.recent||[]).slice().sort((a,b)=>(!!b.pin-!!a.pin)||b.t-a.t);if(!L.length)return '';
+ return `<div class="recent"><span class="small mut">Recent</span>${L.map(x=>`<span class="rchip${x.pin?' pin':''}"><button type="button" data-sq="${esc(x.q)}">${esc(x.q)}</button><button type="button" data-rpin="${esc(x.q)}" aria-pressed="${!!x.pin}" aria-label="${x.pin?'Unpin':'Keep'} ${esc(x.q)}" title="${x.pin?'Unpin':'Keep in the list'}">${x.pin?'★':'☆'}</button></span>`).join('')}${L.some(x=>!x.pin)?`<button type="button" class="rclr" id="rclr">clear</button>`:''}</div>`}
 function renderSearch(focus){const i=$('#sq');if(focus!==false)setTimeout(()=>i.focus(),30);doSearch(i.value)}
 function doSearch(q){sqLast=q;if(/^#search/i.test(location.hash)){const nh=q.trim()?'#search='+encodeURIComponent(q.trim()).replace(/%20/g,'+'):'#search';if(location.hash!=nh)try{history.replaceState(null,'',nh)}catch(e){}}const R=searchWords(q),RT=searchTerms(q),box=$('#sres');
- if(!q.trim()){box.innerHTML=`<p class="mut">Search all ${(SIX=SIX||buildSearch()).length} words of Ch 1–40 and every form the app knows (declensions, conjugations, participles, absolutives). Grammar terms are included too (visarga, vowel sandhi, bahuvrīhi, locative …). Type IAST, plain Latin without diacritics, Velthuis, devanāgarī or English. Try: ${['devena','gacchanti','gatvā','अश्वः','sena','horse','√kṛ','visarga','vowel sandhi'].map(x=>`<button type="button" class="chip" data-sq="${esc(x)}">${esc(x)}</button>`).join(' ')}</p>`;return}
+ clearTimeout(sqT);if(q.trim())sqT=setTimeout(()=>{if($('#sq').value==q&&/^#search/i.test(location.hash))addRecent(q)},2500);
+ if(!q.trim()){box.innerHTML=recentHTML()+`<p class="mut">Search all ${(SIX=SIX||buildSearch()).length} words of Ch 1–40 and every form the app knows (declensions, conjugations, participles, absolutives). Grammar terms are included too (visarga, vowel sandhi, bahuvrīhi, locative …). Type IAST, plain Latin without diacritics, Velthuis, devanāgarī or English. Try: ${['devena','gacchanti','gatvā','अश्वः','sena','horse','√kṛ','visarga','vowel sandhi'].map(x=>`<button type="button" class="chip" data-sq="${esc(x)}">${esc(x)}</button>`).join(' ')}</p>`;return}
  if(!R.length&&!RT.length){box.innerHTML=`<p class="mut">No word or term found for “${esc(q)}”.</p>`;return}const TT=RT.filter(x=>x.sc>=40||!R.length||(R[0]&&R[0].sc<50)).map(x=>x.t);
  const wFirst=R.length&&(R[0].sc>=92?!(RT[0]&&RT[0].sc>=115):!(RT[0]&&RT[0].sc>=104));box.innerHTML=`<p class="small mut">${TT.length?`${TT.length} term${TT.length==1?'':'s'}${R.length?' · ':''}`:''}${R.length?`${R.length==60?'First 60':R.length} word${R.length==1?'':'s'}`:''}</p>`+(wFirst?'':TT.map((t,i)=>termHTML(t,i==0&&TT.length==1)).join(''))+R.map(({e,hit},i)=>{const v=e.v,hf=hit?fold(skey(hit.f)):'';const has=(e.vt&&e.vt.length)||e.gs||e.pr||e.extra.length;const open=!!hit&&i<3;
   return `<article class="sr"><div class="srh"><span class="dv">${DV(vshow(v))}</span> <i class="tr">${esc(vshow(v))}</i>${v.root?` <span class="mut">· ${DT(v.f)}</span>`:''}</div>
@@ -3259,7 +3268,11 @@ function doSearch(q){sqLast=q;if(/^#search/i.test(location.hash)){const nh=q.tri
   <div class="srm small"><span class="srtag">${esc(e.tag)}</span>${e.ch?` <a href="#learn-${e.ch}">Ch ${e.ch}</a>`:''}${hit?` · <b>${DT(hit.f)}</b> = ${esc(uniq(hit.l||[]).join(', '))}`:''}${e.note?` · ${esc(e.note)}`:''}</div>
   ${has?`<details class="srx"${open?' open':''}><summary>${e.kind=='verb'?'Conjugation & forms':e.kind=='pron'?'All forms':'Declension'}</summary>${srTable(e,hf)}</details>`:''}</article>`}).join('')+(wFirst?TT.map(t=>termHTML(t,false)).join(''):'')}
 {let t;document.addEventListener('input',e=>{if(e.target.id!='sq')return;clearTimeout(t);t=setTimeout(()=>doSearch(e.target.value),120)});
- document.addEventListener('click',e=>{const b=e.target.closest('[data-sq]');if(b){$('#sq').value=b.dataset.sq;doSearch(b.dataset.sq);$('#sq').focus()}});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-sq]');if(b){$('#sq').value=b.dataset.sq;addRecent(b.dataset.sq);doSearch(b.dataset.sq);$('#sq').focus();return}
+  const p=e.target.closest('[data-rpin]');if(p){const x=(S.recent||[]).find(x=>x.q==p.dataset.rpin);if(x){x.pin=!x.pin;if(!x.pin)delete x.pin;pruneRecent();save();doSearch($('#sq').value)}return}
+  if(e.target.closest('#rclr')){S.recent=(S.recent||[]).filter(x=>x.pin);save();doSearch($('#sq').value);return}
+  if(e.target.closest('#sres .sr'))addRecent($('#sq').value)});
+ document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='sq'){addRecent(e.target.value);e.target.blur()}});
  document.addEventListener('keydown',e=>{if(e.key=='/'&&!e.target.matches('input,textarea,select,[contenteditable]')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();location.hash='search';setTimeout(()=>$('#sq').focus(),40)}})}
 
 function route(){const h=(location.hash||'#today').slice(1).toLowerCase();let v=h.split(/[-=\/]/)[0];if(!['today','overview','learn','review','drill','exam','ref','comments','search','settings'].includes(v))v='today';
@@ -3275,7 +3288,7 @@ function route(){const h=(location.hash||'#today').slice(1).toLowerCase();let v=
  if(v=='drill')renderDrill(false);
  if(v=='exam'&&!ex)renderExamHome();
  if(v=='ref')renderRef();
- if(v=='search'){const m=(location.hash||'').match(/^#search[=\/](.*)$/i);let q=null;if(m){try{q=decodeURIComponent(m[1].replace(/\+/g,' '))}catch(e){q=m[1]}}if(q!=null)$('#sq').value=q;renderSearch(q?false:undefined)}
+ if(v=='search'){const m=(location.hash||'').match(/^#search[=\/](.*)$/i);let q=null;if(m){try{q=decodeURIComponent(m[1].replace(/\+/g,' '))}catch(e){q=m[1]}}if(q!=null)$('#sq').value=q;renderSearch(q?false:undefined);if(q)addRecent(q)}
  updNav();updCmCount();if(v!='learn')window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 // make Velthuis keypad work in converter (no .card/form ancestor)
