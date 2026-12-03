@@ -475,6 +475,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.9 Card answers show the meaning after every verb root that had none (first mention per card).
 0.8.8 Sandhi questions (consonant, visarga, vowel, between words) and the matching flashcards now explain the rule behind the answer.
 0.8.7 Verb cards (present/imperfect paradigms, active/middle/perfect/imperative endings) show a person × number table like the noun cards.
 0.8.6 Mock exam: checkboxes for question types (verbs, nouns & adjectives, pronouns, other) and for verb classes I–X; the paper is limited to the ticked types, and verb questions to verbs of the ticked classes.
@@ -617,7 +618,10 @@ const lcpOf=a=>{a=a.flatMap(x=>String(x).split(/ \/ |\//));if(!a.length)return '
 function PC(f,pre,mode){const alts=String(f).split(/ \/ |\//);const sp=x=>{if(typeof mode=='string'&&mode!='v'){const e=mode.split('|').find(e=>x.endsWith(e)&&x.length>e.length);if(e)return [x.slice(0,-e.length),e];return [x,'']}if(mode=='v'){const e=VEND.find(e=>x.endsWith(e)&&x.length>e.length+1);if(e)return [x.slice(0,-e.length),e]}if(pre&&pre.length>=2&&x.startsWith(pre)&&x!=pre)return [pre,x.slice(pre.length)];return [x,'']};
  return `<span class="dv">${alts.map(x=>DV(x)).join(' / ')}</span><i class="tr tl">${alts.map(x=>{const [a,b]=sp(x);return esc(a)+(b?`<b class="end">${esc(b)}</b>`:'')}).join(' / ')}</i>`}
 const mark=s=>s.replace(/⟨([^⟩]+)⟩/g,(m,w)=>DT(w)).replace(/⟪([^⟫]+)⟫/g,(m,w)=>D(w));
-const ans=a=>{const CS=/^((?:NOM|VOC|ACC|INS|DAT|ABL|GEN|LOC)(?:\/(?:NOM|VOC|ACC|INS|DAT|ABL|GEN|LOC))*)( |$)/;const out=[];let li=[],tb=[];
+let RGL=null;
+const glossRoots=a=>{a=String(a);if(a.indexOf('⟨√')<0)return a;if(!RGL){RGL={};VOC.forEach(v=>{if(v.root&&!RGL[v.sa])RGL[v.sa]=String(v.en).replace(/^to /,'').replace(/; to /g,'; ').replace(/\s*\([^)]*\)/g,'')})}const seen=new Set();
+ return a.replace(/⟨√([^⟩\s]+)⟩(?!\s*[“(])/g,(m,r)=>{const g=RGL[r];if(!g||seen.has(r))return m;seen.add(r);return m+' “'+g+'”'})};
+const ans=a=>{a=glossRoots(a);const CS=/^((?:NOM|VOC|ACC|INS|DAT|ABL|GEN|LOC)(?:\/(?:NOM|VOC|ACC|INS|DAT|ABL|GEN|LOC))*)( |$)/;const out=[];let li=[],tb=[];
  const fl=()=>{if(li.length>1&&li.every(x=>CS.test(x))){const R=[];li.forEach(x=>{const m=x.match(CS),f=x.slice(m[0].length);m[1].split('/').forEach(c=>R.push([c,f]))});
    out.push(`<table class="cgrid cg1"><tbody>${R.map((r,i)=>{let h='';if(!i||R[i-1][1]!=r[1]){let j=i+1;while(j<R.length&&R[j][1]==r[1])j++;h=`<td${j-i>1?` rowspan="${j-i}"`:''}>${mark(r[1])}</td>`}return `<tr><th><span class="csab">${r[0]}</span></th>${h}</tr>`}).join('')}</tbody></table>`);li=[]}
   if(li.length){out.push(`<ul class="al">${li.map(x=>`<li>${mark(x).replace(CS,'<span class="csab">$1</span> ')}</li>`).join('')}</ul>`);li=[]}
@@ -3361,7 +3365,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.8';
+const VERSION='0.8.9';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
