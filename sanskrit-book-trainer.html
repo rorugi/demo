@@ -475,6 +475,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.8 Sandhi questions (consonant, visarga, vowel, between words) and the matching flashcards now explain the rule behind the answer.
 0.8.7 Verb cards (present/imperfect paradigms, active/middle/perfect/imperative endings) show a person × number table like the noun cards.
 0.8.6 Mock exam: checkboxes for question types (verbs, nouns & adjectives, pronouns, other) and for verb classes I–X; the paper is limited to the ticked types, and verb questions to verbs of the ticked classes.
 0.8.5 Start page subtitle: “Your personal Sanskrit trainer.”
@@ -831,6 +832,44 @@ function sCons(f,i){ // f: final consonant, i: initial sound ('' = end of senten
  if(VLS.includes(i)){if(f=='t'&&(i=='c'||i=='ch'))return ['c',i];if(f=='t'&&(i=='ṭ'||i=='ṭh'))return ['ṭ',i];return [f,i]}
  if(VDS.includes(i)){const g=G[f];if(f=='t'&&(i=='j'||i=='jh'))return ['j',i];if(f=='t'&&(i=='ḍ'||i=='ḍh'))return ['ḍ',i];return [g,i]}
  return [f,i]}
+function whyCons(f,i){const G={k:'g',ṭ:'ḍ',t:'d',p:'b'},N={k:'ṅ',ṭ:'ṇ',t:'n',p:'m'},A={g:'gh',ḍ:'ḍh',d:'dh',b:'bh'};
+ if(f=='m')return i==''||isV(i)?'Final -m stays m before a vowel or a pause.':'Final -m becomes anusvāra ṃ before any consonant.';
+ if(f=='ṅ')return 'Final -ṅ does not change.';
+ if(f=='n'){if(i==''||isV(i))return 'Final -n stays before a vowel or a pause.';
+  if(i=='c'||i=='ch')return 'Before a voiceless palatal (c, ch) a ś is inserted and the n becomes anusvāra: -n c- → -ṃś c-.';
+  if(i=='ṭ'||i=='ṭh')return 'Before a voiceless retroflex (ṭ, ṭh) a ṣ is inserted and the n becomes anusvāra: -n ṭ- → -ṃṣ ṭ-.';
+  if(i=='t'||i=='th')return 'Before a voiceless dental (t, th) an s is inserted and the n becomes anusvāra: -n t- → -ṃs t-.';
+  if(i=='j'||i=='jh')return 'The n moves to the place of the next sound: before palatal j it becomes palatal ñ.';
+  if(i=='ḍ'||i=='ḍh')return 'The n moves to the place of the next sound: before retroflex ḍ it becomes retroflex ṇ.';
+  if(i=='l')return 'Before l- the n becomes a nasalised l.';
+  if(i=='ś')return '-n + ś- → -ñ ś-: the n becomes palatal; the ś may also turn into ch.';
+  return 'Final -n stays before this sound.'}
+ if(i=='')return 'Nothing follows, so the final stop stays as it is.';
+ if(isV(i)||['y','v','r'].includes(i))return `A voiceless stop becomes voiced before any voiced sound (vowels, y, v, r, voiced stops): ${f} → ${G[f]}.`;
+ if(['n','m'].includes(i))return `Before a nasal the stop becomes the nasal of its own class: ${f} → ${N[f]}.`;
+ if(i=='h')return `h is voiced, so the stop becomes voiced (${f} → ${G[f]}); the h- then turns into the matching aspirate: -${G[f]} ${A[G[f]]}-.`;
+ if(i=='l')return f=='t'?'Before l- the t is fully assimilated: -t l- → -l l-.':`A voiceless stop becomes voiced before voiced l: ${f} → ${G[f]}.`;
+ if(i=='ś')return f=='t'?'-t + ś- → -c ch-: the t becomes palatal like the ś, and the ś becomes ch.':`No change: ${f} and ś are both voiceless.`;
+ if(VLS.includes(i)){if(f=='t'&&(i=='c'||i=='ch'))return 'Before a palatal the t becomes palatal too: -t c- → -c c-.';if(f=='t'&&(i=='ṭ'||i=='ṭh'))return 'Before a retroflex the t becomes retroflex too: -t ṭ- → -ṭ ṭ-.';return 'No change: both sounds are voiceless.'}
+ if(VDS.includes(i)){if(f=='t'&&(i=='j'||i=='jh'))return 'The t becomes voiced and palatal like the next sound: -t j- → -j j-.';if(f=='t'&&(i=='ḍ'||i=='ḍh'))return 'The t becomes voiced and retroflex like the next sound: -t ḍ- → -ḍ ḍ-.';return `A voiceless stop becomes voiced before a voiced stop: ${f} → ${G[f]}.`}
+ if(['s','ṣ'].includes(i))return 'No change: the stop and the sibilant are both voiceless.';
+ return 'No change before this sound.'}
+function whyVis(v,i,orig){if(i=='')return 'Before a pause the visarga stays.';
+ if(VLS.includes(i)||['ś','ṣ','s'].includes(i)){if(i=='c'||i=='ch')return 'Before c/ch the visarga becomes ś, the sibilant of the palatal class.';if(i=='ṭ'||i=='ṭh')return 'Before ṭ/ṭh the visarga becomes ṣ, the sibilant of the retroflex class.';if(i=='t'||i=='th')return 'Before t/th the visarga becomes s, the sibilant of the dental class.';return 'Before k, kh, p, ph and the sibilants the visarga stays.'}
+ if(orig=='r'||!['a','ā'].includes(v)){if(i=='r')return 'Two r cannot meet: the -r is dropped and a short vowel before it is lengthened.';return orig=='r'?'An original -r comes back before any voiced sound.':'After a vowel other than a/ā, -ḥ becomes -r before any voiced sound.'}
+ if(v=='ā')return '-āḥ loses its visarga before any voiced sound.';
+ if(i=='a')return '-aḥ + a- → -o, and the a- is dropped; the gap is marked by the avagraha ’.';
+ if(isV(i))return '-aḥ before a vowel other than a- loses its visarga; the two vowels stay apart.';
+ return '-aḥ becomes -o before a voiced consonant.'}
+function whyVow(f,i){const sh=x=>({ā:'a',ī:'i',ū:'u',ṝ:'ṛ'})[x]||x;const F=sh(f),I=sh(i);
+ if(F=='a'){if(I=='a')return 'Similar vowels merge into the long one: a/ā + a/ā → ā.';if(I=='i')return 'a/ā + i/ī → e, the guṇa of i.';if(I=='u')return 'a/ā + u/ū → o, the guṇa of u.';if(I=='ṛ')return 'a/ā + ṛ → ar, the guṇa of ṛ.';if(i=='e'||i=='ai')return 'a/ā + e/ai → ai (vṛddhi).';if(i=='o'||i=='au')return 'a/ā + o/au → au (vṛddhi).'}
+ if(F=='i')return I=='i'?'Similar vowels merge into the long one: i/ī + i/ī → ī.':'i/ī before a different vowel becomes the semivowel y.';
+ if(F=='u')return I=='u'?'Similar vowels merge into the long one: u/ū + u/ū → ū.':'u/ū before a different vowel becomes the semivowel v.';
+ if(F=='ṛ')return I=='ṛ'?'Similar vowels merge into the long one: ṛ + ṛ → ṝ.':'ṛ before a different vowel becomes r.';
+ if(f=='e'||f=='o')return i=='a'?`-${f} + a- → -${f}, and the a- is dropped; the gap is marked by the avagraha ’.`:`-${f} before a vowel other than a- becomes -a; the two vowels stay apart.`;
+ if(f=='ai')return '-ai before a vowel becomes -ā; the two vowels stay apart.';
+ if(f=='au')return '-au before a vowel becomes -āv.';
+ return ''}
 const sConsTxt=(f,i)=>{const [a,b]=sCons(f,i);return i==''?'-'+a+' (end)':'-'+a+' '+b+'-'};
 /* --- visarga sandhi (Ch 13) --- */
 function sVis(v,i,orig){ // v: vowel before ḥ ('a','ā' or other), i: initial ('' = end), orig: 'r' if original -r
@@ -1956,18 +1995,18 @@ COMPS.forEach(([p,m,c,s])=>{CARDS.push({id:'cmp:'+p,ch:'9',deck:'Comparison',kin
 CABS.forEach(([r,a])=>CARDS.push({id:'cab:'+r,ch:'10',deck:'Compound absolutives',kind:'type',front:`<div class="prompt big">Absolutive of ${DT(rootShow(r))}</div>`,ans:[a],back:()=>`<div class="a">${DT(a)}</div><div class="mut">-tya after a short vowel, else -ya</div>`,q:'Type the form'}));
 
 /* cards: Chapters 11–20 */
-CS11.forEach(([f,i])=>{const r=sCons(f,i);const a=i==''?r[0]:r[0]+' '+r[1];CARDS.push({id:'cs:'+f+'+'+(i||'end'),ch:'11',deck:'Consonant sandhi',kind:'type',front:`<div class="prompt big">Final <b>-${f}</b> ${i?`+ next word in <b>${i}-</b>`:'at the end of a sentence'}</div>`,ans:[a,a.replace(' ',''),r[0]+(i&&r[1]!=i?' '+r[1]:'')],back:()=>`<div class="a">${esc(i?'-'+r[0]+' '+r[1]+'-':'-'+r[0])}</div>`,q:'Type the result (final + initial)'})});
-SW11.forEach(([a,b],k)=>{const f=a.slice(-1);const i=isV(b)?b[0]:(b.length>1&&b[1]=='h'?b.slice(0,2):b[0]);const [F,I]=sCons(f,i);const res=a.slice(0,-1)+F+' '+(I!=i?I.split('/')[0]+b.slice(i.length):b);CARDS.push({id:'sw:'+k,ch:'11',deck:'Consonant sandhi',kind:'type',front:`<div class="prompt big">Apply sandhi: ${DT(a)} + ${DT(b)}</div>`,ans:[res,res.replace(' ','')],back:()=>`<div class="a">${DT(res)}</div><div class="mut">written: ${esc(res.replace(/ (?=[^ ]*$)/,/[ṃḥ]$/.test(res.split(' ')[0])?' ':''))}</div>`,q:'Type both words with sandhi applied'})});
+CS11.forEach(([f,i])=>{const r=sCons(f,i);const a=i==''?r[0]:r[0]+' '+r[1];CARDS.push({id:'cs:'+f+'+'+(i||'end'),ch:'11',deck:'Consonant sandhi',kind:'type',front:`<div class="prompt big">Final <b>-${f}</b> ${i?`+ next word in <b>${i}-</b>`:'at the end of a sentence'}</div>`,ans:[a,a.replace(' ',''),r[0]+(i&&r[1]!=i?' '+r[1]:'')],back:()=>`<div class="a">${esc(i?'-'+r[0]+' '+r[1]+'-':'-'+r[0])}</div><div class="mut small">${esc(whyCons(f,i))}</div>`,q:'Type the result (final + initial)'})});
+SW11.forEach(([a,b],k)=>{const f=a.slice(-1);const i=isV(b)?b[0]:(b.length>1&&b[1]=='h'?b.slice(0,2):b[0]);const [F,I]=sCons(f,i);const res=a.slice(0,-1)+F+' '+(I!=i?I.split('/')[0]+b.slice(i.length):b);CARDS.push({id:'sw:'+k,ch:'11',deck:'Consonant sandhi',kind:'type',front:`<div class="prompt big">Apply sandhi: ${DT(a)} + ${DT(b)}</div>`,ans:[res,res.replace(' ','')],back:()=>`<div class="a">${DT(res)}</div><div class="mut">written: ${esc(res.replace(/ (?=[^ ]*$)/,/[ṃḥ]$/.test(res.split(' ')[0])?' ':''))}</div><div class="mut small">${esc(whyCons(f,i))}</div>`,q:'Type both words with sandhi applied'})});
 [0,1,2].forEach(p=>[0,1,2].forEach(n=>{CARDS.push({id:'ie:'+p+n,ch:'12',deck:'Imperfect & potential',kind:'type',front:`<div class="prompt big">Imperfect of ${DT('√bhṛ')}:<br><b>${PERS[p]} person ${NUMF[n]}</b></div>`,ans:[impfForm('abhara',p,n)],say:dev(impfForm('abhara',p,n)),back:()=>`<div class="a">${DT(impfForm('abhara',p,n))}</div>`,q:'Type the form'});
  CARDS.push({id:'pe:'+p+n,ch:'12',deck:'Imperfect & potential',kind:'type',front:`<div class="prompt big">Potential of ${DT('√bhṛ')}:<br><b>${PERS[p]} person ${NUMF[n]}</b></div>`,ans:[potForm('bhara',p,n)],say:dev(potForm('bhara',p,n)),back:()=>`<div class="a">${DT(potForm('bhara',p,n))}</div>`,q:'Type the form'})}));
 AUG12.forEach(([b,f,w],k)=>CARDS.push({id:'aug:'+k,ch:'12',deck:'Imperfect & potential',kind:'type',front:`<div class="prompt big">3rd sg imperfect of ${DT(b.startsWith('√')||b.includes('√')?b:b)}</div>`,ans:[f],back:()=>`<div class="a">${DT(f)}</div><div class="mut">${esc(w)}</div>`,q:'Type the form'}));
 for(let c=0;c<8;c++)for(let n=0;n<3;n++){const f=declX('nadī','ī','f',c,n);CARDS.push({id:'dī:'+c+n,ch:'13',deck:'ī- and ū-stems',kind:'type',front:`<div class="prompt big">${DT('nadī-')} (f.)<br><b>${CASES[c]} ${NUMF[n]}</b></div>`,ans:[f],say:dev(f),back:()=>`<div class="a">${DT(f)}</div><div class="mut">ā-stem: ${esc(decl('senā','f',c,n))}</div>`,q:'Type the form'})}
 [['dhī','rī',[[0,0],[2,0],[3,0],[4,0],[6,2]]],['camū','ū',[[0,0],[1,0],[3,0],[0,2],[2,2]]],['bhū','rū',[[0,0],[2,0],[3,0]]]].forEach(([s,k,L])=>L.forEach(([c,n])=>{const f=declX(s,k,'f',c,n);CARDS.push({id:'dx:'+s+c+n,ch:'13',deck:'ī- and ū-stems',kind:'type',front:`<div class="prompt big">${DT(s+'-')} (f.)<br><b>${CASES[c]} ${NUMF[n]}</b></div>`,ans:f.split(' / ').concat([f]),back:()=>`<div class="a">${f.split(' / ').map(DT).join(' / ')}</div>`,q:'Type the form (one is enough)'})}));
-VS13.forEach(([v,i,o],k)=>{const r=sVis(v,i,o);CARDS.push({id:'vs13:'+k,ch:'13',deck:'Visarga sandhi',kind:'type',front:`<div class="prompt big"><b>-${o?v+'r':v+'ḥ'}</b>${o?' (original r)':''} ${i?`+ <b>${i}-</b>`:'at the end'}</div>`,ans:[r,r.replace('’',"'"),r.replace(' ','')],back:()=>`<div class="a">-${esc(r)}${i&&!r.endsWith(i)&&!r.endsWith('’')?'':''}</div>`,q:'Type the result'})});
+VS13.forEach(([v,i,o],k)=>{const r=sVis(v,i,o);CARDS.push({id:'vs13:'+k,ch:'13',deck:'Visarga sandhi',kind:'type',front:`<div class="prompt big"><b>-${o?v+'r':v+'ḥ'}</b>${o?' (original r)':''} ${i?`+ <b>${i}-</b>`:'at the end'}</div>`,ans:[r,r.replace('’',"'"),r.replace(' ','')],back:()=>`<div class="a">-${esc(r)}</div><div class="mut small">${esc(whyVis(v,i,o))}</div>`,q:'Type the result'})});
 CMP14.forEach(([c,m,t,w])=>CARDS.push({id:'cp:'+c,ch:'14',deck:'Compounds',kind:'self',front:`<div class="word">${DV(c)}</div><p style="text-align:center" class="mut">${esc(c)} · “${esc(m)}”</p>`,back:()=>`<div class="a">${esc(t)}</div><div class="mut">${esc(w)}</div>`,q:'Which type of compound?'}));
 for(let c=0;c<8;c++)for(let n=0;n<3;n++){const f=consForm('marut','m',c,n);CARDS.push({id:'mr:'+c+n,ch:'15',deck:'Consonant stems',kind:'type',front:`<div class="prompt big">${DT('marut-')} (m.)<br><b>${CASES[c]} ${NUMF[n]}</b></div>`,ans:[f],say:dev(f),back:()=>`<div class="a">${DT(f)}</div>`,q:'Type the form'})}
 [['vāc','f',[[0,0],[3,0],[3,2],[7,2],[6,2]]],['jagat','n',[[0,0],[0,1],[0,2],[3,2]]],['āpad','f',[[0,0],[3,2],[7,2]]],['diś','f',[[0,0],[3,2],[7,2]]]].forEach(([s,g,L])=>L.forEach(([c,n])=>{const f=consForm(s,g,c,n);CARDS.push({id:'cx:'+s+c+n,ch:s=='diś'?'16':'15',deck:'Consonant stems',kind:'type',front:`<div class="prompt big">${DT(s+'-')} (${g}.)<br><b>${CASES[c]} ${NUMF[n]}</b></div>`,ans:[f],back:()=>`<div class="a">${DT(f)}</div>`,q:'Type the form'})}));
-VW16.forEach(([f,i])=>{const r=sVow(f,i);CARDS.push({id:'vw:'+f+i,ch:'16',deck:'Vowel sandhi',kind:'type',front:`<div class="prompt big">Final <b>-${f}</b> + next word in <b>${i}-</b></div>`,ans:[r,r.replace('’',"'"),r.replace(' ','')],back:()=>`<div class="a">${esc(r)}</div>`,q:'Type the result'})});
+VW16.forEach(([f,i])=>{const r=sVow(f,i);CARDS.push({id:'vw:'+f+i,ch:'16',deck:'Vowel sandhi',kind:'type',front:`<div class="prompt big">Final <b>-${f}</b> + next word in <b>${i}-</b></div>`,ans:[r,r.replace('’',"'"),r.replace(' ','')],back:()=>`<div class="a">${esc(r)}</div><div class="mut small">${esc(whyVow(f,i))}</div>`,q:'Type the result'})});
 DER17.forEach(([w,b,how,m])=>CARDS.push({id:'dr:'+w,ch:'17',deck:'Noun formation',kind:'self',front:`<div class="word">${DV(w)}</div><p style="text-align:center" class="mut">${esc(w)} · “${esc(m)}”</p>`,back:()=>`<div class="a">${DT(b)}</div><div class="mut">${esc(how)}</div>`,q:'Built from what, and how?'}));
 ATHCL.forEach(([c,h,e])=>CARDS.push({id:'acl:'+c,ch:'18',deck:'Athematic verbs',kind:'self',front:`<div class="prompt big">How does Class <b>${c}</b> form its present stem?</div>`,back:()=>`<div class="a" style="font-size:18px">${esc(h)}</div><div class="mut">${mark(e)}</div>`,q:'Answer, then check'}));
 const ATHV18=['i','hu','āp','vṛ (V)','rudh','tan','vṛ (IX)'];
@@ -2230,20 +2269,20 @@ Object.assign(GEN,{
  t10_sandhi:{ch:'10',l:'Preverb sandhi',f(){const [q,a,w,d]=pick(PVS);return mc('10','t10_sandhi',`<p class="prompt"><b>${q.split(' + ').map(DT).join(' + ')}</b> →</p>`,DT(a),d.map(DT),w)}},
  t10_abs:{ch:'10',l:'Compound absolutives',f(){const [r,a]=pick(CABS);return {ch:'10',topic:'t10_abs',kind:'type',prompt:`<p class="prompt">Absolutive of ${DT(rootShow(r))}:</p>`,ans:[a],why:'Compound verbs: -tya after a short final vowel, otherwise -ya.'}}},
  t10_mc:{ch:'10',l:'Preverb facts',f(){return bank('10','t10_mc')}},
- t11_sandhi:{ch:'11',l:'Consonant sandhi',f(){const [f,i]=pick(CS11.filter(x=>x[1]));const r=sConsTxt(f,i);const ds=uniq(shuffle(SINI.map(x=>x[1]).filter(x=>x&&x!=i)).map(j=>{const [a]=sCons(f,j);return '-'+a+' '+i+'-'}).concat(['-'+f+' '+i+'-'])).filter(x=>x!=r);return mc('11','t11_sandhi',`<p class="prompt">Final <b>-${f}</b> + next word in <b>${i}-</b>:</p>`,r,ds,'')}},
- t11_word:{ch:'11',l:'Sandhi between words',f(){const k=rnd(SW11.length);const c=CARDS.find(x=>x.id=='sw:'+k);return {ch:'11',topic:'t11_word',kind:'type',prompt:c.front.replace('prompt big','prompt'),ans:c.ans,why:''}}},
+ t11_sandhi:{ch:'11',l:'Consonant sandhi',f(){const [f,i]=pick(CS11.filter(x=>x[1]));const r=sConsTxt(f,i);const ds=uniq(shuffle(SINI.map(x=>x[1]).filter(x=>x&&x!=i)).map(j=>{const [a]=sCons(f,j);return '-'+a+' '+i+'-'}).concat(['-'+f+' '+i+'-'])).filter(x=>x!=r);return mc('11','t11_sandhi',`<p class="prompt">Final <b>-${f}</b> + next word in <b>${i}-</b>:</p>`,r,ds,whyCons(f,i))}},
+ t11_word:{ch:'11',l:'Sandhi between words',f(){const k=rnd(SW11.length);const c=CARDS.find(x=>x.id=='sw:'+k);const [wa,wb]=SW11[k],wi=isV(wb)?wb[0]:(wb.length>1&&wb[1]=='h'?wb.slice(0,2):wb[0]);return {ch:'11',topic:'t11_word',kind:'type',prompt:c.front.replace('prompt big','prompt'),ans:c.ans,why:whyCons(wa.slice(-1),wi)}}},
  t11_mc:{ch:'11',l:'Sandhi facts',f(){return bank('11','t11_mc')}},
  t12_form:{ch:'12',l:'Imperfect & potential',f(){const v=pick(VOC.filter(x=>x.root&&/ati$/.test(x.f)&&/^(I|IV|VI|X)( irreg\.)?$/.test(x.cls)&&impfStem(x)));const st=v.f.slice(0,-2),ist=impfStem(v);const p=rnd(3),n=rnd(3),t=rnd(2);const a=t?impfForm(ist,p,n):potForm(st,p,n);return {ch:'12',topic:'t12_form',kind:'type',prompt:`<p class="prompt">${DT(rootShow(v.sa))} <span class="mut">(${esc(v.cls)}, ${esc(v.f)})</span><br><b>${t?'Imperfect':'Potential'}</b>, ${PERS[p]} ${NUMF[n]}:</p>`,ans:[a],why:t?`augment ⟨${ist.slice(0,-1)}-⟩ + ⟨-${IMPF_E[n][p]}⟩`:`⟨${st.slice(0,-1)}-⟩ + ⟨-${POT_E[n][p]}⟩`}}},
  t12_id:{ch:'12',l:'Identify impf/pot',f(){const v=pick(VOC.filter(x=>x.root&&/ati$/.test(x.f)&&/^(I|IV|VI|X)( irreg\.)?$/.test(x.cls)&&impfStem(x)));const st=v.f.slice(0,-2),ist=impfStem(v);const p=rnd(3),n=rnd(3),t=rnd(3);const f=t==0?form({st},p,n):t==1?impfForm(ist,p,n):potForm(st,p,n);const lab=(t,p,n)=>['present','imperfect','potential'][t]+', '+PERS[p]+' '+NUMS[n];const ds=[];let g=0;while(ds.length<3&&g++<50){const a=rnd(3),b=rnd(3),c=rnd(3);const l=lab(a,b,c);const ff=a==0?form({st},b,c):a==1?impfForm(ist,b,c):potForm(st,b,c);if(ff!=f&&!ds.includes(l))ds.push(l)}return mc('12','t12_id',`<p class="prompt">What is ${DT(f)} <span class="mut">(${DT('√'+v.sa)})</span>?</p>`,lab(t,p,n),ds,'')}},
  t12_mc:{ch:'12',l:'Impf/pot facts',f(){return bank('12','t12_mc')}},
  t13_decl:{ch:'13',l:'ī-/ū-stem forms',f(){const N=pick(VOC.filter(v=>['ī','ū','rī','rū'].includes(v.dk)));const c=rnd(8),n=rnd(3);const f=declX(N.sa,N.dk,'f',c,n);return {ch:'13',topic:'t13_decl',kind:'type',prompt:`<p class="prompt">${DT(N.sa+'-')} (f.) “${esc(N.en)}”<br><b>${CASES[c]} ${NUMF[n]}</b>:</p>`,ans:f.split(' / ').concat([f]),why:`${{ī:'regular ī-stem like ⟨nadī⟩',ū:'ū-stem like ⟨camū⟩',rī:'root ī-stem like ⟨dhī⟩ (ī → iy before vowels)',rū:'root ū-stem like ⟨bhū⟩ (ū → uv before vowels)'}[N.dk]}`}}},
- t13_vis:{ch:'13',l:'Visarga sandhi',f(){const [v,i,o]=pick(VS13.filter(x=>x[1]));const r=sVis(v,i,o);const ds=uniq(['a','ā','i'].flatMap(w=>[sVis(w,i,''),sVis(w,i,'r')]).concat([v+'ḥ '+i,v+'s '+i,'o '+i,v+' '+i])).filter(x=>x!=r);return mc('13','t13_vis',`<p class="prompt"><b>-${o?v+'r':v+'ḥ'}</b>${o?' (original r)':''} + next word in <b>${i}-</b>:</p>`,'-'+r,ds.map(x=>'-'+x),'')}},
+ t13_vis:{ch:'13',l:'Visarga sandhi',f(){const [v,i,o]=pick(VS13.filter(x=>x[1]));const r=sVis(v,i,o);const ds=uniq(['a','ā','i'].flatMap(w=>[sVis(w,i,''),sVis(w,i,'r')]).concat([v+'ḥ '+i,v+'s '+i,'o '+i,v+' '+i])).filter(x=>x!=r);return mc('13','t13_vis',`<p class="prompt"><b>-${o?v+'r':v+'ḥ'}</b>${o?' (original r)':''} + next word in <b>${i}-</b>:</p>`,'-'+r,ds.map(x=>'-'+x),whyVis(v,i,o))}},
  t13_mc:{ch:'13',l:'ī/ū-stem & visarga facts',f(){return bank('13','t13_mc')}},
  t14_type:{ch:'14',l:'Compound types',f(){const [c,m,t,w]=pick(CMP14);const all=['karmadhāraya','tatpuruṣa','bahuvrīhi','dvandva','āmreḍita','avyayībhāva','tatpuruṣa (aluksamāsa)'];return mc('14','t14_type',`<p class="prompt">Type of compound: ${DT(c)} “${esc(m)}”</p>`,t,all.filter(x=>x!=t&&!(t.startsWith('tatpuruṣa')&&x.startsWith('tatpuruṣa'))),w)}},
  t14_mc:{ch:'14',l:'Compound facts',f(){return bank('14','t14_mc')}},
  t15_decl:{ch:'15',l:'Consonant-stem forms',f(){const N=pick(VOC.filter(v=>v.dk=='c'));const g=N.g.startsWith('n')?'n':N.g.startsWith('f')?'f':'m';const c=rnd(8),n=rnd(3);const f=consForm(N.sa,g,c,n);return {ch:'15',topic:'t15_decl',kind:'type',prompt:`<p class="prompt">${DT(N.sa+'-')} (${g}.) “${esc(N.en)}”<br><b>${CASES[c]} ${NUMF[n]}</b>:</p>`,ans:[f],why:'stem-final consonant: unchanged before vowels, voiced before voiced consonants, voiceless before voiceless and at the end; palatals → velars'}}},
  t15_mc:{ch:'15',l:'Consonant-stem facts',f(){return bank('15','t15_mc')}},
- t16_vow:{ch:'16',l:'Vowel sandhi',f(){const [f,i]=pick(VW16);const r=sVow(f,i);const ds=uniq(['a','i','u','e','ai','o','au','ṛ'].map(x=>sVow(x,i)).concat([f+' '+i,sVow(f,'a'),sVow(f,'u')])).filter(x=>x!=r);return mc('16','t16_vow',`<p class="prompt">Final <b>-${f}</b> + next word in <b>${i}-</b>:</p>`,r,ds,'')}},
+ t16_vow:{ch:'16',l:'Vowel sandhi',f(){const [f,i]=pick(VW16);const r=sVow(f,i);const ds=uniq(['a','i','u','e','ai','o','au','ṛ'].map(x=>sVow(x,i)).concat([f+' '+i,sVow(f,'a'),sVow(f,'u')])).filter(x=>x!=r);return mc('16','t16_vow',`<p class="prompt">Final <b>-${f}</b> + next word in <b>${i}-</b>:</p>`,r,ds,whyVow(f,i))}},
  t16_mc:{ch:'16',l:'Vowel sandhi facts',f(){return bank('16','t16_mc')}},
  t17_der:{ch:'17',l:'Noun formation',f(){const [w,b,how,m]=pick(DER17);const ds=uniq(DER17.map(x=>x[2]).filter(x=>x!=how));return mc('17','t17_der',`<p class="prompt">${DT(w)} “${esc(m)}” (from ${DT(b)}) is formed with…</p>`,how,ds,'')}},
  t17_mc:{ch:'17',l:'Noun formation facts',f(){return bank('17','t17_mc')}},
@@ -3322,7 +3361,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.7';
+const VERSION='0.8.8';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
