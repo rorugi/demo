@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einführung in die Indologie – Prüfungsvorbereitung</title>
+<style>
+:root{
+  --bg:#f5f0e6; --panel:#fffdf8; --panel2:#efe7d8; --ink:#25211b; --mute:#6d6558; --line:#d9cfbc;
+  --acc:#c2460a;--band:#c2460a;--yel:#e9a300; --acc2:#2f3f6e; --ok:#2c6a4b; --mid:#a67812; --bad:#9a3030; --okbg:#e2f0e7; --midbg:#f6ecd0; --badbg:#f5e0dc;
+  --serif:Cambria,"Noto Serif","Charis SIL","Times New Roman",serif;
+  --sans:"Segoe UI",system-ui,-apple-system,"Noto Sans",Roboto,Arial,sans-serif;
+}
+[data-theme=dark]{
+  --bg:#171512; --panel:#211e1a; --panel2:#2b2721; --ink:#ebe4d6; --mute:#a69d8c; --line:#3d372e;
+  --acc:#d98839;--band:#5e130b;--yel:#ffc94a; --acc2:#9fb0e6; --ok:#6fc296; --mid:#dcb04a; --bad:#e58a80; --okbg:#1e3329; --midbg:#3a311a; --badbg:#3d2320;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.2;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:600}
+h2{font-size:1.5rem} h3{font-size:1.15rem} h4{font-size:1rem}
+h5{font:600 .72rem/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--acc);margin:1.1em 0 .35em}
+p{margin:.4em 0} ul{margin:.3em 0;padding-left:1.2em} li{margin:.22em 0}
+small{color:var(--mute);font-size:.84em;display:inline-block;line-height:1.4}
+em{font-family:var(--serif);font-size:1.04em}
+a{color:var(--acc2)}
+button{font:inherit;color:inherit;cursor:pointer}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:.75rem;padding:.5rem 1rem}
+.brand{font:600 1.08rem var(--serif);white-space:nowrap;border:0;background:none;padding:.35rem .5rem;margin-left:-.5rem;border-radius:6px;color:var(--ink)}
+.brand:hover,.brand.on{background:var(--panel2)}
+.brand span{color:var(--acc)}
+nav{display:flex;gap:.15rem;overflow-x:auto;flex:1;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{border:0;background:none;padding:.45rem .7rem;border-radius:6px;white-space:nowrap;color:var(--mute);font-size:.93rem}
+nav button:hover{background:var(--panel2);color:var(--ink)}
+nav button.on{background:var(--acc);color:#fff}
+[data-theme=dark] nav button.on{color:#1d1613}
+.menuwrap{position:relative;margin-left:auto}
+.burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:42px;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.burger span{display:block;height:2px;border-radius:2px;background:var(--ink)}
+.burger[aria-expanded=true]{background:var(--panel2)}
+.menu{position:absolute;right:0;top:calc(100% + 8px);width:min(280px,calc(100vw - 2rem));background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.5rem;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:40;max-height:calc(100dvh - 80px);overflow-y:auto}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:.6rem .75rem;border-radius:8px;font-weight:600;font-size:.97rem;color:var(--ink)}
+.menu button:hover{background:var(--panel2)}
+.menu #mnav button.on{background:var(--acc);color:#fff}[data-theme=dark] .menu #mnav button.on{color:#1d1613}
+.menu #theme{border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:.35rem;font-weight:500;color:var(--mute)}
+main{max-width:1080px;margin:0 auto;padding:1.5rem 1rem 5rem}
+.lead{color:var(--mute);max-width:62ch}
+.grid{display:grid;gap:1rem}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem 1.15rem}
+.card.flat{background:var(--panel2);border-color:transparent}
+.kicker{font:600 .72rem var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.big{font:600 2rem/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:.45rem .85rem}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+[data-theme=dark] .btn.pri{color:#1b1206}
+.btn.sm{padding:.25rem .6rem;font-size:.88rem}
+.pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:.25rem .75rem;font-size:.9rem}
+.pill.on{background:var(--acc2);border-color:var(--acc2);color:var(--bg)}
+.chip{display:inline-block;font:600 .72rem var(--sans);padding:.12rem .5rem;border-radius:4px;background:var(--panel2);color:var(--mute);letter-spacing:.03em}
+.chip.A{background:#e3ebf7;color:#2f3f6e}.chip.B{background:#f3e6d3;color:#8a4a12}.chip.C{background:#eadff0;color:#5b3572}
+[data-theme=dark] .chip.A{background:#26304d;color:#b9c6ef}[data-theme=dark] .chip.B{background:#3d2d18;color:#e9b77c}[data-theme=dark] .chip.C{background:#35263f;color:#d3b3e6}
+.meter{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.meter .s2{background:var(--ok)}.meter .s1{background:var(--mid)}.meter .s0{background:var(--bad)}
+section.view{display:none} section.view.on{display:block}
+.sect{margin-top:2rem}
+details.card{padding:0}
+details.card>summary{padding:.8rem 1.15rem;cursor:pointer;font:600 1.05rem var(--serif);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+details.card>summary::after{content:"+";color:var(--mute);font-family:var(--sans)}
+details.card[open]>summary::after{content:"–"}
+details.card>div{padding:0 1.15rem 1rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+td.sub{padding-left:1.6rem;color:var(--mute)}
+.tw{overflow-x:auto}
+.hide{background:var(--panel2);color:transparent;border-radius:4px;cursor:pointer;user-select:none;transition:.15s}
+.hide *{visibility:hidden}
+.hide:hover{outline:1px dashed var(--acc)}
+.hero{background:var(--band);color:#fff7f2;margin:-1.5rem calc(50% - 50vw) 0;padding:clamp(1.6rem,4vw,3.2rem) max(1rem,calc(50vw - 524px))}
+.hin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1.2rem,4vw,3rem);align-items:center}
+.hero h1{color:#fff;font-size:clamp(1.8rem,4.2vw,2.8rem)}.hero .kicker{color:#ffd9cc}.hero p{color:#ffe9e0;max-width:46ch}
+.today{background:var(--bg);color:var(--ink);border-radius:14px;padding:1.2rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.today .k{font:700 clamp(1.8rem,4.5vw,2.6rem)/1 var(--serif);font-variant-numeric:tabular-nums}.today .k span{font-size:1rem;color:var(--mute);font-weight:500}
+.today .l{font-size:.8rem;color:var(--mute);margin:.25rem 0 .4rem}
+.today .act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.5rem}
+.hero .btn.pri{background:var(--yel);border-color:var(--yel);color:#1d1613}
+@media (max-width:860px){.hin{grid-template-columns:minmax(0,1fr)}}
+/* Zeitband */
+.band{position:relative;margin:.2rem 0;height:26px}
+.band b{position:absolute;top:2px;height:22px;border-radius:4px;font:500 .74rem/22px var(--sans);padding:0 .4rem;white-space:nowrap;overflow:visible;color:#fff}
+.band b.out{color:var(--ink);background:none!important;padding-left:0}
+.axis{position:relative;height:22px;border-top:1px solid var(--line);margin-top:.4rem;font-size:.72rem;color:var(--mute)}
+.axis span{position:absolute;top:3px;transform:translateX(-50%)}
+.axis span::before{content:"";position:absolute;left:50%;top:-4px;height:4px;border-left:1px solid var(--line)}
+/* Fragen */
+.qa{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:.85rem 1rem;margin:.6rem 0}
+.qa.s0{border-left-color:var(--bad)}.qa.s1{border-left-color:var(--mid)}.qa.s2{border-left-color:var(--ok)}
+.qa .f{font:500 1.06rem/1.4 var(--serif);margin:.35rem 0 .5rem}
+.qa textarea,.sim textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:.94rem;padding:.5rem .6rem;resize:vertical}
+.ans{background:var(--panel2);border-radius:8px;padding:.6rem .9rem;margin:.6rem 0}
+.ans h5:first-child{margin-top:.2em}
+.ref{font:500 .78rem var(--sans);color:var(--acc2);border:1px solid var(--line);border-radius:4px;padding:.08rem .45rem;white-space:nowrap;cursor:help}
+.src{font-size:.86rem;color:var(--mute);border-top:1px solid var(--line);margin-top:.7rem;padding-top:.45rem}
+.rate{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.rate button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:.3rem .65rem;font-size:.88rem}
+.rate .r0.on{background:var(--badbg);border-color:var(--bad)}.rate .r1.on{background:var(--midbg);border-color:var(--mid)}.rate .r2.on{background:var(--okbg);border-color:var(--ok)}
+.toolbar{position:sticky;top:57px;z-index:10;background:var(--bg);padding:.6rem 0;border-bottom:1px solid var(--line);margin-bottom:.6rem}
+input[type=search],input[type=number],select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.35rem .55rem}
+/* Karten */
+.flash{max-width:560px;margin:1.2rem auto;perspective:1200px}
+.flash .inner{position:relative;min-height:230px;cursor:pointer}
+.flash .face{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.5rem;min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 2px 0 var(--line)}
+.flash .term{font:600 1.7rem/1.25 var(--serif)}
+.flash .mean{font-size:1.1rem;margin-top:.9rem;color:var(--acc2)}
+.nb{display:inline-block;min-width:1.25rem;padding:0 .35rem;margin-left:.35rem;border-radius:99px;background:var(--mid);color:#1d1613;font:700 .72rem/1.25rem var(--sans);text-align:center}
+.fcw #revstage{max-width:680px;margin:0 auto}
+.done{text-align:center;padding:1.8rem 1rem}.done .big{font-size:3rem;color:var(--acc)}
+.cont{border-top:1px solid var(--line);margin-top:1.1rem;padding-top:1rem}
+.progress{height:6px;background:var(--panel2);border-radius:4px;margin-bottom:.8rem;overflow:hidden}.progress i{display:block;height:100%;background:var(--mid);transition:width .4s}
+.fcard{padding:1.2rem 1.4rem 1.5rem;border-radius:14px}
+.fq{font:600 clamp(1.6rem,5vw,2.3rem)/1.25 var(--serif);text-align:center;margin:1.6rem 0 1.4rem}.fq.rv{font-size:1.25rem;font-weight:500}
+.fa{border-top:1px dashed var(--line);margin-top:1rem;padding-top:1rem;text-align:center;font-size:1.2rem;color:var(--acc2);font-weight:600}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin-top:1.1rem}
+.grades button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.5rem .3rem;font-weight:600;font-size:.95rem}
+.grades button small{display:block;font-weight:400;font-size:.76rem}
+.grades .g0{border-color:var(--bad)}.grades .g2{border-color:var(--ok);background:var(--okbg)}.grades button:hover{border-color:var(--ink)}
+.kbd{text-align:center;font-size:.78rem;color:var(--mute);margin-top:.7rem}
+@media (max-width:600px){.grades{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Quiz */
+.opt{display:flex;gap:.6rem;align-items:flex-start;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.55rem .75rem;margin:.4rem 0;cursor:pointer}
+.opt input{margin-top:.3rem}
+.opt.right{background:var(--okbg);border-color:var(--ok)}.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.note{border-left:4px solid var(--acc);background:var(--panel2);padding:.6rem .9rem;border-radius:0 8px 8px 0;margin:.8rem 0}
+.timer{font:600 1.3rem var(--serif);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.pts{width:4.2rem}
+.steps{counter-reset:s;display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps>div{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.steps>div::before{content:counter(s);font:600 1.5rem var(--serif);color:var(--acc);display:block}
+footer{max-width:1080px;margin:0 auto;padding:0 1rem 2rem;color:var(--mute);font-size:.84rem}
+@media (max-width:900px){nav#nav{display:none}.toolbar{top:57px}.toolbar.tall{position:static}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <button class="brand" id="brand" title="Zur Startseite" aria-label="Indologie StEOP – Startseite">Indo<span>logie</span><i style="font-style:normal"> · StEOP</i></button>
+  <nav id="nav"></nav>
+  <div class="menuwrap"><button class="burger" id="menubtn" aria-expanded="false" aria-controls="menu" aria-label="Menü"><span></span><span></span><span></span></button>
+   <div class="menu" id="menu" hidden><div id="mnav"></div><button id="theme">◐ Hell / Dunkel umschalten</button></div></div>
+</div></header>
+<main id="main"></main>
+<footer>Erstellt aus den Vorlesungsfolien 01–05, den Fragenkatalogen, den Prüfungsmodalitäten und den Tutoriumsunterlagen (WS 2026). Musterantworten sind Lernhilfen in Stichworten, keine offiziellen Lösungen – im Zweifel gelten Folien und Vorlesung. Lernstand wird nur lokal in diesem Browser gespeichert.</footer>
+
+<script>
+// Fragenkatalog: u = Einheit, t = C (offene Arbeitsaufgabe), B (Wissens-/Verständnisfrage), A (kurze Detailfrage)
+const Q = [];
+const q = (u, t, f, a) => Q.push({ u, t, f, a });
+
+/* ───────────── EINHEIT 1 ───────────── */
+q(1, 'C', `Gegenstand und Methode der Indologie: Stellen Sie Gegenstand und Methode der Indologie anhand des Typus der fokussierten Quellen dar und grenzen Sie die Indologie von anderen Fachgebieten ab.`, `
+## Verortung
+- Indologie = „Indienkunde“: *-logie* „systematische Erforschung“, *Indo-* „auf Indien bezogen“ – gemeint ist nicht die heutige Republik Indien, sondern der gesamte südasiatische Kulturraum **und** die indisch geprägten Kulturräume darüber hinaus.
+- Am ISTB (Wien) eine philologisch-kulturwissenschaftliche Disziplin: philologische Methoden, um kulturwissenschaftliche Erkenntnisse zu erzielen.
+## Gegenstand
+- Wissenschaften gliedern sich nach den Quellen, die sie analysieren. Gegenstand der Indologie sind die **durch Sprache und Schrift vermittelten Quellen** indischer Kultur → Indologie ist eine **Textwissenschaft**.
+- Definition: systematische Erforschung des indischen und der indisch geprägten Kulturräume anhand ihrer sprachlichen Quellen.
+- Im Zentrum fünf Literaturgruppen: vedische Literatur, Literatur der asketischen Traditionen, Epos, systematisch-wissenschaftliche Literatur, Erzählungsliteratur.
+## Methode
+- Die sprachlichen Quellen **in ihren Primärsprachen historisch-kritisch verstehen und erklären** (Slaje 2020).
+- Historischen Kontext berücksichtigen: Geschichten werden in bestimmten Kontexten mit bestimmten Absichten erzählt; der **Vergleich** verschiedener Quellen macht Intentionen und historischen Wandel sichtbar.
+- Beispiel: Liṅgodbhava-Mythos (Erzählung und Quelle erfassen → Parallelversionen aufspüren → Quellen verorten → Versionen vergleichen).
+## Abgrenzung
+- **Schlüsseldisziplinen nach Quellentyp:** Artefakte → Archäologie; alte DNA → Genetik; Münzen → Numismatik; Verhalten → Anthropologie; Sprache → Linguistik; Schrift/Text → Philologie. Die Indologie ist bei Sprache und Schrift/Text verortet; die anderen sind für sie **Hilfswissenschaften**.
+- **≠ Geschichte des vormodernen Südasiens:** dafür braucht es mehr als sprachliche Quellen.
+- **≠ Südasienkunde:** die bezeugten Vorstellungen strahlten nach Afghanistan, Zentralasien, Tibet, Ost- und Südostasien aus (Sanskrit-Kosmopolis, Pollock); karma, yoga, āyurveda sind global.
+- **≠ nur Vormoderne:** vieles, was vor über 2000 Jahren belegt ist, ist bis heute lebendig (Witzel 2003: 8).
+- **Überlappungen:** Religionswissenschaft (Praktiken – Indologie erschließt die frühen schriftlichen Quellen), Philosophie (globale Philosophiegeschichte – Indologie rekonstruiert aus den Quellen der Traditionen), Anthropologie (gegenwärtige Praktiken – Indologie fasst sie in schriftlichen Quellen).`);
+
+q(1, 'C', `Überblick frühe Geschichte Südasiens: Geben Sie einen Überblick über die frühe Geschichte Südasiens anhand von Beispielen für Quellen, die die Erforschung ermöglichen.`, `
+## Gerüst (drei Großabschnitte)
+- **Urgeschichte:** Jäger-und-Sammler-Kulturen, früher Ackerbau.
+- **Frühgeschichte (ab ca. 3. Jt. v. Chr.):** Städtebau der Induskultur; indoarische Migration → Veda.
+- **Historische Zeit (ab ca. 5. Jh. v. Chr.):** persische und griechische Quellen, dann einheimische schriftliche Quellen.
+## Epochen mit Quellenbeispielen
+- **Paläolithikum (bis ca. 10.000 v. Chr.):** steinzeitliche Werkzeuge (Artefakte → Archäologie).
+- **Mesolithikum (ab ca. 10.000):** Felsmalerei (Südindien).
+- **Neolithikum:** Keramik; **erste Dörfer ab ca. 7000 v. Chr.**
+- **Harappa-/Induskultur (3. Jt.; Blüte ca. 2600–1900):** Ruinen der ersten Großstädte, Siegel mit unentzifferter Indus-Schrift.
+- **Indoarische Migration (ab ca. 1500 v. Chr.):** Grabbeigaben (Wagenräder, Pferdeknochen), **alte DNA** (Genetik), Sprache (Linguistik); vedische Texte, mündlich überliefert.
+- **Zweite Urbanisierung (ab ca. 600 v. Chr.), Mahājanapadas, Magadha:** **Münzen** ab 6./5. Jh. v. Chr. (Numismatik).
+- **Maurya-Reich (ca. 321–185 v. Chr.):** **Aśoka-Edikte, 3. Jh. v. Chr.** – frühester unbezweifelter Schriftbeleg (Brāhmī, Kharoṣṭhī, Griechisch, Aramäisch).
+- **Regionale Reiche (ca. 2. Jh. v. Chr.–3. Jh. n. Chr.):** Kuṣāṇa, Sātavāhana. **Gupta-Zeit (ca. 4.–6. Jh.):** z. B. Allahabad-Säuleninschrift Samudraguptas. **Ab 6./7. Jh.:** regionale Reiche, Tempelkulturen.
+## Erklärung
+- Jeder Quellentyp hat seine Schlüsseldisziplin (Archäologie, Genetik, Numismatik, Anthropologie, Linguistik, Philologie); erst zusammen ergeben sie das Bild.
+- Auch **menschliches Verhalten** und **Sprache** sind Quellen: Was Menschen heute tun/sprechen, können sie z. T. auch früher getan/gesprochen haben (z. B. Veda-Rezitation, „Altar of Fire“).
+- Vorsicht: Eine Zeitleiste ist kein Textstammbaum – politische, sprachliche und literarische Perioden decken sich nicht.`);
+
+q(1, 'A', `Welche geographischen Räume fokussiert die Südasienkunde?`, `Die heutigen Staaten **Indien, Pakistan, Bangladesch, Nepal, Bhutan, Sri Lanka, Malediven**; Afghanistan je nach Definition. (Am ISTB zusätzlich: Tibet.) Wichtig: Moderne Staatsgrenzen sind keine historischen Grenzen.`);
+q(1, 'A', `Ist „Indien“ heute dasselbe Land, das wir in dieser LV analysieren?`, `**Nein.** „Indo-“ meint nicht nur die heutige Republik Indien, sondern den gesamten südasiatischen Kulturraum sowie die Kulturräume darüber hinaus, die von „indischen“ Literaturen und Wissenssystemen geprägt sind (Indosphere / Indic World). Moderne Staatsgrenzen ≠ historische Grenzen; Südasien ist kein einheitlicher Kulturraum.`);
+q(1, 'A', `Was fokussieren Philologien?`, `**Sprachen, Texte, Literaturen** (im Tutorium auch: Manuskripte) – also sprachlich vermittelte Quellen und ihre Überlieferung.`);
+q(1, 'B', `Geben Sie ein Beispiel, wie man indologisch vorgehen kann.`, `
+**Liṅgodbhava-Mythos:** Brahmā und Viṣṇu streiten um den Vorrang; eine Feuersäule ohne erkennbaren Anfang und Ende erscheint; Viṣṇu sucht als Eber das untere, Brahmā als Vogel das obere Ende; beide scheitern; Śiva offenbart sich als höchste Macht.
+- 1. Kenntnisnahme der Geschichte und ihrer Quelle(n)
+- 2. Aufspüren von Parallelversionen und deren Quellen (z. B. Vāyupurāṇa ca. 4.–5. Jh., Śivadharmaśāstra und Skandapurāṇa ca. 6./7. Jh., Liṅgapurāṇa …; Kafle 2013)
+- 3. Verortung der Quellen und Erwähnungen (Manuskripte, z. B. Palmblatt aus Nepal von 1136; Inschriften aus Karnataka, Tamil Nadu, Kambodscha)
+- 4. Vergleich der Versionen → Intentionen und historischer Wandel treten hervor.`);
+q(1, 'A', `Geben Sie eine kurze Definition des Fachs Indologie.`, `**Systematische Erforschung des indischen und der indisch geprägten Kulturräume anhand ihrer sprachlichen Quellen.** Methode: die sprachlichen Quellen in ihren Primärsprachen historisch-kritisch verstehen und erklären (Slaje 2020).`);
+q(1, 'B', `Unterscheiden Sie die Begriffe „Sekundärquellen“ und „Primärquellen“ sowie „Primär-“ und „Sekundärliteratur“ anhand von Beispielen.`, `
+- **Primärquelle / Primärliteratur:** Material, das wir unmittelbar untersuchen, um eine historische oder philologische Frage zu beantworten. Beispiele: Sanskrittexte (z. B. Skandapurāṇa), Handschriften (Palmblattmanuskript des Śivadharmaśāstra), Inschriften (Aśoka-Edikte), archäologische Funde.
+- **Sekundärliteratur:** wissenschaftliche Arbeiten, die Quellen analysieren, interpretieren und historisch einordnen. Beispiele: Forschungsartikel (Kafle 2013 zum Liṅgodbhava-Mythos), Monographien (Singh 2009), wissenschaftliche Kommentare.
+- **Merksatz:** Primärquellen sind Gegenstand unserer Untersuchung; Sekundärliteratur hilft uns, sie zu verstehen.
+- Tutorium: Primärquellen müssen nicht schriftlich sein (auch materielle Überreste).
+<small>Hinweis: Die Folie stellt nur „Primärquelle“ und „Sekundärliteratur“ gegenüber. „Sekundärquelle“ wird üblicherweise für eine Darstellung aus zweiter Hand verwendet – bei Unsicherheit im Tutorium nachfragen.</small>`);
+q(1, 'A', `Nennen Sie drei wissenschaftliche Disziplinen, die Südasien zum Gegenstand ihrer Forschung machen können.`, `Z. B. **Archäologie** (Artefakte), **Genetik** (alte DNA), **Numismatik** (Münzen), **Anthropologie** (Verhalten), **Sprachwissenschaft/Linguistik** (Sprache), **Philologie/Textwissenschaft** (Schrift, Text); außerdem Religionswissenschaft, Philosophie.`);
+q(1, 'A', `Welche fünf Literaturgruppen des vormodernen Südasiens stehen im Mittelpunkt der indologischen Forschung?`, `
+- Vedische Literatur („Veda“)
+- Literatur der asketischen Traditionen („Asketen“)
+- Epische Literatur („Epos“)
+- Systematisch-wissenschaftliche Literatur („Systematik“)
+- Erzählungsliteratur („Geschichtenozean“)`);
+q(1, 'B', `Inwiefern ist Indologie nicht mit vormoderner Südasienkunde identisch?`, `
+- **Quellen:** Für die Geschichte des geographischen Raums Südasien müssen mehr als nur sprachliche Quellen analysiert werden; Archäologie, Genetik, Numismatik, Anthropologie sind für die Indologie nur Hilfswissenschaften (Indologie ≠ Geschichte des vormodernen Südasiens).
+- **Raum:** Die bezeugten Vorstellungen sind nicht auf Südasien beschränkt geblieben (Indologie ≠ Südasienkunde).
+- **Zeit:** Die frühen Literaturdenkmäler wirken über die Vormoderne hinaus: Vieles, was vor mehr als 2000 Jahren belegt ist, ist heute noch lebendig (Witzel 2003: 8) – z. B. die Veda-Rezitation.`);
+q(1, 'B', `Inwiefern ist Indologie nicht ausschließlich auf Südasien beschränkt?`, `Die in den frühen Literaturdenkmälern bezeugten Vorstellungen und Praktiken haben **nach Afghanistan, Zentralasien, Tibet sowie Ost- und Südostasien ausgestrahlt**. Stichworte: Sanskrit-Kosmopolis (Pollock: „power in India now had a Sanskrit voice“); Sanskrit-Inschriften in Südostasien; Konzepte und Wissenssysteme wie karma, yoga, āyurveda sind Teil der globalisierten Kultur. „Indic world“ ist dabei ein Hilfsbegriff für überregionale Verflechtungen – kein einheitlicher Staat, keine passive Übernahme.`);
+q(1, 'A', `Nennen Sie zwei Geisteswissenschaften, deren Gegenstand mit dem der Indologie überlappt.`, `**Religionswissenschaft** und **Philosophie** (auch: Anthropologie). Religionswissenschaft untersucht z. B. Viṣṇuismus/Śivaismus – die Indologie erschließt deren (frühe) schriftliche Quellen; Philosophie ordnet indische Philosopheme global ein – die Indologie rekonstruiert indische Philosophiegeschichte aus den Quellen.`);
+q(1, 'A', `Wann wird das Reich der Mauryas datiert?`, `**Ca. 321–185 v. Chr.** (spätes 4. bis frühes 2. Jh. v. Chr.). Berühmtester König: Aśoka (reg. ca. 268–232 v. Chr.).`);
+q(1, 'A', `Nennen Sie drei Typen von Quellen, die für die Erforschung der indischen Geschichte von Bedeutung sind.`, `Z. B. **Artefakte**, **Münzen**, **Schrift/Texte** – weiters alte DNA, Bilder, menschliches Verhalten, Sprache.`);
+q(1, 'A', `Geben Sie drei Beispiele für Artefakte, die in der Archäologie untersucht werden.`, `Z. B. **steinzeitliche Werkzeuge** (Paläolithikum), **Felsmalerei** (Mesolithikum), **Keramik** (Neolithikum); auch Ruinen der Harappa-Städte, Grabbeigaben (Wagenräder), Aśoka-Säule, Münzen.`);
+q(1, 'A', `Wann werden die ersten Dörfer am Subkontinent datiert?`, `**Ab ca. 7000 v. Chr.** (Neolithikum; Quelle: Keramik).`);
+q(1, 'A', `Wann werden die ersten Städte am Subkontinent datiert?`, `**3. Jahrtausend v. Chr.** (erste Großstädte der Harappa-Kultur).`);
+q(1, 'A', `Wann wird die Harappa-Kultur datiert?`, `Blütezeit **ca. 2600–1900 v. Chr.** (3. Jt. v. Chr.). Der weitere Rahmen der „ersten Urbanisierung“ wird in Einheit 3 mit 3200–1300 v. Chr. angegeben.`);
+q(1, 'A', `Wann werden die ersten Münzfunde in Südasien datiert?`, `**6./5. Jahrhundert v. Chr.**`);
+q(1, 'A', `Wann werden die Edikte Aśokas datiert?`, `**3. Jahrhundert v. Chr.** (Regierungszeit Aśokas ca. 268–232 v. Chr.). Frühester unbezweifelter Schriftbeleg Südasiens.`);
+q(1, 'B', `Inwiefern kann die Untersuchung menschlichen Verhaltens eine Rolle für die Erforschung indischer Geschichte spielen?`, `
+- Grundgedanke: **So wie Menschen sich heute verhalten, können sie sich zum Teil auch früher verhalten haben** (Quellentyp „menschliches Verhalten“ → Anthropologie).
+- Beispiel: mündliche Weitergabe vedischer Texte – ein Lehrer bringt einem Schüler die Rezitation bei; der Film „Altar of Fire“ (1976) dokumentiert ein vedisches Ritual (Agnicayana) bei Nambudiri-Brahmanen.
+- Feldforschung kann mündliche Überlieferung, Rituale und historische Texte vergleichend erschließen.
+- **Einschränkung:** Unveränderte Fortdauer seit vedischer Zeit darf nicht einfach vorausgesetzt werden.`);
+q(1, 'A', `Welche zwei Sprachfamilien dominieren in Südasien?`, `**Indoarisch** (Zweig des Indogermanischen) und **Dravidisch**.`);
+q(1, 'B', `Geben Sie einen Überblick über die frühen Epochen der indischen Geschichte.`, `
+- **Urgeschichte:** Jäger-und-Sammler-Kulturen; früher Ackerbau (erste Dörfer ab ca. 7000 v. Chr.).
+- **Frühgeschichte (ab ca. 3. Jt. v. Chr.):** Städtebau – Induskultur (Harappa ca. 2600–1900); indoarische Migration (ab ca. 1500) – Veda.
+- **Historische Zeit (ab ca. 5. Jh. v. Chr.):** persische und griechische Quellen; einheimische schriftliche Quellen (Aśoka-Edikte, 3. Jh. v. Chr.).
+- Danach die „prominenten historischen Einheiten“: Mahājanapadas/Magadha → Maurya (spätes 4.–frühes 2. Jh. v. Chr.) → regionale Reiche (Kuṣāṇa, Sātavāhana; 2. Jh. v.–3. Jh. n. Chr.) → Gupta (4.–6. Jh.) → regionale Reiche ab 6./7. Jh.`);
+
+/* ───────────── EINHEIT 2 ───────────── */
+q(2, 'C', `Geben Sie einen Überblick über die Sprachfamilien Südasiens und nennen Sie zu jeder Familie mindestens eine Sprache. Erläutern Sie anschließend, was unter Sprachkontakt zu verstehen ist und warum Südasien als Sprachbund beschrieben wird.`, `
+## Sprachfamilien
+- **Indoarisch** (Indoiranisch < Indogermanisch): Vedisch/Sanskrit, Pāli, Hindī, Bāṅlā, Marāṭhī
+- **Iranisch** (zweiter Zweig des Indoiranischen): Paštō, Balōčī, Pamir-Sprachen (Wāxī), Persisch
+- **Dravidisch:** Tamiḻ, Malayāḷam, Kannaḍa, Telugu; im Norden Kuṛux, Malto, Brāhūī
+- **Austroasiatisch:** Munda (Santali), Khasisch (Khasi, Pnar), Nikobarisch (Car Nicobarese)
+- **Tibetobirmanisch:** Tibetisch, Meithei (Manipur) – über 200 Sprachen, Himalaya und Nordosten
+- **Daisch (Tai):** Ahom, Aiton, Khamti (Assam)
+- **Isolate:** Burushaski, Kusunda, Nihali, Andamanisch
+- Die zwei dominanten Familien: Indoarisch und Dravidisch. (Hock/Bashir zählen vier große Familien: Austroasiatisch, Dravidisch, Indogermanisch, Tibetobirmanisch.)
+## Sprachkontakt
+- Sprachen, die geographisch nahe beieinander gesprochen werden, beeinflussen sich gegenseitig – auf drei Ebenen:
+- **Lehnwörter** (Wörter aus der Nachbarsprache), **Grammatik** (Satzbau und Formen gleichen sich an), **Laute** (über Zwei-/Mehrsprachigkeit und Lehnwörter übernommen).
+## Sprachbund
+- Das gilt auch **über Familiengrenzen hinweg**; Emeneau (1956, „India as a Linguistic Area“) beschreibt Südasien deshalb als Sprachbund.
+- Paradebeispiel: **Retroflexe** (ṭ, ḍ, ṇ, ṣ, ḷ) – weltweit selten, aber in allen Sprachfamilien Südasiens vorhanden; im Iranischen nur in Paštō und Balōčī, also dort, wo es an Südasien grenzt.`);
+q(2, 'C', `Stellen Sie die dravidischen Sprachen vor: Nennen Sie ihre vier Untergruppen mit Beispielen, die drei ältesten belegten Sprachen samt ihren frühesten Schriftzeugnissen und erläutern Sie die beiden Erklärungen für die Lage des Brāhūī.`, `
+## Verortung
+- Eigene Sprachfamilie (skt. *draviḍa*), nicht vom Sanskrit abgeleitet; Schwerpunkt Südindien. Vier Literatursprachen: Tamiḻ, Malayāḷam, Kannaḍa, Telugu.
+## Vier Untergruppen
+- **Süddravidisch:** Tamiḻ, Malayāḷam, Kannaḍa, Tuḷu, Koḍagu, Toda
+- **Südzentral:** Telugu, Goṇḍi, Koṇḍa, Kūi, Kūvi, Pengo, Manḍa
+- **Zentral:** Kolami, Naikṛi, Parji, Ollari, Gadaba
+- **Nord:** Kuṛux, Malto, Brāhūī
+## Drei älteste belegte Sprachen
+- **Tamiḻ – um das 2. Jh. v. u. Z.:** rund 76 Tamiḻ-Brāhmī-Höhleninschriften (Distrikte Madurai und Tirunelveli)
+- **Kannaḍa – 450 u. Z.:** Inschrift von Halmidi
+- **Telugu – 575 u. Z.:** Inschrift von Eṟṟaguḍipāḍu (Ortsnamen schon ab 2. Jh. u. Z. in mittelindoarischen Inschriften)
+- Malayāḷam: bis ca. 9. Jh. ein Dialekt des Tamiḻ an der Westküste.
+- Achtung: Das sind die ältesten **Schriftzeugnisse**, nicht das Alter der Sprachen.
+## Brāhūī (Belutschistan, Pakistan – weit ab vom Rest)
+- **Relikt-These:** Rest einer alten dravidischen Bevölkerung, dort seit ca. 2000 v. u. Z. (nach Elfenbein wenig glaubwürdig).
+- **Migrations-These:** junge Einwanderung aus dem westlichen Dekkan (Bloch 1924; Elfenbein: überzeugender) – vielleicht ab 7. Jh. u. Z., um das 12. Jh. in Kalat; älteste sichere Erwähnung 17. Jh.
+- Neuere Genetik (Pagani et al. 2017): Brāhūī-Sprechende ähneln genetisch ihren indogermanischsprachigen Nachbarn; die Sprache blieb erhalten. Frage bleibt in Arbeit (Kobayashi-Projekt).`);
+q(2, 'C', `Erklären Sie das Verhältnis von Sanskrit und Mittelindoarisch. Gehen Sie dabei auf das „große linguistische Paradox“ der frühesten Inschriften sowie auf den Unterschied zwischen Mittelindoarisch und Prakrit ein.`, `
+## Verortung
+- Drei Stufen des Indoarischen: **Alt-** (Vedisch, dann nachvedisches Sanskrit), **Mittel-** (Aśoka-Sprache, Gāndhārī, Pāli, Ardhamāgadhī, literarische Prakrits, Apabhraṁśa), **Neuindoarisch** (Hindī, Bāṅlā, Marāṭhī).
+- *saṁskr̥ta* = „das Ausgearbeitete/Kultivierte“; *prākr̥ta* = „das Ursprüngliche“ (von *prakr̥ti*) – zunächst Bezeichnungen für Praktiken, erst später Sprachnamen.
+## Das „große linguistische Paradox“ (Renou)
+- Sprachgeschichtlich ist Sanskrit die ältere Stufe – **in den Inschriften steht aber das Mittelindoarische vor dem Sanskrit**.
+- Aśokas Edikte (Mitte 3. Jh. v. u. Z.) sind mittelindoarisch; vom 3. bis 1. Jh. v. u. Z. sind mittelindoarische Sprachen die einzigen Inschriftensprachen.
+- Sanskrit-Inschriften: erste Beispiele im 1. Jh. v. u. Z.; **Rudradāman (Junagadh, um 150 u. Z.)** = erstes längeres Sanskrit-Kunstgedicht (Praśasti) in einer Inschrift – auf demselben Felsen wie ein Aśoka-Edikt.
+## Deutungen des Verhältnisses
+- **Diglossie:** mittelindoarische Varietäten als entstehende Ausbausprachen, in der 2. Hälfte des 1. Jt. u. Z. vom klassischen Sanskrit „überdacht“ (Houben 2018).
+- **Sanskrit-Kosmopolis (Pollock):** Sanskrit als überregionale Sprache politischer und kultureller Repräsentation, unabhängig vom Alltag – von Gujarat bis Südostasien.
+- „Sprachordnung“ (Ollett): Sanskrit überregional, gelehrt, „hoch“; Prakrit an Alltagssprache gebunden, Literatursprache an Dekkan-Höfen. Beispiel: Kālidāsas Śakuntalā – Frauenfiguren sprechen Prakrit, die Ausgabe gibt eine Sanskrit-Chāyā bei.
+## Mittelindoarisch ≠ Prakrit
+- **Mittelindoarisch:** Sprach**stufe** zwischen Alt- und Neuindoarisch; Begriff der Forschung (etic).
+- **Prakrit, weit:** fast alle mittelindoarischen Formen (auch Pāli, Gāndhārī, Inschriften).
+- **Prakrit, eng:** die **literarischen Prakrits**, v. a. Mahārāṣṭrī, im Gegenüber zu Sanskrit; Begriff der Quellen (emic). So in dieser Vorlesung.`);
+q(2, 'C', `Stellen Sie die vier Positionen zum Ursprung der Brāhmī dar. Diskutieren Sie dabei die These von Pillai (2023) sowie den Befund von Anuradhapura und erklären Sie, warum die Frage offen ist.`, `
+## Verortung
+- Brāhmī: Abugida, links → rechts, „Mutter der südasiatischen Schriften“. Frühester **sicher datierter** Beleg: Aśoka-Edikte, Mitte 3. Jh. v. u. Z.
+## Vier Positionen
+- **1. Einheimisch (autochthon):** allmähliche Entwicklung in Indien ohne fremdes Vorbild, Vorstufen vor Aśoka (teils Indus-Schrift) – v. a. indische Forschung.
+- **2. Erfindung unter Aśoka:** bewusster Entwurf um 250 v. u. Z. in Pāṭaliputra, der Kharoṣṭhī und Griechisch nutzt (Falk 2018).
+- **3. Semitisch:** Zeichenformen nach aramäischem (oder anderem semitischem) Vorbild (Bühler 1896; Baums: „possible, though by no means certain“). Sagt, *woher* die Formen stammen, nicht *wann/durch wen*.
+- **4. Hybrid:** aramäische, phönizische und griechische Buchstaben kombiniert (Pillai 2023).
+- Unterschied 1 ↔ 2: langsames Wachsen über lange Zeit vs. Entwurf zu einem bestimmten Zeitpunkt.
+## Pillai (2023)
+- These: hybride Erfindung von Gelehrten in Indien, teils von einem westsemitischen Händler vermittelt; Methode: Vergleich von 43 Brāhmī-Zeichen mit aramäischen, phönizischen, griechischen.
+- Einwände (laut Folie): **Freiheitsgrade** (Zeichen werden gedreht, gespiegelt, ergänzt – kein Ausschlusskriterium); **Chronologie** (nabatäische Belege erst 2.–1. Jh. v. u. Z.); der **Händler** ist unbelegt und unnötig.
+## Anuradhapura (Sri Lanka)
+- Scherben mit kurzen Brāhmī-Inschriften (wohl Eigennamen/Besitzvermerke), mittelindoarisch; nach Coningham et al. **frühes 4. Jh. v. u. Z.** – also vor Aśoka.
+- Einwand (Salomon): Scherben evtl. in ältere Schichten eingedrungen. Deutung: Schriftgebrauch mit Handelsnetzen verbunden.
+## Warum offen?
+- Vor Aśoka keine unbestrittenen Belege; zwischen Indus-Schrift und Brāhmī über 1000 Jahre ohne Schriftzeugnis; Formvergleiche sind methodisch nicht zwingend; Datierungen (Anuradhapura, Keeladi) umstritten → keine Position ist bewiesen.`);
+q(2, 'C', `Beschreiben Sie, wie sich aus der Brāhmī Schriften innerhalb und außerhalb Südasiens entwickelten. Gehen Sie dabei auf die Entwicklungsstufen der Brāhmī und die daraus hervorgegangenen Regionalschriften sowie auf die Übernahme der Schrift in Südostasien und Tibet ein.`, `
+## Prinzip
+- Ein System, viele Formen: Das akṣara-System (Abugida) bleibt konstant, **Material und Region** verändern die Zeichenformen (Stein: eckig, monumental; Palmblatt im Süden: Ritzen → runde Formen).
+## Entwicklungsstufen
+- **3.–1. Jh. v. u. Z.:** Früh-Brāhmī
+- **1.–3. Jh. u. Z.:** Mittel-Brāhmī; Sanskrit in Inschriften
+- **4.–6. Jh.:** Spät-Brāhmī; eigene Schriften entstehen
+- **7.–10. Jh.:** Regionalschriften Śāradā, Siddhamātr̥kā, Grantha
+- **Später:** Nāgarī (11. Jh.), Gurmukhī (Guru Angad, 16. Jh.), Kannaḍa und Telugu aus Kadamba-/Cālukya-Schrift
+## Südindien
+- **Tamiḻ-Brāhmī** (um 2. Jh. v. u. Z.): Anpassung an Tamiḻ mit eigenen Zeichen – verschriftlicht eine dravidische Sprache.
+- Daraus **Vaṭṭeḻuttu**; **Tamiḻ-Schrift** um das 7. Jh. (Mahadevan; Baums: 9. Jh.) aus Grantha + Vaṭṭeḻuttu; **Grantha** für Sanskrit (zweisprachige Urkunden).
+## Südostasien (Griffiths 2014)
+- Grundlage Brāhmī; schon vor der Ankunft in nördliche und südliche Varianten gespalten, frühe Inschriften meist in südlichen Formen; Empfang in mehreren Wellen.
+- **Sanskrit zuerst** (Vo Canh, Vietnam, evtl. 2.–4. Jh.; Mūlavarman, Kalimantan, um 5. Jh.; Pūrṇavarman, Westjava, 6. Jh.), Volkssprachen erst in zweiter Phase (Khmer, Cham, Malaiisch, Mon, Pyu); Pāli in Myanmar/Thailand.
+## Tibet (van Schaik 2011)
+- Alphabet in den 630er/640er Jahren; älteste Inschriften 760er (Zhol-Säule).
+- **Legende:** König Songtsen Gampo schickt Tönmi Sambhoṭa nach Indien. **Forschung:** Vorlage am wahrscheinlichsten die Spätgupta-Schrift Nordindiens/Nepals; ob Tönmi existierte, ist nicht zu sagen.`);
+
+q(2, 'A', `Nennen Sie die Sprachfamilien Südasiens.`, `**Indoarisch** und **Iranisch** (beide Indoiranisch/Indogermanisch), **Dravidisch**, **Austroasiatisch** (Munda, Khasisch, Nikobarisch), **Tibetobirmanisch**, **Daisch (Tai)** sowie **Isolate** (Burushaski, Kusunda, Nihali, Andamanisch).`);
+q(2, 'B', `„Dieselbe Schrift kann verschiedene Sprachen verschriftlichen. Dieselbe Sprache kann in verschiedenen Schriften geschrieben werden.“ Erläutern Sie diese Aussage mit Bezug auf Sanskrit und je einem Kontrastbeispiel.`, `
+- **Eine Schrift, viele Sprachen:** Devanāgarī schreibt Sanskrit, aber auch Hindī, Marāṭhī, Nepālī. Beispiel „Frucht“: Skt. *phala* – Marāṭhī *phaḷ* (mit retroflexem ḷ, das Sanskrit nicht hat).
+- **Eine Sprache, viele Schriften:** Sanskrit *vidyā* „Wissen“ kann in Devanāgarī, Bāṅlā, Gujarātī, Oṛiyā, Kannaḍa, Malayāḷam (historisch auch Grantha, Śāradā …) geschrieben werden.
+- Folgerung: Sprache, Schrift und Sprachfamilie sind zu trennen – dieselbe Schrift kann Sprachen verschiedener Familien wiedergeben (Brāhmī: Mittelindoarisch **und** Tamiḻ).`);
+q(2, 'B', `Erklären Sie, warum Retroflexe als typisch für Südasien gelten.`, `
+- Retroflexe: Zungenspitze nach hinten gebogen; Transliteration mit Punkt unter dem Buchstaben (ṭ, ṭh, ḍ, ḍh, ṇ, ṣ, ḷ).
+- Weltweit selten, kommen aber **in allen Sprachfamilien Südasiens** vor → Merkmal des südasiatischen Sprachraums/Sprachbunds (Emeneau 1956).
+- Im Iranischen nur in Paštō und Balōčī – also ein Areal-, kein Familienmerkmal.
+- Nicht exklusiv: auch in australischen Sprachen, Norwegisch, Schwedisch – in Südasien aber besonders verbreitet.`);
+q(2, 'A', `Nennen Sie die drei ältesten belegten dravidischen Sprachen und ihre ungefähre Zeit.`, `**Tamiḻ** – um das 2. Jh. v. u. Z. (Tamiḻ-Brāhmī-Höhleninschriften); **Kannaḍa** – 450 u. Z. (Halmidi); **Telugu** – 575 u. Z. (Eṟṟaguḍipāḍu).`);
+q(2, 'B', `Brāhūī ist eine dravidische Sprache, wird aber im südwestlichen Hochland Pakistans gesprochen, weit entfernt von den übrigen dravidischen Sprachen. Erklären Sie, welche zwei Erklärungen es dafür gibt.`, `
+- **Relikt:** Brāhūī als Rest einer alten dravidischen Bevölkerung in Belutschistan, dort seit etwa 2000 v. u. Z. (Elfenbein: wenig glaubwürdig).
+- **Migration:** junge Einwanderung aus dem westlichen Dekkan (Bloch 1924; Elfenbein: überzeugender); vielleicht ab dem 7. Jh. u. Z., um das 12. Jh. in Kalat; älteste sichere Erwähnung 17. Jh.
+- Zusatz: Genetisch ähneln Brāhūī-Sprechende ihren indogermanischsprachigen Nachbarn (Pagani et al. 2017).`);
+q(2, 'A', `Welche drei Gruppen austroasiatischer Sprachen werden in Südasien gesprochen?`, `**Munda** (Ost- und Zentralindien; Santali mit ca. 7 Mio. Sprechenden), **Khasisch** (Meghalaya), **Nikobarisch** (Nikobaren).`);
+q(2, 'A', `In welche Zweige teilt sich das Indoiranische?`, `In **Indoarisch** und **Iranisch**; **Nuristani** gilt oft als dritter Zweig.`);
+q(2, 'A', `Welche Götter werden im Vertrag zwischen Hatti und Mitanni genannt, und aus welcher Zeit stammt der Vertrag?`, `**Mitra, Varuṇa, Indra und die beiden Nāsatya** (fünf „arische“ Götter); **14. Jh. v. u. Z.** Entspricht der vedischen Reihe in Ṛgveda 10.125.1.`);
+q(2, 'A', `In welchem Text sind die Zahlwörter aika, tera, panza und satta überliefert, und was bedeuten sie?`, `Im **Pferdetrainingstext des Kikkuli** (aus dem Mitanni-Umfeld, auf Hethitisch): *aika* „1“, *tera* „3“, *panza* „5“, *satta* „7“.`);
+q(2, 'A', `Nennen Sie die drei Stufen des Indoarischen und je eine Sprache dazu.`, `**Altindoarisch:** Vedisch / Sanskrit. **Mittelindoarisch:** Pāli (auch Gāndhārī, Ardhamāgadhī, Aśoka-Sprache, literarische Prakrits, Apabhraṁśa). **Neuindoarisch:** Hindī (Bāṅlā, Marāṭhī).`);
+q(2, 'B', `Erklären Sie die Unterschiede zwischen Indoarisch und Indisch.`, `
+- **Indoarisch** ist der fachsprachliche Name eines Sprachzweigs (Zweig des Indoiranischen).
+- **„Indisch“** ist als Sammelbegriff missverständlich: Er suggeriert, nur das Indoarische sei wirklich indisch, und schließt z. B. das Dravidische aus – das eine eigene Familie Indiens ist und nicht vom Sanskrit abstammt (Trautmann 2006).
+- Englisch: *Indic* (je nach Fach nur Indoarisch oder alle Sprachen des Subkontinents) vs. *Indian* („indisch“ oder „indianisch“).`);
+q(2, 'B', `Was bezeichnet das Wort ārya ursprünglich, und warum ist der Begriff „arisch“ belastet?`, `
+- *ārya* ist eine **emische Selbstbezeichnung** (vedisch *ārya-*, avestisch *airyō*) der Träger der vedischen Kultur – zuerst ein **Kulturbegriff**, später „edel“.
+- „Arisch“ ist durch den **rassistischen Gebrauch** (Rassenideologie des 19./20. Jh.) belastet. Fachsprachlich sagt man daher **indoarisch** (für die Sprachen).`);
+q(2, 'A', `Nennen Sie drei iranische Sprachen, die in Südasien gesprochen werden.`, `**Paštō, Balōčī, Pamir-Sprachen (z. B. Wāxī)**; auch **Persisch** ist iranisch (ab den Ghaznaviden in Südasien).`);
+q(2, 'A', `Nennen Sie zwei Sprachen Südasiens, die als Isolate gelten.`, `Z. B. **Burushaski** und **Nihali** (auch Kusunda, Andamanisch) – keiner Familie sicher zugeordnet.`);
+q(2, 'A', `Auf welchen drei Ebenen beeinflussen sich Sprachen im Sprachkontakt?`, `**Lehnwörter** (Wortschatz), **Grammatik** (Satzbau und Formen), **Laute**.`);
+q(2, 'A', `Wann wurden die Edikte Aśokas verfasst, und in welchen Schriften sind sie geschrieben?`, `**Mitte des 3. Jh. v. u. Z.**; in **Brāhmī**, im Nordwesten in **Kharoṣṭhī** (Śahbāzgaṛhī, Mānsehra); dazu an drei Fundorten in **griechischer** und **aramäischer** Schrift.`);
+q(2, 'A', `In welchen Sprachen außer Mittelindoarisch sind Edikte Aśokas erhalten?`, `In **Griechisch** und **Aramäisch** (Kandahar: Griechisch und Aramäisch; Laghman: Aramäisch; Taxila: Aramäisch).`);
+q(2, 'B', `Was ist aus sprachlicher Sicht an den Aśoka-Inschriften bemerkenswert?`, `
+- Schon die **allerersten weitverbreiteten Inschriften** belegen **verschiedene Dialekte** des Mittelindoarischen: Nordwest (Prä-/Früh-Gāndhārī in Kharoṣṭhī), West, Ost (Kanzleisprache, „Old Ardha-Māgadhī“).
+- Oft steht **derselbe Text** an verschiedenen Fundorten in der jeweiligen Regionalvarietät.
+- Sie sind **mittelindoarisch, nicht Sanskrit** („großes linguistisches Paradox“); zusätzlich Griechisch und Aramäisch im Nordwesten.
+- Zahlen: 42 Fundorte, 174 Edikte in Mittelindoarisch.`);
+q(2, 'A', `Was bedeuten die Wörter saṁskr̥ta und prākr̥ta?`, `*saṁskr̥ta*: **„das Ausgearbeitete“, „das Kultivierte“** (für den Ritualgebrauch „gereinigte“ Rede). *prākr̥ta*: **„das Ursprüngliche“** (von *prakr̥ti* „Quelle, Ursprung“) – der Zustand vor der Ausarbeitung. Zunächst Bezeichnungen für Praktiken, erst später Sprachnamen.`);
+q(2, 'B', `Erklären Sie die Unterschiede zwischen Mittelindoarisch und Prakrit.`, `
+- **Mittelindoarisch:** Sprach**stufe** zwischen Alt- und Neuindoarisch; Begriff der Forschung (etic); umfasst Pāli, Ardhamāgadhī, Gāndhārī, Aśoka-Sprache u. a.
+- **Prakrit (weit):** fast alle mittelindoarischen Formen.
+- **Prakrit (eng):** nur die **literarischen Prakrits**, v. a. Mahārāṣṭrī, im Gegenüber zu Sanskrit; Begriff der Quellen (emic). „Prakrit … is what Prakrit texts tell us they are written in“ (Ollett).
+- In der Vorlesung: „Prakrit“ = literarische Prakrits; sonst „mittelindoarisch“.`);
+q(2, 'B', `Beschreiben Sie die Rolle des Persischen in Südasien vom 11. bis zum 19. Jahrhundert.`, `
+- **Ab dem 11. Jh.:** Die Ghaznaviden bringen eine persisch geprägte Verwaltung nach Nordindien.
+- **Moguln:** Persisch wird Sprache von Hof, Verwaltung und Dichtung – obwohl Babur und Humayun eine Turksprache sprachen; unter Akbar formell Verwaltungssprache; Hindu-Schreiber (Kāyasthas, Khatrīs) lernen Persisch.
+- **Kolonialzeit:** noch unter britischer Herrschaft Verwaltungssprache; **1837** (Act No. 29, Bengal Presidency) durch Volkssprachen ersetzt.
+- Fazit: in Teilen Südasiens rund tausend Jahre Verwaltungssprache.`);
+q(2, 'B', `Geben Sie einen Überblick über die Debatte zur Indus-Schrift.`, `
+- **Gesichert:** ca. 2500–1900 v. u. Z.; über 4000 Inschriften auf Siegeln, Täfelchen, Keramik; im Schnitt nur fünf Zeichen.
+- **Unentziffert**, weil: kurze Texte, keine Paralleltexte (Bilinguen), Sprache unbekannt.
+- **Sprache?** Dravidisch als stärkster Kandidat (Parpola); Mahadevan: fünf Deutungen 1995–2000 (Sanskrit, Tamiḻ, keines) alle ergebnislos.
+- **Überhaupt Schrift?** Farmer/Sproat/Witzel (2004): vielleicht nur ein Symbolsystem. Kein Konsens.
+- **Verbindung zur Brāhmī?** Seit 1931 vorgeschlagen, nicht erweisbar – dazwischen über 1000 Jahre praktisch ohne Schriftzeugnis.`);
+q(2, 'A', `Was ist eine Abugida?`, `Ein Schrifttyp **zwischen Buchstaben- und Silbenschrift** („alphasyllabisch“): Das Grundzeichen steht für einen **Konsonanten mit inhärentem a**; andere Vokale werden durch Zusatzzeichen markiert (ka, kā, ki …). Konsonant + Vokalzeichen (+ Anusvāra) = ein *akṣara*.`);
+q(2, 'A', `Aus welcher Schrift ging die Kharoṣṭhī hervor, und in welche Richtung wird sie geschrieben?`, `Aus der **aramäischen Schrift** des Perserreichs; geschrieben **von rechts nach links** – als einzige indische Schrift.`);
+q(2, 'B', `Warum wird die Brāhmī als „Mutter der südasiatischen Schriften“ bezeichnet?`, `Sie ist die **Ahne aller späteren südasiatischen Schriften** (z. B. Devanāgarī, Bāṅlā, Tamiḻ, Kannaḍa) sowie der südostasiatischen und einiger zentralasiatischer Schriften (auch Tibetisch). Das akṣara-System bleibt konstant, nur die Formen ändern sich. **Nicht** aus der Brāhmī: Kharoṣṭhī, Indus-Schrift, perso-arabische Schrift.`);
+q(2, 'B', `Wie beeinflusste das Schreibmaterial die Zeichenformen der Brāhmī?`, `**Stein:** frühe Formen eckig, symmetrisch, monumental. **Palmblatt (Südindien):** Das Ritzen ergibt **runde** Formen (gerade Linien würden das Blatt spalten). Material und Region lassen die Zeichen auseinanderdriften – das System bleibt gleich.`);
+q(2, 'B', `Vergleichen Sie Brāhmī und Kharoṣṭhī.`, `
+## Gemeinsam
+- Beide sind **Abugidas** (inhärentes a, Vokalzeichen); früheste sicher datierte Belege für beide: Aśoka-Edikte.
+## Unterschiede
+- **Richtung:** Brāhmī links → rechts; Kharoṣṭhī rechts → links.
+- **Raum:** Brāhmī fast überall; Kharoṣṭhī nur im Nordwesten (Gandhāra) bis Zentralasien (Loulan, Niya).
+- **Sprache:** Kharoṣṭhī fast nur für Gāndhārī; Brāhmī für viele Sprachen.
+- **Vokallänge:** Brāhmī unterscheidet kurz/lang, Kharoṣṭhī nicht.
+- **Form:** Brāhmī früh eckig, monumental; Kharoṣṭhī kursiv.
+- **Herkunft:** Kharoṣṭhī sicher aus dem Aramäischen; Brāhmī umstritten.
+- **Schicksal:** Kharoṣṭhī stirbt im 3./4. Jh. u. Z. aus (Zusammenbruch des Kuṣāṇa-Reichs); Brāhmī wird Mutter aller späteren Schriften.`);
+q(2, 'B', `Welches früheste Schriftzeugnis Südasiens ist unbestritten, und welche Zeugnisse werden diskutiert?`, `
+- **Unbestritten:** die **Aśoka-Edikte**, Mitte 3. Jh. v. u. Z. (Brāhmī und Kharoṣṭhī).
+- **Diskutiert:** die **Indus-Schrift** (3. Jt.; unentziffert, evtl. gar keine Schrift); die **Brāhmī-Scherben von Anuradhapura** (frühes 4. Jh. v. u. Z. nach Coningham – evtl. eingedrungen); **Keeladi** (behauptete Datierung um 580 v. u. Z., Prüfung offen).`);
+q(2, 'B', `Skizzieren Sie die Entwicklung der Schriften Südasiens von der Indus-Schrift bis zu den Regionalschriften.`, `
+- **Indus-Schrift** (ca. 2500–1900 v. u. Z.): unentziffert; danach über 1000 Jahre kein Schriftzeugnis.
+- **Kharoṣṭhī** (aus dem Aramäischen, spätestens 4. Jh. v. u. Z.; Nordwesten; erlischt 3./4. Jh. u. Z.).
+- **Brāhmī:** sicher ab Aśoka (3. Jh. v. u. Z.); Früh-Brāhmī (3.–1. Jh. v.) → Mittel-Brāhmī (1.–3. Jh. u. Z.) → Spät-Brāhmī (4.–6. Jh.).
+- **Regionalschriften** (7.–10. Jh.): Śāradā, Siddhamātr̥kā, Grantha; im Süden Tamiḻ-Brāhmī → Vaṭṭeḻuttu → Tamiḻ-Schrift.
+- **Später:** Nāgarī (11. Jh.), Gurmukhī (16. Jh.), Kannaḍa/Telugu.
+- **Export:** Südostasien, Tibet (7. Jh.). Daneben ab dem 11. Jh. die perso-arabische Schrift (nicht aus Brāhmī).`);
+q(2, 'A', `Wofür wurde die Grantha-Schrift verwendet?`, `Für **Sanskrit** in Südindien – z. B. in zweisprachigen Urkunden mit Sanskrit in Grantha und Tamiḻ in Tamiḻ-Schrift.`);
+q(2, 'B', `Besprechen Sie überblickshaft die Rolle von Sanskrit innerhalb und außerhalb Südasiens.`, `
+## Innerhalb
+- Zunächst Sprache des Rituals und der Gelehrsamkeit („das Ausgearbeitete“); in Inschriften **erst nach** dem Mittelindoarischen (erste Belege 1. Jh. v. u. Z.; Rudradāman um 150 u. Z.).
+- Dann überregionale Sprache politischer und kultureller Repräsentation: Herrschende stellen sich in Sanskrit-Kunstdichtung dar (**Sanskrit-Kosmopolis**, Pollock).
+- Steht in einer „Sprachordnung“ neben Prakrit und Regionalsprachen (Diglossie; Maṇipravāḷam = Mischung von Sanskrit und Regionalsprache, v. a. Malayāḷam).
+- Wird in vielen Schriften geschrieben (Devanāgarī, Grantha, Bāṅlā …).
+## Außerhalb
+- **Südostasien:** über mehrere Jahrhunderte wichtigste Inschriftensprache; Schriftlichkeit kommt meist über Sanskrit (Vo Canh, Mūlavarman, Pūrṇavarman), Volkssprachen erst danach.
+- Zentralasien, Tibet, Ostasien: Verbreitung v. a. mit dem Buddhismus.`);
+
+/* ───────────── EINHEIT 3 ───────────── */
+q(3, 'C', `Geschichte vedische Literatur: Kontextualisieren Sie die vedische Literatur innerhalb der frühen Geschichte Indiens.`, `
+## Verortung
+- Vedische Literatur: **ca. 1500–500 v. Chr.** (Genre-Fortsetzungen bis zur Zeitenwende) – gewachsen über wenigstens 1000 Jahre.
+- Sie liegt **zwischen den zwei archäologischen Meilensteinen:** erste Urbanisierung (Indus-/Harappa-Kultur, 3200–1300, Blüte 2600–1900) und zweite Urbanisierung (ab 600 v. Chr., Ganges-Ebene).
+- Michaels: zweite Epoche „Vedic Religions“ (1750–500 v. Chr.).
+## Inhalt
+- **Davor:** Induskultur – geplante Städte, Handel, Siegel; Schrift unentziffert, Religion unbekannt.
+- **Träger:** Sprecher des Indoarischen. Thesen: arische Migration aus Zentralasien (Streitwagen, Pferde; Selbstbezeichnung *ārya*), kulturelle Transformation (Kontinuität), modifizierte Migrationsthese (allmählicher Niedergang der Induskultur ab 2000, Wechselwirkung, Arier als dominierende Elite).
+- **Frühvedisch (bis ca. 1000):** Ṛgveda-Saṃhitā, Panjab; nomadische Lebensweise, temporäre Opferplätze, keine Tempel.
+- **Mittelvedisch (ab ca. 1000):** Sāma-, Yajur-, Atharvaveda; Brāhmaṇas; Ritualismus; Ausbreitung in die Ganges-Ebene (Painted Grey Ware 900–400); Vier-Stände-Ideal; Mahājanapadas.
+- **Spätvedisch (ab ca. 500):** Upaniṣaden, Sūtras – zeitgleich mit zweiter Urbanisierung und den asketischen Traditionen (Buddha, Mahāvīra).
+## Überlieferung
+- Über Jahrtausende **mündlich**, ohne Schrift, durch (männliche) Brahmanen; Zuverlässigkeit durch **Mnemotechniken** (Gesten, Zerlegung in Silben). Schrift ist erst mit Aśoka (3. Jh. v. Chr.) sicher belegt.
+## Bedeutung
+- Die Ṛgveda-Saṃhitā ist die **älteste literarische Quelle Südasiens**; ihre Formulierungen reichen z. T. in indo-iranische/indogermanische Zeit zurück (ca. 2500 v. Chr.).
+- Erste der drei großen frühen Literaturgruppen (Veda → asketische Traditionen → Klassik).`);
+q(3, 'C', `Gattungen und Inhalte vedischer Literatur: Geben Sie anhand von Beispielwerken einen Überblick über wichtige Gattungen und Inhalte der vedischen Literatur.`, `
+## Verortung
+- Ca. 1500–500 v. Chr.; Sprache: Vedisch (Altindoarisch); mündlich überliefert. Vier Veden × Schichten (Strata).
+## Die vier Veden (Saṃhitās = Sammlungen von Mantras)
+- **Ṛgveda** – Hymnen/Preisstrophen (*ṛc*); Priester: Hotṛ. Beispiel: RV 1.1 Hymne an Agni; RV 10.90 Puruṣasūkta (vier Stände).
+- **Sāmaveda** – Gesänge/Melodien (*sāman*); Udgātṛ.
+- **Yajurveda** – Opferformeln (*yajus*); Adhvaryu.
+- **Atharvaveda** – Zaubersprüche, Beschwörungen, „weiteres Wissen“; Brahman-Priester.
+## Schichten
+- **Saṃhitā:** Hymnen an Götter (Indra, Agni, Soma, Aśvins), um sie zum Opfer zu laden.
+- **Brāhmaṇa:** Ritualvorschriften und Ritualexegese, Legenden. Beispiel: **Śatapatha-Brāhmaṇa**, „Der Tod und die Götter“ (Schichtung des Feueraltars).
+- **Āraṇyaka:** esoterische Spekulation über die Bedeutung der Rituale.
+- **Upaniṣad:** philosophische Texte, hinterfragen den Sinn des Opfers. Beispiel: **Bṛhadāraṇyaka-Upaniṣad**, „Des Menschen Licht“; Chāndogya-Upaniṣad (Śvetaketu).
+- **Sūtras / Vedāṅgas:** knappe Merksätze – Kalpasūtras (Śrauta-, Gṛhyasūtras), Dharmasūtras, Phonetik, Grammatik (Pāṇinis Aṣṭādhyāyī), Metrik, Etymologie.
+## Entwicklungslinie (Erklärung)
+- Vom Opfer als Bewirtung der Götter (frühvedisch) → **Ritualismus** (mittelvedisch: es kommt auf den korrekten Vollzug an → Spezialisten und eigene Sammlungen) → Reflexion und Infragestellung (spätvedisch).`);
+
+q(3, 'A', `Wie heißen die drei großen frühen Literaturgruppen Südasiens?`, `**Vedische Literatur** – **frühe Literatur der asketischen Traditionen** – **klassische Literatur**. (Merkworte: „Veda“, „Askese“, „Klassik“.)`);
+q(3, 'A', `In welchen Sprachen sind die drei großen frühen Literaturgruppen Südasiens überwiegend verfasst worden?`, `Veda: **Vedisch** (Altindisch). Asketische Traditionen: **Mittelindisch** (Pāli, Ardha-Māgadhī). Klassik: **Sanskrit** (Altindisch).`);
+q(3, 'A', `Wann und wo hat die erste Urbanisierung in Südasien stattgefunden?`, `**3200–1300 v. Chr.** (Blüte 2600–1900) im **Industal** – Indus- bzw. Harappa-Kultur.`);
+q(3, 'A', `Nennen Sie zwei bedeutende Fundorte für die Induskultur.`, `**Harappa** und **Mohenjodaro** (auch Kalibangan; Lothal).`);
+q(3, 'A', `Welches Massenprodukt der Harappa-Kultur ist im Durchschnitt so groß wie eine Zwei-Euro-Münze?`, `Die **Siegel** (Durchmesser meist 2,54 cm).`);
+q(3, 'A', `Wann setzt die zweite Urbanisierung in Südasien ein?`, `**Ab ca. 600 v. Chr.** in der **Ganges-Ebene** (z. B. Vārāṇasī/Benares/Kāśī).`);
+q(3, 'B', `Gab es eine indoeuropäische Migration nach Südasien? Nennen Sie verschiedene Thesen dazu.`, `
+- **Aryan Migration Thesis:** Einwanderung aus Zentralasien; Selbstbezeichnung *ārya* („edel“); Streitwagen und Pferde; indogermanische Sprache → vedisches Sanskrit.
+- **Cultural Transformation Thesis:** Die arische Kultur entwickelte sich aus der Indus-Kultur im Austausch mit der dravidischen; Argument: Kontinuitäten (Painted Grey Ware, Religion, Sprache, Lebensweise).
+- **Modified Aryan Migration Thesis:** allmählicher Niedergang der Indus-Kultur ab 2000 v. Chr.; gleichzeitig Ankunft der Arier; Wechselwirkungen; Arier werden dominierende Elite; allmähliche Ausbreitung von Sprache und Kultur.
+- Quellenlage für Migration: Sprachvergleich (Indogermanisch), alte DNA, Grabbeigaben (Wagenräder, Pferdeknochen) – ab ca. 1500 v. Chr.`);
+q(3, 'B', `Geben Sie einen Überblick über die Epochen des Hinduismus.`, `
+Nach **Michaels 2004: 32**:
+- **1.** bis 1750 v. Chr.: vorvedische Religionen
+- **2.** 1750–500 v. Chr.: vedische Religionen (früh 1750–1200, mittel ab 1200, spät ab 850)
+- **3.** 500–200 v. Chr.: asketischer Reformismus
+- **4.** 200 v. Chr.–1100 n. Chr.: klassischer Hinduismus (vorklassisch ab 200 v., „Goldenes Zeitalter“ ab 300 n., Spätzeit ab 650)
+- **5.** 1100–1850: Sekten des Hinduismus, islamisch-hinduistischer Synkretismus
+- **6.** ab 1850: moderner Hinduismus (Neohinduismus ab 1850, missionarischer Hinduismus ab 1950)
+<small>Diese Folie laut Tutorium auswendig können! Achtung: Die Vorlesung selbst setzt früh-/mittelvedisch bei ca. 1000 v. Chr. an.</small>`);
+q(3, 'A', `Wurden die vedischen Texte von Anfang an schriftlich überliefert?`, `**Nein** – über Jahrtausende **mündlich**, ohne Verwendung von Schrift, durch (männliche) Brahmanen, gesichert durch Mnemotechniken.`);
+q(3, 'A', `Welche „Technik“ dokumentiert die Zuverlässigkeit der vedischen Überlieferung?`, `**Mnemotechniken:** z. B. Rezitation begleitet von bestimmten **Gesten** (Lehrer–Schüler, „Altar of Fire“) oder **Zerlegung des Textes in silbische Bestandteile**.`);
+q(3, 'A', `In welchem Zeitraum ist die vedische Literatur entstanden?`, `**Ca. 1500–500 v. Chr.** (über wenigstens 1000 Jahre gewachsen).`);
+q(3, 'A', `Wie heißt die älteste Sammlung vedischer Hymnen?`, `**Ṛgveda-Saṃhitā** (ca. 1200–1000 v. Chr., Panjab).`);
+q(3, 'A', `Was bedeuten die Worte ṛc, veda und saṃhitā im Kompositum „Ṛgvedasaṃhitā“?`, `*ṛc* = **Preisstrophe**, *veda* = **Wissen**, *saṃhitā* = **Sammlung** → „Sammlung des Wissens von den Preisstrophen“. (ṛc + veda → ṛgveda durch Sandhi.)`);
+q(3, 'A', `Was bedeutet das Wort agni-hotra?`, `**„Feuer-Spende“** (*agni* Feuer + *hotra* Spende): das zweimal tägliche Milchopfer ins Feuer – Kern des altindischen Kultus, bis heute praktizierte vereinfachte Form des vedischen Opfers (*yajña*).`);
+q(3, 'A', `Welcher Gott ist besonders zentral für das vedische Ritual?`, `**Agni** („Feuer“): Mittler zwischen Himmel und Erde, überführt die Opfergaben in die andere Welt; die Ṛgveda-Saṃhitā beginnt mit einer Hymne an ihn (RV 1.1).`);
+q(3, 'B', `Beschreiben Sie die Grundform des vedischen Opfers.`, `
+- Idee: die **Götter zu Gast laden** und durch ihre **Bewirtung** Vorteile erlangen – materiell (Vieh, Söhne) oder immateriell (Gesundheit, langes Leben, Himmel).
+- Ablauf: Ein **Feuer** wird entfacht, mit **Gras ein Sitz** für die Gäste bereitet, **Klöße** vorbereitet und **Soma** (Stimulanz-/Rauschgetränk) zubereitet.
+- Götter werden mit **Sprüchen und Liedern gepriesen**; die Gaben werden dem Feuer übergeben, das als **Gott Agni** sie in die andere Welt überführt.
+- Prinzip: Gabe gegen Gegengabe. Keine Tempel – temporäre Sakralorte.`);
+q(3, 'A', `Nennen Sie vedische Götter.`, `**Indra** (erschlägt Vṛtra mit dem *vajra*), **Agni** (Feuer), **Soma**, die **Aśvins**; Naturkräfte: Sūrya, Vāyu, Parjanya, Uṣas; soziale Prinzipien: Varuṇa, Mitra, Aryaman; Savitar, Tvaṣṭar; Nebengottheiten mit Nachleben: **Viṣṇu** und **Rudra** (→ Śiva).`);
+q(3, 'A', `Welcher Beruf wird in der frühvedischen Periode mit dem Wort brahmán bezeichnet?`, `Der **Sänger/Priester** – der Dichter („Strophenschmied“) der Hymnen. (Später ist „Brahman“ der Priester des Atharvaveda bzw. Aufseher des Opfers.)`);
+q(3, 'A', `Wie heißt die älteste literarische Quelle Südasiens?`, `Die **Ṛgveda-Saṃhitā**.`);
+q(3, 'B', `Aus welchen Elementen besteht der Ritualismus der mittelvedischen Periode?`, `
+- Grundgedanke: Ein **korrekt** ausgeführtes Opfer **verpflichtet** den Gott zur Gegengabe – jede Handlung muss korrekt und von **Experten** ausgeführt werden.
+- 1. Die **Strophen (ṛc)** müssen korrekt rezitiert werden.
+- 2. Die **Melodie (sāman)** des Vortrags muss stimmen.
+- 3. Die **Opferformeln (yajus)** müssen zur rechten Zeit gesprochen werden.
+- Folge: Spezialisten (Hotṛ, Udgātṛ, Adhvaryu, Brahman), eigene Saṃhitās, Ausbau der Rituale, erklärende Literatur (Brāhmaṇas).`);
+q(3, 'A', `Was bedeuten die Begriffe ṛc-, sāman- und yajus-?`, `*ṛc* = **(Preis-)Strophe**, *sāman* = **Melodie/Gesang**, *yajus* = **Opferformel/Opferspruch**.`);
+q(3, 'B', `Welches für den Ritualismus wichtige Spezialwissen wurde in der Ṛgveda-Saṃhitā, der Sāmaveda-Saṃhitā und der Yajurveda-Saṃhitā gesammelt?`, `
+- **Ṛgveda-Saṃhitā:** Strophen (*ṛc*) – Spezialist: **Hotṛ**
+- **Sāmaveda-Saṃhitā:** Melodien (*sāman*) – **Udgātṛ**
+- **Yajurveda-Saṃhitā:** Opferformeln (*yajus*) – **Adhvaryu**
+- (Atharvaveda-Saṃhitā: weiteres Wissen – **Brahman**)`);
+q(3, 'A', `Welche sind die „vier Veden“ und welchen zwei Perioden gehören sie an?`, `**Ṛgveda** – frühvedische Periode (bis ca. 1000 v. Chr.); **Sāmaveda, Yajurveda, Atharvaveda** – mittelvedische Periode (ab ca. 1000 v. Chr.).`);
+q(3, 'B', `Beschreiben Sie anhand des Textbeispiels „Der Tod und die Götter“ aus dem Śatapathabrāhmaṇa, worauf in der ritualistischen Periode der indischen Geistesgeschichte besonderes Augenmerk gerichtet wird.`, `
+- **Text:** Die Götter wollen Unsterblichkeit. Sie opfern und schichten den Feueraltar mit einer **unbestimmten** Zahl von Ziegeln – und erlangen sie **nicht**. Prajāpati: „Ihr nehmt zu viel oder zu wenig.“ Er nennt die genauen Zahlen (360 Umfassungssteine, 360 + 36 Yajuṣmatī-, 10 800 Lokampṛṇā-Ziegel). So werden die Götter unsterblich.
+- **Aussage:** Eine beliebige Ausführung führt nicht zum Resultat; erst das **detaillierte Wissen um die korrekte Ausführung** tut es.
+- **Einordnung:** Paradebeispiel für den Ritualismus der mittelvedischen Periode (Brāhmaṇa-Literatur, ab ca. 9. Jh. v. Chr.; Ritual: Agnicayana). Wissen (*veda*) = das zum korrekten Vollzug nötige Detailwissen; es begründet die Stellung der Experten (Brahmanen).`);
+q(3, 'A', `Nennen Sie ein Beispiel für ein Ritual der mittelvedischen Periode.`, `Z. B. **Agnicayana** (Schichtung des Feueraltars), **Aśvamedha** (Pferdeopfer), **Rājasūya** (Königsweihe), Voll- und Neumondopfer (*dārśapaurṇamāsa*), Tieropfer (*paśubandha*).`);
+q(3, 'A', `Geben Sie ein Beispiel für eine Literaturgruppe der spätvedischen Periode.`, `Die **Upaniṣaden** (oder die **Sūtras/Vedāṅgas**).`);
+q(3, 'B', `Unterscheiden Sie unterschiedliche Sprachgebräuche für den Begriff „Veda“, die sich aus einer historischen Perspektive ergeben.`, `
+- **veda0:** altindisches Wort, allgemein „Wissen“
+- **veda1** (ab mittelvedisch, 1000 v. Chr.): das „detaillierte Wissen“ zur korrekten Ausführung eines Opfers
+- **Veda2** (ab spätvedisch, 500 v. Chr.): die vier kanonisierten Saṃhitās
+- **Veda3** (klassische Periode): das gesamte Kulturwissen der vedischen Periode (Saṃhitās, Brāhmaṇas, Āraṇyakas, Upaniṣads, Sūtras)
+- **Veda4** (Neohinduismus, ab 1850): das gesamte Südasien entstammende Kulturwissen – dem Kolonialismus entgegengesetzt
+- **Veda5** (missionierende Strömungen, ab 1900): „uraltes überzeitliches Wissen“ aus dem Osten gegen den westlichen Materialismus
+- **Veda6** (Hindu-Nationalismus, ab 1990er): „jegliches irgendwie indisches Wissen“, populistisch instrumentalisiert`);
+
+/* ───────────── EINHEIT 4 ───────────── */
+q(4, 'C', `Welche zentralen Fragen schließen sich an die Vorstellung des Wesenskreislaufs an? Erläutern Sie diese Fragen mit Hinblick auf das Subjekt (ātman), seine Taten (karman) und seine Befreiung (mokṣa).`, `
+## Verortung
+- *Saṃsāra* („Wesenskreislauf“): anfangsloser Kreislauf von Geburt und Tod; in Quellen ab der **Mitte des 1. Jt. v. u. Z.** explizit fassbar (frühe Upaniṣaden; Schrifttum der Jainas, Buddhisten, Ājīvikas). Kontext: zweite Urbanisierung, Greater Magadha, Michaels’ „asketischer Reformismus“ (500–200 v. Chr.).
+- Kosmologische Vorstellung von kulturprägender Tragweite – vergleichbar dem Schöpfungsmythos der abrahamitischen Religionen oder der Urknalltheorie.
+## Die drei Fragen
+- **1. Subjekt – ātman oder anātman?** Wer oder was ist dem Kreislauf unterworfen? Haben die Wesen ein permanentes Selbst? → Jainas: ja (*jīva*); Upaniṣaden: ja (*ātman*); Buddhisten: nein (*anātman*).
+- **2. Befreiung – saṃsāra und mokṣa:** Ist Erlösung aus der leidvollen Welt möglich? → überall ja, aber: Jainas *kaivalya*, Buddhisten *nirvāṇa*, Ājīvikas automatisch nach festgelegter Zahl von Geburten.
+- **3. Taten – karman und jñāna:** Wird die Befreiung durch unser Tun verursacht? Welche Rolle spielt Erkennen (*jñāna*) und Wissen (*vidyā*)? → Jainas: Tatfolgen durch Askese aufzehren; Buddhisten: Ausgleich von rechtem Erkennen und rechtem Handeln; Ājīvikas: Handeln irrelevant; Upaniṣaden: Wissen entscheidend, das Selbst für manche vom Handeln nicht affiziert.
+## Beispiele
+- Saṃyuttanikāya 15 (Wesenskreislauf); Sūyagaḍa (Gewaltlosigkeit); BĀU 4.4.6 vs. 4.4.27 (Selbst als Agens aller Werke / als nicht affiziertes Agens des Erkennens).
+## Erklärung
+- Das Lebensmodell des *śramaṇa* (√śram „sich bemühen“) ist die Antwort auf dieses Weltbild – ein Paradigmenwechsel gegenüber dem vedischen Opferdenken (Ziel dort: Wohlstand, Himmel).`);
+q(4, 'C', `Nennen Sie wesentliche Unterschiede in den Positionen der frühen Jainas, Buddhisten, Ājīvikas und der besprochenen Denker der Upaniṣaden. / Vergleichen Sie ihre Positionen zu zentralen Fragen der Erlösung.`, `
+## Verortung
+- Mitte 1. Jt. v. u. Z., Ganges-Ebene (zweite Urbanisierung). Jainas, Buddhisten, Ājīvikas = Wanderasketen (*śramaṇa*); frühe Upaniṣaden = 4. Stratum des Veda. Gemeinsame Frage: Wie entkommt man dem saṃsāra?
+## Vergleich
+- **Jainas** – Selbst: ja, individuelle Seele (*jīva*), geistige Substanz. Bindung: Tatfolgen als **Materiepartikel** (*pudgala*), die an der Seele haften. Weg: **radikale Askese** + Gewaltlosigkeit (*ahiṃsā*) → alte Tatfolgen aufzehren, neue vermeiden. Ziel: *kaivalya* – die Seele verharrt für immer am Gipfel der Welt.
+- **Buddhisten** – Selbst: **nein** (*anātman*). Bindung: Verlangen, Unwissenheit (abhängiges Entstehen). Weg: Wissen am Beginn; **mittlerer Weg**, vier edle Wahrheiten – rechtes Erkennen + rechtes Handeln. Ziel: *nirvāṇa* – „Verwehen“ der Identitätsfaktoren; radikale Differenz zwischen Welt und Erlösung.
+- **Ājīvikas** – **Determinismus:** Handeln spielt keine Rolle; Erlösung tritt nach einer schier endlosen, festgelegten Zahl von Geburten **automatisch** ein.
+- **Frühe Upaniṣaden** – Selbst: ja (*ātman*), identisch mit *brahman*. Weg: **Wissen** (*jñāna/vidyā*) ist zentral. Für manche Denker ist das Selbst vom Handeln nicht affiziert und daher faktisch gar nicht gebunden (BĀU 4.4.27 gegenüber 4.4.6).
+## Wirkungsgeschichte
+- Ājīvika-Determinismus bis ins 12. Jh. in Südindien; Jaina-Position bis heute; Buddhismus in Südasien bis zum 12. Jh. wirkmächtig; Upaniṣaden-Position wirkt über Sāṅkhya/Yoga und Advaita-Vedānta bis in den heutigen Hinduismus.`);
+q(4, 'C', `Diskussion Textbeispiel „Licht des Menschen“: Diskutieren Sie unterschiedliche Aspekte der indischen (Geistes-)Geschichte, die am Textbeispiel „Das Licht des Menschen“ aus der Bṛhadāraṇyaka-Upaniṣad festgemacht werden können.`, `
+## Verortung
+- **Bṛhadāraṇyaka-Upaniṣad** (ab ca. 7. Jh. v. Chr.), 4. Stratum der vedischen Literatur, spätvedisch; östliche Ganges-Ebene (Videha).
+## Inhalt
+- Der Brahmane **Yājñavalkya** kommt zu **Janaka**, Fürst von Videha. Frage: Was dient dem Menschen als Licht? – Sonne → Mond → Feuer → Stimme → zuletzt das **Selbst** (*ātman/puruṣa*): der aus Erkenntnis bestehende, im Herzen inmitten der Lebenshauche leuchtende Puruṣa, der gleichbleibend beide Welten durchwandert.
+## Aspekte
+- **Realienkunde:** Das Gespräch findet beim **Agnihotra** statt.
+- **Kosmologie:** zwei Welten („diese“ und „jene“) mit Zwischenreich (Traum).
+- **Philosophem:** Lehre vom stets erkennenden Selbst (*puruṣa*) als Konstante vorübergehender Erscheinungen.
+- **Menschenbild:** Das Selbst leuchtet im Herzen inmitten des Lebensatems (*prāṇa*).
+- **Soziologie:** Brahmane (Wissensträger) und Großfürst (*mahārāja*, aus dem niederen Adel/*rājanya*) – die mittelvedische Literatur spiegelt die Interaktion dieser beiden Eliten.
+- **Geographie/Politik:** **Videha** = eines der Mahājanapadas (Stammesfürstentümer) am Ganges.
+## Erklärung
+- Zeigt den Übergang vom Ritual zur Spekulation: Das Opfer bildet den Rahmen, die Frage zielt aber auf das Selbst. Anschlussstellen: BĀU 4.4 (Selbst als Agens der Werke oder nicht), Wesenskreislauf, Brahman = Ātman.`);
+q(4, 'C', `Auf welchen Annahmen und Argumenten beruht Bronkhorsts Greater-Magadha-Hypothese, und welche Konsequenzen hätte sie, sollte sie zutreffen, für die kulturgeschichtliche Einordnung der indischen Ideengeschichte?`, `
+## Verortung
+- J. Bronkhorst, *Greater Magadha* (2007). „Greater Magadha“ = Kulturraum im **Osten** der Ganges-Ebene, benannt nach dem Reich der Maurya-Dynastie; städtische Kultur der zweiten Urbanisierung.
+## These (Folie)
+- **Wiedergeburt und Tatvergeltung sind keine Konsequenzen des vedischen Gedankenguts.** Sprecher des Vedischen haben diese Themen erst **im Kontakt** mit einer städtischen Kultur im Osten Indiens assimiliert und adaptiert.
+- Im Schrifttum der **asketischen Traditionen** (Jainas, Buddhisten, Ājīvikas) sind frühe Versionen dieser Themen erhalten.
+## Annahmen und Argumente
+- Zwei ursprünglich verschiedene Kulturräume: vedisch-brahmanisches Kernland im Westen (Kuru) – eigenständige Kultur im Osten.
+- Im älteren Veda (Saṃhitās, Brāhmaṇas) fehlt eine ausgearbeitete Lehre von saṃsāra und karman; Ziel dort: Wohlstand, Himmel.
+- Die Lehren treten zuerst im Osten auf – dort wirken Buddha und Mahāvīra; auch die Upaniṣad-Szenen spielen dort (Janaka von Videha).
+- <small>Ergänzung aus Bronkhorst 2007: Noch für den Grammatiker Patañjali (ca. 150 v. Chr.) gehört das Gebiet östlich des Zusammenflusses von Gaṅgā und Yamunā nicht zum brahmanischen Land; in den Upaniṣaden erscheint die neue Lehre teils als bisher den Brahmanen unbekanntes Wissen.</small>
+## Konsequenzen
+- Buddhismus und Jinismus wären **keine bloße Reaktion** auf bzw. Reform des Vedismus, sondern Erben einer eigenen Tradition.
+- Die Upaniṣaden wären nicht die Quelle der Karma-Lehre, sondern deren brahmanische **Aneignung**.
+- „Brahmanismus“ (ab ca. 500 v. Chr.) = Kombination von vedischem Ritualismus mit Gedankengut der asketischen Traditionen; die indische Ideengeschichte hat **zwei Wurzeln**, keine einlinige Entwicklung aus dem Veda.
+- Wichtig: Es ist eine **Hypothese** – in der Antwort als solche kennzeichnen.`);
+
+q(4, 'A', `Aus welchen drei Bereichen besteht der vedische Kosmos?`, `**Erde** (*bhūḥ*, Menschen) – **Luftraum/Atmosphäre** (*bhuvaḥ*, Vögel, Wolken, Sonne, Mond) – **Himmel** (*svaḥ*, Götter und Ahnen). (Dreiteilung, RV 10.121)`);
+q(4, 'A', `Welche zwei sozialen Klassen dominieren die vedischen Kulturperioden?`, `**Brahmanen** (*brāhmaṇa*, Wissensträger/Priester) und **Adel/Krieger** (*rājanya*, später *kṣatriya*) – Beispiel: Yājñavalkya und Janaka.`);
+q(4, 'A', `In welchem literarischen Werk werden die vier sozialen Stände (varṇa) zum ersten Mal genannt?`, `Im **Puruṣasūkta, Ṛgveda(-Saṃhitā) 10.90** (um 1000 v. Chr.).`);
+q(4, 'A', `Welche vier sozialen Klassen werden im Puruṣasūkta der Ṛgveda-Saṃhitā genannt?`, `**Brāhmaṇas** (Mund des Puruṣa), **Rājanyas** (Arme), **Vaiśyas** (Schenkel), **Śūdras** (Füße).`);
+q(4, 'A', `Welche drei sozialen Stände sind für die frühvedische Periode vorauszusetzen?`, `**Sänger/Priester** (*brahmán*), **Krieger/Adel** (*rājanya*), **einfaches Volk** (*viś*).`);
+q(4, 'A', `Bis wann reicht die frühvedische Periode in etwa?`, `Bis **ca. 1000 v. Chr.**`);
+q(4, 'B', `Im Übergang von der frühvedischen zur mittelvedischen Periode kommt es zu einer Änderung in der Idealisierung der Gesellschaftsstruktur. Worin besteht diese Änderung und mit welchem historischen Prozess wird sie erklärt?`, `
+- **Änderung:** von einer **Dreiteilung** (Sänger/Priester *brahmán*, Krieger/Adel *rājanya*, Volk *viś*) zum Ideal einer **Vierteilung in Stände** (*varṇa*): Brāhmaṇa, Rājanya, Vaiśya, **Śūdra** – erstmals im Puruṣasūkta (RV 10.90, um 1000 v. Chr.), mit kosmischer Begründung (Mund, Arme, Schenkel, Füße des Urmenschen).
+- **Historischer Prozess:** Ausbreitung der in Stämmen organisierten vedischen Kultur vom Panjab nach Osten in die Ganges-Ebene, **Sesshaftwerdung** und Zusammenschluss von Stämmen (*jana*) zu territorialen Fürstentümern (*mahājanapada*) unter Großfürsten; dabei Eingliederung/Unterordnung weiterer Bevölkerungsgruppen als vierter Stand. Archäologisch: Painted Grey Ware (900–400), später NBPW.
+- Hinweis: „Kaste“ ist für die vedische Zeit ein ungeeigneter Begriff (Michaels).`);
+q(4, 'A', `Nennen Sie den Namen eines sogenannten „Stammesfürstentums“ (mahājanapada).`, `Z. B. **Videha** (Osten; Fürst Janaka), **Kuru** (Westen), **Avanti** (Süden, Hauptstadt Ujjain), **Magadha**, Kosala.`);
+q(4, 'A', `Welchen Namen hat J. Bronkhorst dem Kulturraum gegeben, dessen Vorstellungen er in der Literatur der asketischen Traditionen bewahrt sieht?`, `**„Greater Magadha“** (nach dem Reich der Maurya-Dynastie, Hauptstadt Pāṭaliputra).`);
+q(4, 'B', `Welche Ideale kommen in Aśokas Inschriften zum Ausdruck, und wie lassen sie sich im Zusammenhang mit dem Schrifttum der asketischen Traditionen einordnen?`, `
+- **Ideale:** **Gewaltlosigkeit** (Verzicht auf das Töten von Lebewesen; Jäger und Fischer hören auf – Shar-i-Kuna-Inschrift, griechisch-aramäisch), Frömmigkeit/Wahrheit, Gehorsam gegenüber Eltern und Älteren, Selbstbeherrschung; **Dhammavijaya** („Eroberung durch Dhamma“ statt Krieg, nach Kalinga 262/261 v. Chr.); Wohlfahrt (Brunnen, Krankenhäuser).
+- **Religionsgeschichtlich:** Bekenntnis zum und Förderung des Buddhismus (Rupnath-Inschrift: *saṅgha*; Beiname *devānaṃpiya* „Götterliebling“).
+- **Einordnung:** Die Edikte (3. Jh. v. Chr.) sind die **ältesten erhaltenen Zeugen** einer Weltauffassung, die im Schrifttum der asketischen Traditionen (Buddhismus, Jinismus) breit ausgeführt wird. Deren früheste schriftliche Zeugnisse sind **jünger** als die Inschriften (Pāli-Kanon: 1. Jh. v. Chr. verschriftlicht), gehen aber auf ältere Überlieferung zurück.`);
+q(4, 'B', `Beschreiben Sie Grundzüge der kosmologischen Vorstellung des Wesenskreislaufs.`, `
+- *Saṃsāra*: Kreislauf von **Geburt und Tod**, in dem die Wesen **„anfangslos“** (*anādi*) von einer Existenzform (*jāti*) zur nächsten wechseln.
+- Die menschliche Existenz ist nur **eine von vielen** möglichen Existenzformen (Elementarwesen, Pflanzen, Tiere, Höllen- und Himmelswesen, Menschen; Jainas: 8,4 Millionen).
+- Die Art der Wiedergeburt hängt an den **Taten** (*karman*); der Kreislauf ist **leidvoll**.
+- Eine **Befreiung** (*mokṣa*, *nirvāṇa*) ist möglich – das Lebensmodell des Asketen (*śramaṇa*) ist die Antwort darauf.
+- „Rede- und Denkklischee aller indischen Religionsgemeinschaften“; eine der wichtigsten regulativen Ideen der indischen Geistesgeschichte (Halbfass). Explizit fassbar ab Mitte 1. Jt. v. u. Z.`);
+q(4, 'A', `Was bedeutet das Wort saṃsāra und von welcher Maschinerie des alltäglichen Lebens dürfte das kosmologische Sinnbild abgeleitet worden sein?`, `Von der Wurzel **√sṛ mit Präfix sam** – „zusammenfließen, wandeln“ → **„Wesenskreislauf“**. Das Sinnbild dürfte vom **Rad (*cakra*) einer Wasserschöpfmaschinerie** abgeleitet sein (Zin/Schlingloff 2007).`);
+q(4, 'A', `Bitte übersetzen Sie die Worte ātman und anātman, saṃsāra und mokṣa, karman, jñāna und vidyā.`, `*ātman* – **Selbst**; *anātman* – **Nicht-Selbst** (kein permanentes Selbst); *saṃsāra* – **Wesenskreislauf**; *mokṣa* – **Befreiung/Erlösung**; *karman* – **Tat, Handlung (und ihre Folgen)**; *jñāna* – **Erkennen/Erkenntnis**; *vidyā* – **Wissen**.`);
+q(4, 'B', `Welche Rolle spielt die asketische Praxis im Erlösungsweg der Jainas?`, `Die **zentrale**: Asketische Praktiken haben die Funktion, **vergangene Tatfolgen Schritt für Schritt aufzuzehren** und **zukünftige Tatfolgen zu vermeiden**. Da so gut wie alles belebt ist, kann man auf Schritt und Tritt Leben schädigen – daher strenge **Gewaltlosigkeit** (*ahiṃsā*). Erlösung ist erst nach Aufzehrung **aller** Tatfolgen möglich.`);
+q(4, 'B', `Beschreiben Sie den Erlösungsweg gemäß der Lehre der Jainas.`, `
+- **Ausgangslage:** Die Seele (*jīva*) ist eine geistige Substanz; Tatfolgen sind **Materiepartikel** (*pudgala*), die sich an sie heften. Der Grad der Befleckung bestimmt die Wiedergeburt (Elementarwesen, Pflanze, Tier, Höllen-/Himmelswesen, Mensch).
+- **Weg:** Gewaltlosigkeit (*ahiṃsā*) gegenüber allen Lebewesen → keine neuen Tatfolgen; **radikale Askese** → alte Tatfolgen aufzehren.
+- **Ziel:** vollständige Reinigung vom Stoff = Erlösung; die befreite Seele verharrt für immer in **„Abgeschiedenheit“ (*kaivalya*) am Gipfel der Welt** (Kosmos als Weltenmann, *lokapuruṣa*).
+- Textbeispiel: Sūyagaḍa (Śvetāmbara-Kanon), Gebot der Gewaltlosigkeit.`);
+q(4, 'B', `Unterscheiden Sie die Konzeption des Subjekts und seiner Erlösung vom Wesenskreislauf im Jinismus von der des Buddhismus.`, `
+- **Jinismus:** Es gibt ein permanentes Subjekt – die **individuelle Seele (*jīva*)**, Teil einer ewigen Weltordnung. Erlösung = die Seele befreit sich von der Materie und **bleibt bestehen**, für immer in *kaivalya* am Gipfel der Welt. Weg: Askese, Aufzehren der Tatfolgen.
+- **Buddhismus:** Die Annahme eines Subjekts ist ein **Irrtum** – kein permanentes Selbst (*anātman*). **Radikale Differenz** zwischen dem Zustand in der Welt und in der Erlösung: Der Weg löst die Faktoren auf, die Identität ausmachen; Erlösung = **„Verwehen“ (*nirvāṇa*)** der Identitätsfaktoren. Weg: Wissen am Beginn; mittlerer Weg, rechtes Erkennen + rechtes Handeln (vier edle Wahrheiten, abhängiges Entstehen).`);
+q(4, 'B', `Nennen Sie die zentralen Konzepte der frühen Upaniṣaden und erläutern Sie diese kurz.`, `
+- **Brahman:** „absolute Wirklichkeit“ – Grundlage des Universums und Macht der vedischen Sprache und Rituale; verdichtet in der Silbe **Oṃ**.
+- **Ātman:** das Selbst – das, was uns das Gefühl der eigenen Existenz gibt; unermesslich, unsterblich, unveränderlich.
+- **Māyā:** „Materialität/Illusion“ – die vergängliche materielle Welt, die die Sinne als real und vielfältig wahrnehmen.
+- **Brahman = Ātman:** zentrale Gleichsetzung; alles andere ist vergänglich.
+- Dazu: **Wissen** (*vidyā/jñāna*) als Weg zur Befreiung; Lehre bei einem **Guru**; saṃsāra, karman, mokṣa.
+- Rahmen: Upaniṣaden lehnen den Veda nicht ab, sondern ergänzen ihn; ca. 600–400 v. u. Z.; später „Vedānta“ („Ende/Essenz des Veda“); keine einheitliche Lehre.`);
+q(4, 'B', `„Brahman = Ātman.“ Was ist damit gemeint in den Upaniṣaden?`, `Die **Identität** der absoluten Wirklichkeit, die dem ganzen Universum zugrunde liegt (*brahman* – zugleich die Macht hinter vedischer Sprache und Ritual), mit dem **innersten Selbst** des Einzelnen (*ātman*). Wer das erkennt, erlangt Befreiung; alles andere ist vergänglich (*māyā*). Klassische Formulierung: *tat tvam asi* („das bist du“) in der Belehrung Śvetaketus (Chāndogya-Upaniṣad 6).`);
+q(4, 'B', `Welche zentralen Aspekte der upaniṣadischen Denkwelt werden durch die Geschichte von Śvetaketu in der Chāndogya-Upaniṣad veranschaulicht?`, `
+- **Unzulänglichkeit der vedischen Rituale / des bloßen Veda-Studiums:** Śvetaketu kommt nach 12 Jahren Studium eingebildet zurück – das Entscheidende kennt er nicht.
+- **„Wahre“ Erkenntnis des Brahman:** jenes Wissen, „durch das Ungehörtes gehört wird“ – wie man an einem Klumpen Ton alles Tönerne erkennt.
+- **Identität von Brahman und Ātman** (*tat tvam asi*).
+- **Bedeutung eines Guru:** Der Vater Uddālaka Āruṇi belehrt ihn – Wissen wird persönlich weitergegeben.
+- Form: Erzählungen und Gleichnisse veranschaulichen philosophische Wahrheiten.`);
+
+/* ───────────── EINHEIT 5 ───────────── */
+q(5, 'C', `Wie ist der Begriff „Hinduismus“ zu verstehen? Beschreiben Sie seine Entstehungsgeschichte und diskutieren Sie, was bei seiner Verwendung im Rahmen der indischen Religionsgeschichte zu beachten ist bzw. inwiefern der Begriff problematisch sein kann.`, `
+## Entstehungsgeschichte
+- **„Hindu“ – ursprünglich geographisch:** altpersisch *hinduš* < vedisch *síndhu* („Fluss“, der Indus). Erstmals in einer **persischen Inschrift des 5. Jh. v. Chr.** belegt (Gandhara und Sind waren persische Provinzen); bezeichnet das Gebiet am/jenseits des Indus und seine Bevölkerung.
+- Später in verwandten Formen im Griechischen und Arabischen.
+- **Britische Kolonialzeit:** „Hindu“ wird zunehmend **religiöse Kategorie**, auch zur Abgrenzung von Muslimen und Christen.
+- **„Hinduismus“ (Hinduism):** etabliert sich im **frühen 19. Jh.** als Sammelbegriff für religiöse Traditionen Indiens (Folie Begriffsklärung: als dominantes Wertesystem erfasst ab Mitte 19. Jh., im Kontakt mit Missionaren und Kolonialbeamten).
+## Was er heute umfasst
+- Eine große **Vielfalt** von Traditionen, Glaubensvorstellungen und Praktiken, die sich erheblich unterscheiden und teils widersprechen – bei zahlreichen Gemeinsamkeiten. Diskussionsfrage: „Hinduismen“?
+## Was zu beachten ist / Probleme
+- **Fremdbezeichnung** und **junger** Begriff – nicht unbesehen auf frühe Epochen rückprojizieren (Anachronismus).
+- Für die Frühzeit präziser: **Vedismus** (ab ca. 1000 v. Chr., Wertesystem der Opferpriester) und **Brahmanismus** (ab ca. 500 v. Chr., Verbindung von vedischem Ritualismus mit Gedankengut der asketischen Traditionen).
+- Suggeriert **Einheitlichkeit**, wo Vielfalt herrscht; Grenzen zu Buddhismus, Jinismus u. a. waren historisch nicht immer eindeutig.
+- Periodisierung nutzen: Michaels’ Epochen („Hinduismus“ in Anführungszeichen).
+- Politische Aufladung (vgl. Veda4–6: Neohinduismus, Hindu-Nationalismus).`);
+q(5, 'C', `Beschreiben Sie die wichtigsten Veränderungen (paradigm shifts) von der vedischen Ritualkultur zur Ritualkultur des klassischen Hinduismus. Wie lassen sich diese Entwicklungen zeitlich ungefähr einordnen?`, `
+## Zeitliche Einordnung
+- Vedische Ritualkultur: **ca. 1500–200 v. Chr.**; klassischer Hinduismus: **ca. 200 v. Chr.–500 n. Chr.** (Folie); bei Michaels: Vedic Religions 1750–500, Ascetic Reformism 500–200 v. Chr., Classical Hinduism 200 v.–1100 n. Chr.
+- Dazwischen als Scharnier: zweite Urbanisierung, asketische Traditionen, Brahmanismus (ab ca. 500 v. Chr.); politisch Maurya → Kleinkönigreiche → Gupta.
+## Gegenüberstellung
+- **Götterbilder/Tempel:** keine zentrale Rolle von Bildern, temporäre Opferstätten → zunehmende Bedeutung von **Götterbildern und Tempeln**.
+- **Ritualform:** Opfer (*yajña*) im Zentrum → Verehrung durch ***pūjā***, im Tempel und zu Hause.
+- **Gottheiten:** viele Gottheiten ohne dauerhaft dominierende Hauptgottheit → in vielen Traditionen besondere Verehrung **einer** Gottheit (Viṣṇu, Śiva, die Göttin).
+- **Beziehung:** Gabe und Gegengabe, Ritualexperten → **persönliche Beziehung** Mensch–Gottheit; ***bhakti*** (liebende Hingabe) als Weg zur Erlösung.
+- **Heilsziel:** noch keine ausgearbeitete saṃsāra-Lehre; Ziel Wohlstand/Himmel → **saṃsāra, karman, mokṣa** als Rahmen.
+## Erklärung
+- Die Verschiebung läuft über die Infragestellung des Rituals (Upaniṣaden), die asketischen Traditionen und deren Integration (Brahmanismus, varṇāśramadharma, puruṣārthas); Textzeugen des Neuen: Epen, Bhagavadgītā, Manusmṛti, Purāṇas.`);
+q(5, 'C', `Im Übergang von der frühvedischen zur mittelvedischen Periode kommt es zu einer Veränderung in der idealisierten Gesellschaftsordnung. Worin besteht diese Veränderung und mit welchem historischen Prozess wird sie erklärt?`, `
+## Verortung
+- Um **1000 v. Chr.**; Übergang Ṛgveda → jüngere Saṃhitās/Brāhmaṇas; Raum: vom Panjab in die Ganges-Ebene.
+## Veränderung
+- Frühvedisch (bis ca. 1000): **Dreiteilung** – Sänger/Priester (*brahmán*), Krieger/Adel (*rājanya*), einfaches Volk (*viś*).
+- Ab Beginn der mittelvedischen Zeit: Ideal einer **Vierteilung in Stände (*varṇa*)** – Brāhmaṇa, Rājanya (Kṣatriya), Vaiśya, **Śūdra**.
+## Textbeispiel
+- **Puruṣasūkta, Ṛgveda 10.90** (um 1000 v. Chr.): Die Stände entstehen aus Mund, Armen, Schenkeln, Füßen des Urmenschen – die Ordnung wird **kosmisch legitimiert** (wieder aufgenommen in Manusmṛti 1.31).
+## Historischer Prozess
+- Ostwärts-Ausbreitung der in Stämmen organisierten vedischen Kultur (Painted Grey Ware 900–400), **Sesshaftwerdung**, Zusammenschluss von Stämmen (*jana*) zu territorialen Fürstentümern (*mahājanapada*) unter Großfürsten; Eingliederung weiterer Bevölkerungsgruppen als dienender Stand.
+- Zugleich **Ritualismus:** Brahmanen und Adel als die zwei dominierenden Eliten, die aufeinander angewiesen sind.
+## Präzisierung
+- Es handelt sich um ein **Ideal** (brahmanische Ordnungsvorstellung), nicht um eine Beschreibung der Wirklichkeit; „Kaste“ ist für die vedische Zeit ungeeignet; *varṇa* ≠ *jāti*.`);
+q(5, 'C', `Skizzieren Sie Patrick Olivelles Hypothese zur Entstehungsgeschichte des varṇāśramadharma-Systems und erläutern Sie seine Hauptargumente.`, `
+## Verortung
+- P. Olivelle, *The Āśrama System. The History and Hermeneutics of a Religious Institution* (1993). *varṇa-āśrama-dharma* = die sich aus Stand und Lebensstufe ergebenden Pflichten – Normensystem des klassischen Hinduismus.
+## Laut Folie
+- Das Wertesystem **hat eine Geschichte**. Manche Praktiken wurzeln deutlich in der vedischen Lebenswelt (Feuerkult, Auswendiglernen vedischer Texte, Ritualismus zwischen Brahmanen und Adel); andere sind in der **Kritik** greifbar, die in manchen Upaniṣaden daran geübt wird (Entsagung, Wissen statt Ritual).
+- Die Systematisierung der vier āśramas hat sich **schrittweise** entwickelt (Dharmasūtras → Manusmṛti); *mokṣa* kam erst später als viertes Lebensziel zum *trivarga* (dharma, artha, kāma).
+## Olivelles Hypothese <small>(ergänzt aus Olivelle 1993 / Flood 2003 – auf den Folien nur als Literaturhinweis)</small>
+- Das āśrama-System ist eine **brahmanische theologische Konstruktion** (ca. Mitte 1. Jt. v. Chr., urbanes Umfeld), die die neuen, asketisch-zölibatären Lebensformen in den brahmanischen Dharma **integrieren** sollte.
+- **Ursprüngliche Form (Dharmasūtras):** vier āśramas als **gleichberechtigte, dauerhafte, frei wählbare Lebensweisen** für den erwachsenen Mann nach dem Veda-Studium – **keine** Abfolge.
+- **Klassische Form (Manusmṛti, um die Zeitenwende/2. Jh. n. Chr.):** Umdeutung zu **aufeinanderfolgenden Lebensstufen** (Schüler → Haushalter → Waldeinsiedler → Entsagender), Entsagung erst im Alter; Verbindung mit den varṇas (nur Zweimalgeborene) zum varṇāśramadharma.
+## Hauptargumente
+- Die ältesten Belege (Āpastamba, Gautama, Baudhāyana, Vasiṣṭha) beschreiben die āśramas als Wahlmöglichkeiten; einige Autoren **lehnen** das System ab und lassen nur den Haushalter gelten → es war neu und umstritten.
+- In der älteren vedischen Literatur fehlt der Begriff; das Ideal dort ist der opfernde Haushalter.
+- Die Stufenfolge „entschärft“ den Konflikt zwischen Haushalter-Ideal und Entsagung – eine Antwort auf die Herausforderung durch die śramaṇa-Traditionen.`);
+
+q(5, 'A', `Wann und wo ist der Begriff „Hindu“ erstmals in den erhaltenen Quellen belegt?`, `In einer **(alt)persischen Inschrift des 5. Jh. v. Chr.** (*hinduš*): geographische Bezeichnung für das Gebiet am/jenseits des Indus und seine Bewohner.`);
+q(5, 'A', `Welche drei historischen Schwerpunktperioden haben wir für den Zeitraum vom 4. Jh. v. u. Z. bis zum 5. Jh. u. Z. behandelt?`, `
+- **1.** Erstes Großreich: **Mauryas**, 4.–2. Jh. v. Chr.
+- **2.** „The dark period“: **Kleinkönigreiche**, 2. Jh. v. Chr.–4. Jh. n. Chr. (Indo-Griechen, Shakas, Kushanas, Shatavahanas)
+- **3.** Zweites Großreich: **Guptas**, 4.–5. Jh. n. Chr.`);
+q(5, 'A', `Wie datiert Axel Michaels in seiner Einteilung der indischen Religionsgeschichte die Epochen „Ascetic Reformism“ und „Classical Hinduism“?`, `**Ascetic Reformism: 500–200 v. Chr.** · **Classical Hinduism: 200 v. Chr.–1100 n. Chr.** (vorklassisch ab 200 v., Golden Age ab 300 n., Late Age ab 650 n. Chr.).`);
+q(5, 'B', `Was ist unter „Vedismus“ und „Brahmanismus“ zu verstehen, und worin besteht der Unterschied?`, `
+- **Vedismus (ab ca. 1000 v. Chr.):** Wertesystem, das wesentlich von den im **Feuerkult** tätigen **Opferpriestern** entwickelt wurde und in der vedischen Literatur dokumentiert ist.
+- **Brahmanismus (ab ca. 500 v. Chr.):** Wertesystem, das gebildete, gelehrte Gruppen in der **aktiven Auseinandersetzung mit asketischen Gruppierungen** (frühe Jainas, Buddhisten) entwickelt haben.
+- **Unterschied:** Im Brahmanismus werden Elemente des vedischen Ritualismus **mit Gedankengut der asketischen Traditionen kombiniert** (saṃsāra, karman, mokṣa, Entsagung).
+- (**Hinduismus:** erst ab dem 19. Jh. so erfasst.)`);
+q(5, 'A', `Wie sind die Dharmasūtras und die Manusmṛti zeitlich einzuordnen?`, `**Dharmasūtras:** ca. 400–200 v. u. Z. (Olivelle: 3.–2. Jh. v. u. Z.; nur näherungsweise). **Manusmṛti:** vermutlich um das **2. Jh. u. Z.** (Übersichtstabelle: 1. Jh. v. / 2. Jh. n. Chr.).`);
+q(5, 'B', `Skizzieren Sie die Schöpfungsgeschichte nach Manusmṛti 1.1–31.`, `
+- **Rahmen:** Seher bitten Manu, den Dharma aller Stände zu lehren.
+- Am Anfang ist die Welt Dunkel; der **Selbstseiende** (der Herr) wird manifest, schafft zuerst die **Wasser** und legt seinen Samen hinein.
+- Daraus wird ein **goldenes Ei**; darin gebiert er sich selbst als **Brahmā**, Urvater der Welten (die Wasser heißen *nārā* → Nārāyaṇa).
+- Nach einem Jahr teilt er das Ei durch Gedankenkraft: **Himmel und Erde**, Atmosphäre dazwischen, Himmelsrichtungen, Wasser.
+- Aus sich formt er **Geist, „Ich-Macher“, Sinnesorgane, Elemente** – daraus alle Lebewesen.
+- Er schafft **Götter und Opfer**, den dreifachen **Veda** (Ṛg, Yajus, Sāman), Zeit, Gestirne, Flüsse, Berge; Askese, Sprache, Lust, Zorn.
+- Er trennt **dharma von adharma** (Ordnung von Unordnung) und weist jedem Wesen seine Taten/Eigenschaften zu.
+- **Vers 31:** Zur Vermehrung der Welten lässt er **Brahmanen, Kṣatriyas, Vaiśyas und Śūdras aus Mund, Armen, Schenkeln und Füßen** entstehen (vgl. Puruṣasūkta).
+- Pointe: Die Gesellschaftsordnung ist Teil der **Schöpfungsordnung**.`);
+q(5, 'B', `Was ist der Unterschied zwischen śruti- und smṛti-Literatur?`, `
+- **Śruti („das Gehörte“):** als **nicht von Menschen verfasst** (*apauruṣeya*) geltende vedische Offenbarung – die vier Veden mit ihren Textschichten.
+- **Smṛti („das Erinnerte“):** traditionsgebundene, **menschlich überlieferte** Texte – darunter die Dharma-Literatur (Manusmṛti), Epen.`);
+q(5, 'A', `Wurde das Arthaśāstra von Kauṭilya (Kauṭalya) verfasst? Begründen Sie Ihre Antwort in einem Satz.`, `**Nicht in der überlieferten Form:** Es wird traditionell Kauṭilya (Cāṇakya), dem Berater Candragupta Mauryas, zugeschrieben, doch nach Olivelle entstand die überlieferte Textgestalt in mehreren Phasen bis etwa ins 3. Jh. u. Z.`);
+q(5, 'B', `Mit welchen Themen beschäftigt sich das Arthaśāstra?`, `
+- Lehrtext über **Herrschaft, Staatsführung und politische Strategie** (*artha* = Macht und Wohlstand).
+- **Innenpolitik:** Königtum, Verwaltung, Wirtschaft, Steuern, Rechtsprechung, Strafwesen.
+- **Außenpolitik:** Diplomatie, Bündnisse, Spionage, Kriegsführung, Expansion – Modell des **rājamaṇḍala** („Kreis der Könige“): der eroberungswillige Herrscher (*vijigīṣu*); Nachbar = Feind (*ari*), dessen Nachbar = Freund (*mitra*).
+- **Quellenkritik:** normativer Lehrtext, keine Beschreibung der politischen Wirklichkeit (deskriptiv oder präskriptiv?).`);
+q(5, 'A', `Wie ist das Arthaśāstra zeitlich einzuordnen?`, `**Umstritten** – zwischen dem **4. Jh. v. u. Z. und dem 3. Jh. u. Z.**; nach Olivelle in mehreren Phasen bis etwa ins 3. Jh. u. Z. entstanden.`);
+q(5, 'A', `Nennen Sie die vier āśramas. Nennen Sie die Sanskrit-Begriffe und ihre jeweiligen Übersetzungen.`, `
+- ***brahmacārin*** (brahmacarya) – Schüler (Veda-Studium, Keuschheit)
+- ***gṛhastha*** – Haushalter
+- ***vānaprastha*** – Waldeinsiedler
+- ***saṃnyāsin*** (saṃnyāsa) – Entsagender`);
+q(5, 'B', `Was ist der Unterschied zwischen varṇa und jāti?`, `
+- ***varṇa*** („Farbe, Art, Kategorie“): **vier** hierarchisch geordnete Kategorien (Brahmanen, Kṣatriyas, Vaiśyas, Śūdras) – vor allem ein **brahmanisches Ordnungsideal**, nicht unmittelbar die soziale Wirklichkeit.
+- ***jāti*** („Geburt, Abstammung“): **zahlreiche**, regional unterschiedliche soziale Gruppen; Zugehörigkeit meist durch Geburt, oft mit Beruf und Heiratsregeln verbunden; Zuordnung zu den varṇas nicht immer eindeutig.`);
+q(5, 'A', `Nennen Sie die vier varṇas. Nennen Sie die Sanskrit-Begriffe und ihre jeweiligen Übersetzungen.`, `
+- ***brāhmaṇa*** – Brahmanen: Gelehrte, Priester, Lehrer
+- ***kṣatriya*** (älter *rājanya*) – Könige, Krieger, Adel
+- ***vaiśya*** – Bauern, Händler, Handwerker
+- ***śūdra*** – Arbeiter, Diener`);
+q(5, 'A', `Was bedeutet dvija? Geben Sie eine Übersetzung und eine kurze Erklärung.`, `**„Zweimalgeborener“:** Männer der drei oberen varṇas; die vedische Initiation (*upanayana*) gilt als „zweite Geburt“ und ist Voraussetzung für das Veda-Studium.`);
+q(5, 'A', `Was sind die vier puruṣārthas? Nennen Sie die Sanskrit-Begriffe und ihre jeweiligen Übersetzungen.`, `
+Die vier „Ziele des Menschen“:
+- ***dharma*** – Pflicht, Recht, Ordnung
+- ***artha*** – Gewinn, politische Macht, materieller Wohlstand
+- ***kāma*** – sinnlicher und ästhetischer Genuss
+- ***mokṣa*** – Befreiung aus dem saṃsāra
+Ursprünglich drei (*trivarga*: dharma, artha, kāma); mokṣa kam später hinzu.`);
+q(5, 'B', `Welche Rolle spielen die puruṣārthas im Manusmṛti?`, `
+- Die sich aus Stand und Lebensstufe ergebenden Pflichten (*varṇāśramadharma*) erscheinen als Elemente eines Normen- und Wertesystems, dem die **vier Lebensziele zugeordnet** sind.
+- Zuordnung (Michaels): **Haushalter** – artha, kāma, dharma; **Entsagender** – mokṣa.
+- Als Dharmaśāstra stellt die Manusmṛti den ***dharma*** ins Zentrum: individuelle Pflichten (*svadharma*) nach varṇa, āśrama und Umständen; artha und kāma sind ihm untergeordnet.
+- Bezogen vor allem auf Männer der drei oberen varṇas. Konflikte zwischen den Zielen sind ein großes Thema der Epen.
+<small>Die Folien geben hier nur das Schema – ggf. in der Vorlesungsmitschrift ergänzen.</small>`);
+q(5, 'A', `Nennen Sie fünf zentrale Themen, die in der Manusmṛti behandelt werden.`, `
+- Weltschöpfung und kosmische Ordnung
+- Pflichten (*dharma*) der vier varṇas
+- Lebensstadien (*āśramas*)
+- Rechtsprechung, Vergehen und Strafen (Königtum)
+- Sünden und Sühnehandlungen (*prāyaścitta*)
+- weiters: Gruppen außerhalb der vier varṇas; karma und Wiedergeburt; Reinheit; Vorschriften für Frauen`);
+q(5, 'B', `Was versteht man unter Sūtra-Literatur? Geben Sie zwei Beispiele.`, `**Knapp formulierte Lehrtexte in kurzen Merksätzen** (aphoristische Prosa), die das immer komplexere Wissen systematisch zusammenfassen; spätvedisch. Beispiele: **Śrautasūtras** (feierliche Opfer), **Gṛhyasūtras** (häusliche Rituale), **Dharmasūtras** (z. B. Āpastamba), **Pāṇinis Aṣṭādhyāyī** (Grammatik, ca. 4. Jh. v. Chr.).`);
+
+const UNITS = [
+{ n: 1, t: 'Gegenstand, Geschichte, Quellen und Methoden', d: '14.10.2026 · Mirnig', file: '01_STEOP_…_01', secs: [
+['In einem Satz', `Indologie ist die systematische Erforschung des indischen und der indisch geprägten Kulturräume **anhand ihrer sprachlichen Quellen** – eine Textwissenschaft, die diese Quellen in den Primärsprachen historisch-kritisch versteht und erklärt.`],
+['Raum und Begriffe', `
+- Südasien heute: Indien, Pakistan, Bangladesch, Nepal, Bhutan, Sri Lanka, Malediven (Afghanistan je nach Definition). **Moderne Staatsgrenzen sind keine historischen Grenzen.**
+- „Indic world“: Hilfsbegriff für überregionale Verflechtungen – kein Staat, keine passive Übernahme.
+- Südasien ist kein einheitlicher Kulturraum; nicht alle Traditionen sind Sanskrittraditionen.
+- Zwei dominante Sprachfamilien: Indoarisch und Dravidisch.
+- Basiskategorien: **Wort – Schrift – Sprache** (वेद / veda / „Wissen“ = Devanāgarī · Sanskrit · Übersetzung).`],
+['Quellentypen → Schlüsseldisziplinen', `
+- Artefakte → **Archäologie** (Steinwerkzeuge, Felsmalerei, Keramik, Ruinen, Grabbeigaben)
+- alte DNA → **Genetik**
+- Münzen → **Numismatik** (ab 6./5. Jh. v. Chr.)
+- menschliches Verhalten → **Anthropologie**
+- Sprache → **Linguistik**
+- Schrift, Text → **Philologie** ← hier ist die Indologie verortet; die anderen sind Hilfswissenschaften`],
+['Drei Abgrenzungen', `
+- Indologie ≠ Geschichte des vormodernen Südasiens (dafür braucht es mehr als sprachliche Quellen)
+- Indologie ≠ Südasienkunde (Ausstrahlung nach Zentral-, Ost-, Südostasien, Tibet; Sanskrit-Kosmopolis)
+- Indologie ≠ nur Vormoderne (vieles lebt bis heute fort – Witzel 2003: 8)
+- Überlappung mit Religionswissenschaft, Philosophie, Anthropologie`],
+['Frühe Geschichte im Überblick', `
+- Urgeschichte: Jäger und Sammler; früher Ackerbau (Dörfer ab ca. 7000 v. Chr.)
+- Frühgeschichte ab 3. Jt.: Induskultur; indoarische Migration (ab ca. 1500) → Veda
+- Historische Zeit ab ca. 5. Jh. v. Chr.: persische/griechische, dann einheimische Schriftquellen
+- **Eine Zeitleiste ist kein Textstammbaum:** politische, sprachliche, literarische Perioden decken sich nicht; Texte werden lange überliefert und verändert.`],
+['Indologisch arbeiten: zwei Beispiele', `
+- **Liṅgodbhava-Mythos:** Geschichte + Quelle erfassen → Parallelversionen suchen → Quellen verorten (Purāṇas, Śivadharmaśāstra, Tantras; Manuskripte; Inschriften bis Kambodscha) → vergleichen.
+- **Inschriften** (Aśoka; Allahabad-Säule Samudraguptas): Wer spricht – zu wem? Welchem Zweck dient sie? Was belegt sie, was behauptet sie nur?
+- Primärquelle = Gegenstand der Untersuchung; Sekundärliteratur = hilft, sie zu verstehen.`],
+['Fünf Literaturgruppen (Merkworte)', `Veda · Asketen · Epos · Systematik · Geschichtenozean`],
+['Verwechslungsgefahr', `
+- Maurya-Reich (321–185) ≠ Regierungszeit Aśokas (268–232) ≠ Harappa (2600–1900)
+- Erste Dörfer (7000) ≠ erste Städte (3. Jt.)
+- Hilfswissenschaft (für die Indologie) ≠ unwichtig: für die Geschichte Südasiens sind alle nötig.`]
+]},
+{ n: 2, t: 'Sprachen und Schriften des vormodernen Südasiens', d: '21.10.2026 · Zeitlhuber', file: '02_StEOP …', secs: [
+['In einem Satz', `Sprache, Schrift und Sprachfamilie sind strikt zu trennen: Dieselbe Schrift schreibt viele Sprachen, dieselbe Sprache wird in vielen Schriften geschrieben – und Südasien ist über alle Familiengrenzen hinweg ein Sprachbund.`],
+['Sprachfamilien', `
+- **Indoarisch** und **Iranisch** (= Indoiranisch < Indogermanisch; Nuristani oft dritter Zweig)
+- **Dravidisch:** Süd (Tamiḻ, Malayāḷam, Kannaḍa), Südzentral (Telugu), Zentral (Kolami, Parji), Nord (Kuṛux, Malto, Brāhūī)
+- **Austroasiatisch:** Munda, Khasisch, Nikobarisch
+- **Tibetobirmanisch** (über 200 Sprachen; Meithei, Tibetisch) · **Daisch/Tai** (Ahom) · **Isolate** (Burushaski, Kusunda, Nihali, Andamanisch)
+- **Sprachbund** (Emeneau 1956): Kontakt über Lehnwörter, Grammatik, Laute; Kennzeichen **Retroflexe**.`],
+['Indoarisch im Detail', `
+- **Mitanni** (Nordirak/Syrien, ca. 1460–1330): Vertrag Hatti–Mitanni (14. Jh.) mit Mitra, Varuṇa, Indra, Nāsatya; Kikkuli-Text mit *aika, tera, panza, satta*. Offen: indoarisch oder früh-indoiranisch?
+- Drei Stufen: Alt- (Vedisch, Sanskrit) · Mittel- (Aśoka-Sprache, Gāndhārī, Pāli, Ardhamāgadhī, lit. Prakrits, Apabhraṁśa) · Neuindoarisch (Hindī, Bāṅlā, Marāṭhī)
+- „indisch“ ist missverständlich; *ārya* = emische Selbstbezeichnung, „arisch“ rassistisch belastet.`],
+['Sprachen der Gelehrsamkeit und Verwaltung', `
+- **Aśoka** (Mitte 3. Jh. v. u. Z.): 42 Fundorte, 174 Edikte, mittelindoarisch in mehreren Dialekten; Brāhmī, im NW Kharoṣṭhī; dazu Griechisch und Aramäisch.
+- **„Großes linguistisches Paradox“** (Renou): Mittelindoarisch steht in Inschriften vor Sanskrit. Erste lange Sanskrit-Inschrift: Rudradāman, Junagadh, um 150 u. Z.
+- *saṁskr̥ta* „das Ausgearbeitete“ – *prākr̥ta* „das Ursprüngliche“.
+- Diglossie (Houben) · Sanskrit-Kosmopolis (Pollock) · Sprachordnung (Ollett).
+- **Mittelindoarisch** (Sprachstufe, etic) ≠ **Prakrit** (lit. Prakrits, emic).
+- **Maṇipravāḷam** („Rubine und Koralle“): Mischung Sanskrit + Regionalsprache (v. a. Malayāḷam).
+- **Persisch:** ab Ghaznaviden (11. Jh.), Moguln, bis 1837 – rund 1000 Jahre Verwaltungssprache.`],
+['Schriften', `
+- **Indus-Schrift** (2500–1900): über 4000 kurze Inschriften, unentziffert; Schrift oder Symbolsystem? Verbindung zur Brāhmī nicht erweisbar.
+- **Abugida:** Konsonant mit inhärentem a + Vokalzeichen = *akṣara*.
+- **Kharoṣṭhī:** aus dem Aramäischen; NW/Gandhāra; rechts → links; fast nur Gāndhārī; endet 3./4. Jh. u. Z.
+- **Brāhmī:** links → rechts; unterscheidet Vokallängen; Mutter aller späteren Schriften. Herkunft: einheimisch / Erfindung unter Aśoka (Falk) / semitisch (Bühler) / hybrid (Pillai 2023).
+- **Anuradhapura:** Brāhmī-Scherben, evtl. frühes 4. Jh. v. u. Z. – umstritten.`],
+['Ausdifferenzierung und Ausbreitung', `
+- Früh- (3.–1. Jh. v.) → Mittel- (1.–3. Jh. n.) → Spät-Brāhmī (4.–6. Jh.) → Regionalschriften (7.–10. Jh.: Śāradā, Siddhamātr̥kā, Grantha) → Nāgarī (11. Jh.)
+- Süden: Tamiḻ-Brāhmī → Vaṭṭeḻuttu → Tamiḻ-Schrift; Grantha für Sanskrit
+- Südostasien: Sanskrit zuerst (Vo Canh, Mūlavarman), dann Volkssprachen
+- Tibet: Alphabet 630er/640er; Legende (Tönmi Sambhoṭa) vs. Forschung (Spätgupta-Vorlage)`],
+['Verwechslungsgefahr', `
+- Brāhmī (l→r, überall) ≠ Kharoṣṭhī (r→l, Nordwesten)
+- Mittelindoarisch ≠ Prakrit · Indoarisch ≠ „indisch“ ≠ Indoiranisch ≠ Indogermanisch
+- Älteste **Belege** einer Sprache ≠ Alter der Sprache (Tamiḻ 2. Jh. v., Kannaḍa 450, Telugu 575)
+- Brāhūī ist dravidisch, Burushaski ein Isolat.`]
+]},
+{ n: 3, t: 'Vedische Literatur und religiöse Vorstellungswelt', d: '28.10.2026 · Mirnig', file: '03_STEOP_…_03', secs: [
+['In einem Satz', `Die vedische Literatur (ca. 1500–500 v. Chr.) ist die älteste, mündlich überlieferte Literatur Südasiens; sie entwickelt sich vom Hymnus zur Bewirtung der Götter über den Ritualismus zur Infragestellung des Rituals.`],
+['Historischer Rahmen', `
+- **Erste Urbanisierung:** Indus-/Harappa-Kultur 3200–1300 (Blüte 2600–1900); Harappa, Mohenjodaro, Kalibangan; Siegel (2,54 cm); Schrift unentziffert, Religion unbekannt („Proto-Śiva“ fraglich).
+- **Wer sind die Arier?** Migrationsthese · kulturelle Transformationsthese · modifizierte Migrationsthese.
+- **Zweite Urbanisierung:** ab 600 v. Chr., Ganges-Ebene (Vārāṇasī).
+- Dazwischen liegt der Veda; nach der zweiten Urbanisierung das Schrifttum der asketischen Traditionen.`],
+['Drei große frühe Literaturgruppen', `
+- **Vedische Literatur** – ab ca. 1500 bis ca. 500 v. Chr. – Vedisch
+- **Frühe Literatur der asketischen Traditionen** – ab ca. 500 v. Chr. bis in die ersten Jh. n. Chr. – Mittelindisch (Pāli, Ardhamāgadhī)
+- **Klassische Literatur** – frühe Formen ab 500 v. Chr., Blüte um 500 n. Chr. – Sanskrit
+- (später: Regionalliteraturen in neuindischen Sprachen)`],
+['Aufbau des Veda', `
+- **Vier Veden:** Ṛgveda (Hymnen; früh, bis 1000) · Sāmaveda (Gesänge) · Yajurveda (Opferformeln) · Atharvaveda (Zaubersprüche) – die drei letzten mittelvedisch (ab 1000)
+- **Schichten:** Saṃhitā → Brāhmaṇa → Āraṇyaka → Upaniṣad → Sūtras/Vedāṅgas
+- **Spezialisten:** Hotṛ (ṛc) · Udgātṛ (sāman) · Adhvaryu (yajus) · Brahman (Atharvaveda)
+- Überlieferung: mündlich, Mnemotechniken, durch männliche Brahmanen.`],
+['Ritual und Götter', `
+- **Opfer (*yajña*):** Götter als Gäste bewirten – Feuer, Grassitz, Klöße, Soma, Preislieder; Agni überbringt die Gaben. Ziel: Vieh, Söhne, langes Leben, Himmel.
+- **Agnihotra** „Feuerspende“ = vereinfachte, bis heute praktizierte Form.
+- **Śrauta-Rituale** (öffentlich, drei Feuer, Yajamāna + Priester: Aśvamedha, Agnicayana, Rājasūya) vs. **Gṛhya-Rituale** (häuslich, ein Feuer: Hochzeit, Upanayana, Bestattung; fünf große Opfer).
+- **Götter:** Indra (Vṛtra), Agni, Soma, Aśvins; Sūrya, Vāyu, Uṣas; Varuṇa, Mitra, Aryaman; Nebengottheiten mit Nachleben: Viṣṇu, Rudra (→ Śiva).
+- **Kosmos:** Erde – Luftraum – Himmel.`],
+['Ritualismus (mittelvedisch)', `
+- Korrekt ausgeführtes Opfer **verpflichtet** den Gott → es kommt auf jede Einzelheit an → Spezialisten, eigene Saṃhitās, Brāhmaṇas.
+- Paradebeispiel: **Śatapatha-Brāhmaṇa, „Der Tod und die Götter“** – erst die genaue Ziegelzahl beim Feueraltar bringt Unsterblichkeit.
+- Ausbau: Voll-/Neumondopfer, Tieropfer, Rājasūya, Aśvamedha, Agnicayana.
+- Film: „Altar of Fire“ (Staal/Gardner 1976), Agnicayana der Nambudiri-Brahmanen in Kerala.`],
+['„Veda“ – sieben Bedeutungen', `veda0 Wissen · veda1 Detailwissen fürs Opfer (ab 1000) · Veda2 vier Saṃhitās (ab 500) · Veda3 gesamtes Kulturwissen der vedischen Zeit (Klassik) · Veda4 Neohinduismus (ab 1850) · Veda5 Missionsbewegungen (ab 1900) · Veda6 Hindu-Nationalismus (ab 1990er)`],
+['Verwechslungsgefahr', `
+- *brahmán* (frühved. Sänger/Priester) ≠ Brahman-Priester (Atharvaveda) ≠ *brāhmaṇa* (Stand) ≠ Brāhmaṇa (Textgattung) ≠ *brahman* (Absolutes) ≠ Brahmā (Gott)
+- Erste (Indus) ≠ zweite Urbanisierung (Ganges)
+- Vorlesung: frühvedisch bis 1000 – Michaels: bis 1200.`]
+]},
+{ n: 4, t: 'Upaniṣaden und Śramaṇa-Traditionen', d: '4.11.2026 · Mirnig', file: '04_STEOP_…_04', secs: [
+['In einem Satz', `Ab der Mitte des 1. Jt. v. u. Z. wird die Vorstellung des Wesenskreislaufs (saṃsāra) zum neuen Paradigma; Upaniṣaden, Jainas, Buddhisten und Ājīvikas geben unterschiedliche Antworten auf die Fragen nach Selbst, Tat und Befreiung.`],
+['Historischer Rahmen', `
+- Zweite Urbanisierung ab 600; **Mahājanapadas** (Videha, Kuru, Avanti, Magadha) aus Zusammenschluss von Stämmen; PGW (900–400) im Westen, NBPW (ab 6. Jh.) im Osten.
+- **Magadha** (Hauptstadt Pāṭaliputra) → **Maurya-Reich** (ca. 321–185).
+- **Aśoka** (268–232): Kalinga-Krieg 262/261; Hinwendung zum Buddhismus; *Dhammavijaya*; Edikte = früheste Schriftbelege; *devānaṃpiya* „Götterliebling“.
+- Soziale Ordnung: frühvedisch drei Gruppen (*brahmán, rājanya, viś*) → ab ca. 1000 Ideal der vier *varṇa* (Puruṣasūkta, RV 10.90).`],
+['Der Wesenskreislauf und drei Fragen', `
+- *saṃsāra* (√sṛ + sam): anfangsloser Kreislauf von Geburt und Tod; Sinnbild: Rad einer Wasserschöpfmaschine.
+- **Subjekt:** *ātman* oder *anātman*?
+- **Befreiung:** *saṃsāra* und *mokṣa* – ist Erlösung möglich?
+- **Tat und Wissen:** *karman* und *jñāna/vidyā* – wodurch?
+- *śramaṇa* (√śram „sich bemühen“): Asket, der das „Verschwinden“ (*nirvāṇa*) der Bindungen anstrebt.`],
+['Vier Traditionen – vier Antworten', `
+- **Upaniṣaden:** Selbst ja (*ātman* = *brahman*); Befreiung durch **Wissen**; für manche ist das Selbst vom Handeln nicht affiziert.
+- **Jainas:** Seele (*jīva*) ja; Tatfolgen = Materiepartikel (*pudgala*); Befreiung durch **Askese + ahiṃsā**; Ziel *kaivalya*.
+- **Buddhisten:** **kein Selbst** (*anātman*); mittlerer Weg, vier edle Wahrheiten, abhängiges Entstehen; Ziel *nirvāṇa*.
+- **Ājīvikas:** **Determinismus** – Handeln spielt keine Rolle; Befreiung automatisch.`],
+['Upaniṣaden', `
+- Letzte Teile des Veda, ca. 600–400 v. u. Z.; später „Vedānta“; keine einheitliche Lehre; offene Tradition (bis ins 16. Jh.).
+- Konzepte: **Brahman**, **Ātman**, **Māyā**, Brahman = Ātman; Oṃ; Guru.
+- Relativ offene Wissensvermittlung (auch Nicht-Brahmanen, Frauen); urbanisierte Welt der Königshöfe.
+- Texte: BĀU „Des Menschen Licht“ (Yājñavalkya – Janaka); BĀU 4.4.6 / 4.4.27; Chāndogya 6 (Śvetaketu, *tat tvam asi*); Chāndogya 5.10 und Kauṣītaki (nachtodliche Pfade über Sonne und Mond: Wissen vs. Nichtwissen).`],
+['Greater Magadha (Bronkhorst 2007)', `Hypothese: Wiedergeburt und Tatvergeltung stammen **nicht** aus dem vedischen Denken, sondern aus einer städtischen Kultur im Osten; die Sprecher des Vedischen haben sie im Kontakt übernommen. Frühe Versionen sind im Schrifttum der asketischen Traditionen erhalten.`],
+['Wirkungsgeschichte', `
+- Ājīvikas: bis 12. Jh. (Südindien) · Jainas: bis heute · Buddhismus: in Südasien bis 12. Jh. wirkmächtig
+- Upaniṣaden → **Sāṅkhya/Yoga** (Dualismus Selbst – Welt) und **Advaita-Vedānta** (Welt irreal, einzig real das Selbst).`],
+['Verwechslungsgefahr', `
+- *kaivalya* (Jaina) ≠ *nirvāṇa* (buddh.) ≠ *mokṣa* (allgemein)
+- *jīva* (Jaina-Seele) ≠ *ātman* (Upaniṣaden) ≠ *anātman* (Buddhismus)
+- Pāli-Kanon: erst im 1. Jh. v. Chr. verschriftlicht – jünger als die Aśoka-Inschriften.`]
+]},
+{ n: 5, t: 'Dharmaśāstra und Arthaśāstra: Normen und Herrschaft', d: '11.11.2026 · Mirnig', file: '05_STEOP_…_05', secs: [
+['In einem Satz', `Zwischen Maurya- und Gupta-Zeit entsteht aus vedischem Erbe und asketischem Gedankengut das Normensystem des klassischen Hinduismus (varṇāśramadharma, puruṣārthas) – greifbar in normativen Lehrtexten, die Ideale formulieren, nicht Wirklichkeit beschreiben.`],
+['Politischer Rahmen', `
+- **Drei Fokusperioden:** Mauryas (4.–2. Jh. v.) · „dark period“ der Kleinkönigreiche (2. Jh. v.–4. Jh. n.: Indo-Griechen/Menander, Shakas, Kushanas/Kanishka, Shatavahanas) · Guptas (4.–5. Jh. n.; Chandragupta II. 375–414)
+- Danach: Chalukyas (6.–8. Jh.), Harsha (606–647), Pallavas.
+- Westliche Mächte: 518 v. Gandhara/Sind persisch · 327–325 Alexander · 711 Araber in Sind · 1206 Sultanat Delhi · ab 1526 Moguln · 1858 Kronland · 1947 Unabhängigkeit.`],
+['Vedische Ritualkultur → klassischer Hinduismus', `
+- keine Götterbilder, temporäre Opferplätze → **Bilder und Tempel**
+- Opfer (*yajña*) → ***pūjā***
+- viele Götter ohne Hauptgottheit → **Viṣṇu, Śiva, Göttin**
+- → persönliche Beziehung, ***bhakti***
+- keine ausgearbeitete saṃsāra-Lehre → saṃsāra, mokṣa
+- Zeitachse der Folie: 1500 v. – 200 v. – 500 n. Chr.`],
+['Hindu, Hinduismus, Vedismus, Brahmanismus', `
+- **Hindu:** altpers. *hinduš* < *síndhu*; persische Inschrift, 5. Jh. v. Chr.; geographisch.
+- **Hinduismus:** Sammelbegriff ab frühem 19. Jh.; große Vielfalt („Hinduismen“?).
+- **Vedismus** (ab ca. 1000 v.): Wertesystem der Opferpriester.
+- **Brahmanismus** (ab ca. 500 v.): Vedischer Ritualismus + Gedankengut der Asketen.`],
+['Śruti, Smṛti, Sūtra, Śāstra', `
+- **Śruti** „das Gehörte“ (*apauruṣeya*) ↔ **Smṛti** „das Erinnerte“
+- **Sechs Vedāṅgas:** Śikṣā (Phonetik), Chandas (Metrik), Vyākaraṇa (Grammatik), Nirukta (Etymologie), Jyotiṣa (Astralwissenschaft), Kalpa (Ritual)
+- **Sūtras:** Śrauta-, Gṛhya-, Dharmasūtras
+- **Dharmasūtras** (ca. 400–200 v. u. Z.; Āpastamba, Gautama, Baudhāyana, Vasiṣṭha): Prosa
+- **Arthaśāstra** (umstritten, 4. Jh. v.–3. Jh. n.): Herrschaft; Kauṭilya zugeschrieben; rājamaṇḍala
+- **Manusmṛti** (um 2. Jh. u. Z.): Verse; Rahmenerzählung Seher – Manu – Bhṛgu
+- **Leitfrage:** deskriptiv oder präskriptiv?`],
+['Soziale Ordnung', `
+- **varṇa** (vier, Ideal) ≠ **jāti** (viele, Geburt/Beruf/Heirat)
+- **dvija** „Zweimalgeborene“: Männer der drei oberen varṇas (*upanayana*)
+- außerhalb der Ordnung: z. B. Caṇḍālas
+- **āśramas:** brahmacārin · gṛhastha · vānaprastha · saṃnyāsin
+- **puruṣārthas:** dharma · artha · kāma (*trivarga*) + mokṣa
+- **svadharma:** individuelle Pflicht nach varṇa, āśrama, Umständen
+- Olivelle 1993: Das āśrama-System hat eine Geschichte (erst Wahlmöglichkeiten, dann Stufenfolge).`],
+['Verwechslungsgefahr', `
+- Dharma**sūtra** (Prosa, älter) ≠ Dharma**śāstra**/Manusmṛti (Verse, jünger)
+- Candragupta **Maurya** (4. Jh. v.) ≠ Chandragupta I./II. (**Gupta**, 4./5. Jh. n.)
+- *artha* (Lebensziel) – Arthaśāstra (Lehrtext); *dharma* – Dharmaśāstra; *kāma* – Kāmaśāstra
+- Der Fragenkatalog dieser Einheit ist in der Datei mit „Einheit 6“ überschrieben, gehört aber zu Folien 05.`]
+]}
+];
+
+const EINHEITEN = [ // „Prominente historische Einheiten“
+['Harappa / Induskultur', 'ca. 2600–1900 v. Chr.', 'Archäologische Quellen und Siegel; Indusschrift nicht allgemein anerkannt entziffert'],
+['Periode der vedischen Überlieferungen', 'älteste Schichten ca. 2. Jt. v. Chr.', 'Altindoarische Texte, Ritual, mündliche Überlieferung; mehrere Textschichten'],
+['Frühe historische Zeit', 'Maurya: spätes 4.–frühes 2. Jh. v. Chr.; Aśoka: 3. Jh. v. Chr.', 'Mahājanapadas und Magadha, Maurya-Reich, Aśoka und seine Inschriften'],
+['Regionale Reiche und Verflechtungen', 'ca. 2. Jh. v. Chr.–3. Jh. n. Chr.', 'z. B. Kuṣāṇa und Sātavāhana; Literatur nicht auf eine Dynastie reduzierbar'],
+['Gupta-Zeit', 'ca. 4.–6. Jh. n. Chr.', 'Kontext höfischer Sanskritkultur; kein einheitliches „Goldenes Zeitalter“ ganz Südasiens'],
+['Regionale Reiche', 'ab ca. 6./7. Jh. n. Chr.', 'Tempelkulturen, Kommentare, Sanskrit und regionale Sprachen']
+];
+const EPOCHEN = [ // Michaels 2004: 32
+['1. Epoche', 'bis 1750 v. Chr.', 'Vorvedische Religionen', 0],
+['2. Epoche', '1750–500 v. Chr.', 'Vedische Religionen', 0],
+['', '1750–1200 v. Chr.', 'frühvedische Periode', 1],
+['', 'ab 1200 v. Chr.', 'mittelvedische Periode', 1],
+['', 'ab 850 v. Chr.', 'spätvedische Periode', 1],
+['3. Epoche', '500–200 v. Chr.', 'Asketischer Reformismus', 0],
+['4. Epoche', '200 v. Chr.–1100 n. Chr.', 'Klassischer Hinduismus', 0],
+['', 'ab 200 v. Chr.', 'vorklassischer Hinduismus', 1],
+['', 'ab 300 n. Chr.', '„Goldenes Zeitalter“', 1],
+['', 'ab 650 n. Chr.', 'Spätzeit', 1],
+['5. Epoche', '1100–1850 n. Chr.', 'Sekten des Hinduismus, islamisch-hinduistischer Synkretismus', 0],
+['6. Epoche', 'ab 1850 n. Chr.', 'Moderner Hinduismus', 0],
+['', 'ab 1850', 'Neohinduismus', 1],
+['', 'ab 1950', 'Missionarischer Hinduismus', 1]
+];
+const DATEN = [ // [Sortierjahr, Datierung, Ereignis, Einheit]
+[-10000, 'bis ca. 10.000 v. Chr.', 'Paläolithikum: steinzeitliche Werkzeuge', 1],
+[-7000, 'ab ca. 7000 v. Chr.', 'Erste Dörfer am Subkontinent (Neolithikum, Keramik)', 1],
+[-3200, '3200–1300 v. Chr.', 'Erste Urbanisierung (Indus-Kultur, weiter Rahmen)', 3],
+[-2600, 'ca. 2600–1900 v. Chr.', 'Blütezeit der Harappa-Kultur; Indus-Schrift', 1],
+[-1500, 'ab ca. 1500 v. Chr.', 'Indoarische Migration; Beginn der vedischen Literatur', 1],
+[-1460, '15./14. Jh. v. Chr.', 'Mitanni: indoarische Götternamen und Zahlwörter in Westasien', 2],
+[-1200, 'ca. 1200–1000 v. Chr.', 'Ṛgveda-Saṃhitā (Panjab)', 3],
+[-1000, 'um 1000 v. Chr.', 'Ende der frühvedischen Periode; Puruṣasūkta (vier Stände)', 4],
+[-900, '900–400 v. Chr.', 'Painted Grey Ware', 4],
+[-850, 'ab 9. Jh. v. Chr.', 'Śatapatha-Brāhmaṇa', 3],
+[-650, 'ab 7. Jh. v. Chr.', 'Bṛhadāraṇyaka-Upaniṣad', 4],
+[-600, 'ab ca. 600 v. Chr.', 'Zweite Urbanisierung (Ganges-Ebene); frühe Upaniṣaden (600–400)', 3],
+[-550, '6./5. Jh. v. Chr.', 'Früheste Münzfunde', 1],
+[-518, '518 v. Chr. / 5. Jh.', 'Gandhara und Sind persische Provinzen; „Hindu“ in persischer Inschrift', 5],
+[-500, 'ab ca. 500 v. Chr.', 'Asketische Traditionen (Buddha, Mahāvīra); Brahmanismus', 4],
+[-350, 'um 4. Jh. v. Chr.', 'Pāṇinis Aṣṭādhyāyī', 5],
+[-326, '327–325 v. Chr.', 'Alexander am Indus', 5],
+[-321, 'ca. 321–185 v. Chr.', 'Maurya-Reich', 1],
+[-300, 'ca. 400–200 v. Chr.', 'Dharmasūtras', 5],
+[-268, '268–232 v. Chr.', 'Regierungszeit Aśokas; Edikte (3. Jh. v. Chr.)', 1],
+[-261, '262/261 v. Chr.', 'Aśokas Sieg über Kalinga', 4],
+[-150, 'um 2. Jh. v. Chr.', 'Tamiḻ-Brāhmī-Höhleninschriften', 2],
+[-50, '1. Jh. v. Chr.', 'Pāli-Kanon schriftlich fixiert; erste Sanskrit-Inschriften', 4],
+[150, 'um 150 n. Chr.', 'Rudradāman-Inschrift (Junagadh): erstes langes Sanskrit-Kunstgedicht in einer Inschrift', 2],
+[180, 'um 2. Jh. n. Chr.', 'Manusmṛti', 5],
+[250, '3./4. Jh. n. Chr.', 'Ende der Kharoṣṭhī', 2],
+[320, '4.–6. Jh. n. Chr.', 'Gupta-Zeit (Chandragupta II. 375–414)', 5],
+[450, '450 n. Chr.', 'Halmidi-Inschrift (ältestes Kannaḍa)', 2],
+[575, '575 n. Chr.', 'Eṟṟaguḍipāḍu (ältestes Telugu)', 2],
+[635, '630er/640er', 'Tibetisches Alphabet', 2],
+[1040, 'ab 11. Jh.', 'Persisch kommt mit den Ghaznaviden nach Nordindien', 2],
+[1837, '1837', 'Persisch als Verwaltungssprache in Bengalen ersetzt', 2]
+];
+
+const CARDS = [ // [Begriff, Bedeutung, Einheit]
+['Indologie', 'Systematische Erforschung des indischen und der indisch geprägten Kulturräume anhand ihrer sprachlichen Quellen', 1],
+['Philologie', 'fokussiert Sprachen, Texte, Literaturen', 1],
+['Numismatik', 'Münzkunde – Münzen als historische Quelle (ab 6./5. Jh. v. Chr.)', 1],
+['Primärquelle', 'Material, das unmittelbar untersucht wird (Texte, Handschriften, Inschriften, Funde)', 1],
+['Sekundärliteratur', 'Wissenschaftliche Arbeiten, die Quellen analysieren und einordnen', 1],
+['Liṅgodbhava', 'Mythos von Śivas Feuersäule; Beispiel für indologisches Vorgehen (Kafle 2013)', 1],
+['Sanskrit-Kosmopolis', 'Pollock: Sanskrit als überregionale Sprache politischer und kultureller Repräsentation', 1],
+['veda', '„Wissen“', 1],
+['Sprachbund', 'Sprachen verschiedener Familien gleichen sich durch Kontakt an (Emeneau 1956)', 2],
+['Retroflex', 'Laut mit zurückgebogener Zungenspitze (ṭ ḍ ṇ ṣ ḷ); typisch für Südasien', 2],
+['Isolat', 'Sprache ohne nachweisbare Verwandte (Burushaski, Nihali, Kusunda)', 2],
+['Brāhūī', 'Norddravidische Sprache in Belutschistan; Relikt oder junge Migration?', 2],
+['Mitanni', 'Reich in Nordirak/Syrien (ca. 1460–1330) mit indoarischen Götternamen und Zahlwörtern', 2],
+['ārya', 'Emische Selbstbezeichnung der Träger der vedischen Kultur; später „edel“', 2],
+['saṁskr̥ta', '„das Ausgearbeitete, Kultivierte“', 2],
+['prākr̥ta', '„das Ursprüngliche“ (von prakr̥ti)', 2],
+['Mittelindoarisch', 'Sprachstufe zwischen Alt- und Neuindoarisch (Forschungsbegriff)', 2],
+['Prakrit (eng)', 'Die literarischen Prakrits, v. a. Mahārāṣṭrī (Quellenbegriff)', 2],
+['Gāndhārī', 'Nordwestliches Mittelindoarisch, in Kharoṣṭhī geschrieben', 2],
+['Diglossie', 'Nebeneinander einer „hohen“ und einer „niederen“ Sprachform mit getrennten Funktionen', 2],
+['Maṇipravāḷam', '„Rubine und Koralle“: Mischung von Sanskrit und Regionalsprache', 2],
+['Abugida', 'Schrifttyp: Konsonantzeichen mit inhärentem a, Vokale als Zusatzzeichen', 2],
+['akṣara', 'Schreibsilbe: Konsonant(en) + Vokalzeichen (+ Anusvāra)', 2],
+['Kharoṣṭhī', 'Schrift des Nordwestens, aus dem Aramäischen, von rechts nach links', 2],
+['Brāhmī', 'Mutter der südasiatischen Schriften; links nach rechts; sicher ab Aśoka', 2],
+['Grantha', 'Südindische Schrift für Sanskrit', 2],
+['Praśasti', 'Lobgedicht auf einen Herrscher (z. B. Rudradāman, um 150 u. Z.)', 2],
+['ṛc', 'Preisstrophe', 3],
+['sāman', 'Melodie, Gesang', 3],
+['yajus', 'Opferformel', 3],
+['saṃhitā', 'Sammlung (von Mantras)', 3],
+['Brāhmaṇa (Text)', 'Ritualvorschriften und Ritualexegese', 3],
+['Āraṇyaka', 'Esoterische Spekulation über die Bedeutung der Rituale', 3],
+['yajña', 'Opfer', 3],
+['agnihotra', '„Feuerspende“ – tägliches Milchopfer', 3],
+['agnicayana', 'Schichtung des Feueraltars', 3],
+['aśvamedha', 'Pferdeopfer', 3],
+['rājasūya', 'Königsweihe', 3],
+['Soma', 'Stimulanz-/Rauschgetränk des Opfers; auch Gottheit', 3],
+['Hotṛ', 'Priester des Ṛgveda (rezitiert Strophen)', 3],
+['Udgātṛ', 'Priester des Sāmaveda (singt Melodien)', 3],
+['Adhvaryu', 'Priester des Yajurveda (spricht Opferformeln, führt aus)', 3],
+['yajamāna', 'Opferherr – veranstaltet und finanziert das Opfer', 3],
+['śrauta', 'feierliche, öffentliche Rituale mit drei Feuern', 3],
+['gṛhya', 'häusliche Rituale mit einem Feuer', 3],
+['upanayana', 'Initiation (Anlegen der heiligen Schnur) – „zweite Geburt“', 3],
+['Vedāṅga', '„Glied des Veda“: sechs Hilfswissenschaften', 3],
+['vajra', 'Indras Keule', 3],
+['saṃsāra', 'Wesenskreislauf von Geburt und Tod', 4],
+['mokṣa', 'Befreiung, Erlösung', 4],
+['karman', 'Tat, Handlung und ihre Folgen', 4],
+['ātman', 'Selbst', 4],
+['anātman', 'Nicht-Selbst: kein permanentes Selbst (Buddhismus)', 4],
+['jñāna', 'Erkennen, Erkenntnis', 4],
+['vidyā', 'Wissen', 4],
+['śramaṇa', 'Wanderasket (√śram „sich bemühen“)', 4],
+['nirvāṇa', '„Verwehen, Verschwinden“ – Erlösung im Buddhismus', 4],
+['kaivalya', '„Abgeschiedenheit“ – Zustand der erlösten Seele im Jinismus', 4],
+['jīva', 'Seele (Jinismus)', 4],
+['pudgala', 'Stoff-/Materiepartikel, die an der Seele haften (Jinismus)', 4],
+['ahiṃsā', 'Gewaltlosigkeit', 4],
+['brahman', 'Absolute Wirklichkeit; Macht hinter vedischer Sprache und Ritual', 4],
+['māyā', 'Materialität / Illusion – die vergängliche Welt', 4],
+['Vedānta', '„Ende/Essenz des Veda“ – die Upaniṣaden', 4],
+['prāṇa', 'Atem, Lebenskraft', 4],
+['tat tvam asi', '„Das bist du“ (Chāndogya-Upaniṣad 6)', 4],
+['neti neti', '„Nicht dies, nicht dies“ – Beschreibung durch Verneinung', 4],
+['mahājanapada', 'Stammesfürstentum/Großreich (z. B. Videha, Kuru, Avanti, Magadha)', 4],
+['varṇa', '„Farbe, Art“: Stand (vier)', 4],
+['viś', 'einfaches Volk (frühvedisch)', 4],
+['devānaṃpiya', '„Götterliebling“ – Beiname Aśokas', 4],
+['Dhammavijaya', '„Eroberung durch Dhamma“ (Aśoka)', 4],
+['Greater Magadha', 'Bronkhorsts Name für den östlichen Kulturraum, aus dem Karma und Wiedergeburt stammen sollen', 4],
+['śruti', '„das Gehörte“ – nicht von Menschen verfasste vedische Offenbarung', 5],
+['smṛti', '„das Erinnerte“ – menschlich überlieferte Tradition', 5],
+['apauruṣeya', 'nicht von Menschen verfasst', 5],
+['dharma', 'Pflicht, Recht, Ordnung', 5],
+['artha', 'Gewinn, Macht, Wohlstand', 5],
+['kāma', 'sinnlicher und ästhetischer Genuss', 5],
+['puruṣārtha', '„Ziel des Menschen“ (vier Lebensziele)', 5],
+['trivarga', 'Dreiergruppe dharma, artha, kāma', 5],
+['āśrama', 'Lebensstadium / Lebensweise (vier)', 5],
+['brahmacārin', 'Schüler', 5],
+['gṛhastha', 'Haushalter', 5],
+['vānaprastha', 'Waldeinsiedler', 5],
+['saṃnyāsin', 'Entsagender', 5],
+['dvija', '„Zweimalgeborener“ – Mann der drei oberen varṇas', 5],
+['jāti', '„Geburt“ – soziale Gruppe (Abstammung, Beruf, Heirat)', 5],
+['svadharma', 'die je eigene Pflicht nach Stand, Lebensstadium, Umständen', 5],
+['varṇāśramadharma', 'Pflichten nach Stand und Lebensstufe', 5],
+['prāyaścitta', 'Sühnehandlung', 5],
+['pūjā', 'Verehrungsritual vor dem Götterbild', 5],
+['bhakti', 'liebende Hingabe an eine Gottheit', 5],
+['rājamaṇḍala', '„Kreis der Könige“ – außenpolitisches Modell des Arthaśāstra', 5],
+['vijigīṣu', 'der nach Eroberung strebende Herrscher', 5],
+['hinduš', 'altpersisch, von síndhu „Fluss, Indus“ – Ursprung von „Hindu“', 5],
+['Śikṣā · Chandas · Vyākaraṇa · Nirukta · Jyotiṣa · Kalpa', 'Die sechs Vedāṅgas: Phonetik · Metrik · Grammatik · Etymologie · Astralwissenschaft · Ritual', 5]
+];
+
+const MC = [];
+const m = (u, q, o, c, e, src) => MC.push({ u, q, o, c, e, src });
+const T = 'Tutorium';
+/* Einheit 1 – aus dem Tutoriums-Quiz */
+m(1, 'Aus welchem Jahrhundert stammen die Edikte Aśokas?', ['6. Jh. v. Chr.', '3. Jh. v. Chr.', '1. Jh. n. Chr.', '4. Jh. n. Chr.'], [1], 'Aśokas Edikte stammen aus dem 3. Jh. v. Chr.', T);
+m(1, 'Welche historische Entwicklung fand vor der Maurya-Herrschaft statt?', ['Die imperiale Gupta-Herrschaft', 'Die Kuṣāṇa-Herrschaft', 'Die Entstehung der Mahājanapadas', 'Die Śuṅga-Herrschaft'], [2], 'Die Mahājanapadas gingen der Maurya-Herrschaft voraus.', T);
+m(1, 'Was steht im Mittelpunkt philologischer Forschung?', ['Sprachen, Texte, Literaturen, Manuskripte', 'Archäologische Ausgrabungen', 'Genetische Bevölkerungsanalysen', 'Münzuntersuchungen'], [0], 'Philologie untersucht sprachlich vermittelte Quellen und deren Überlieferung.', T);
+m(1, 'Welche Ereignisse fanden im 3. Jahrhundert v. Chr. statt?', ['Aśokas Herrschaft im Maurya-Reich', 'Blütezeit der Harappa-Kultur', 'Aśoka-Edikte', 'Gupta-Herrschaft', 'Kuṣāṇa-Herrschaft'], [0, 2], 'Aśokas Herrschaft und seine Edikte gehören ins 3. Jh. v. Chr.', T);
+m(1, 'Welche Aussage über den geographischen Gegenstand der Indologie ist richtig?', ['Sie beschäftigt sich ausschließlich mit dem heutigen Staat Indien.', 'Sie untersucht den südasiatischen Kulturraum sowie darüber hinausreichende indisch geprägte Kulturräume.', 'Sie beschränkt sich auf die Gebiete des ehemaligen Maurya-Reiches.', 'Sie untersucht ausschließlich Regionen, in denen heute Sanskrit gesprochen wird.'], [1], 'Südasien: Indien, Pakistan, Bangladesch, Nepal, Bhutan, Sri Lanka, Malediven; Afghanistan je nach Definition.', T);
+m(1, 'Welche Aussagen über Primärquellen und Sekundärliteratur sind richtig?', ['Eine Inschrift Aśokas kann als Primärquelle dienen.', 'Ein moderner Forschungsartikel über die Maurya-Zeit gehört zur Sekundärliteratur.', 'Jede Sanskrit-Handschrift ist Sekundärliteratur.', 'Primärquellen müssen immer schriftlich überliefert sein.', 'Archäologische Funde können Primärquellen sein.'], [0, 1, 4], 'Primärquellen umfassen auch materielle Überreste; moderne wissenschaftliche Untersuchungen sind Sekundärliteratur.', T);
+m(1, 'Welche Zuordnungen von Disziplin und Untersuchungsgegenstand sind richtig?', ['Numismatik – Münzen', 'Archäologie – materielle Überreste', 'Philologie – Texte und ihre Überlieferung', 'Linguistik – archäologische Artefakte', 'Genetik – historische Inschriften'], [0, 1, 2], 'Linguistik untersucht Sprache, Genetik (alte) DNA.', T);
+m(1, 'In welchen Zeitraum wird das Maurya-Reich datiert?', ['268–232 v. Chr.', '7000 v. Chr.', '321–185 v. Chr.', '2600–1900 v. Chr.'], [2], '321–185 v. Chr.; 268–232 ist die Regierungszeit Aśokas.', T);
+m(1, 'Welche der folgenden Gegenstände sind archäologische Artefakte?', ['Keramikgefäße', 'Gesteinsschichten', 'Werkzeuge aus Stein oder Metall', 'Fossilien prähistorischer Tiere', 'Münzen'], [0, 2, 4], 'Artefakte sind von Menschen hergestellte oder bearbeitete Gegenstände.', T);
+m(1, 'Wann werden die ersten Dörfer auf dem Subkontinent ungefähr datiert?', ['Ab etwa 1500 v. Chr.', 'Ab etwa 7000 v. Chr.', 'Ab etwa 500 v. Chr.', 'Ab etwa 3000 v. Chr.'], [1], 'Frühe Dörfer ab etwa 7000 v. Chr.', T);
+m(1, 'In welchem Zeitraum entstanden die ersten großen Städte der Harappa-Kultur?', ['Im 7. Jt. v. Chr.', 'Im 3. Jt. v. Chr.', '600 v. Chr.', 'Im 2. Jt. v. Chr.'], [1], '3. Jahrtausend v. Chr.', T);
+m(1, 'Wann werden die frühesten Münzfunde in Südasien datiert?', ['3. Jt. v. Chr.', '2. Jt. v. Chr.', '6./5. Jh. v. Chr.', '3. Jh. n. Chr.'], [2], '6./5. Jh. v. Chr.', T);
+m(1, 'Inwiefern kann die anthropologische Untersuchung menschlichen Verhaltens zur Erforschung der indischen Geschichte beitragen?', ['Die orale Weitergabe vedischer Gesänge kann historische Praktiken über Generationen bewahren.', 'Der Film „Altar of Fire“ dokumentiert ein vedisches Ritual.', 'Heutige Rituale sind grundsätzlich unverändert seit der vedischen Zeit überliefert.', 'Feldforschung kann mündliche Überlieferungen, Rituale und historische Texte vergleichend erschließen.'], [0, 1, 3], 'Orale Traditionen können alte Praktiken bewahren – unveränderte Fortdauer ist aber nicht vorauszusetzen.', T);
+m(1, 'Welche Reihenfolge ist chronologisch richtig?', ['Maurya-Reich – Harappa-Kultur – vedische Zeit – frühe Dörfer', 'Vedische Zeit – frühe Dörfer – Maurya-Reich – Harappa-Kultur', 'Frühe Dörfer – Harappa-Kultur – vedische Zeit – Maurya-Reich', 'Harappa-Kultur – Maurya-Reich – frühe Dörfer – vedische Zeit'], [2], 'Frühe Dörfer → Harappa → vedische Zeit → Maurya.', T);
+m(1, 'Welche fünf Literaturgruppen stehen im Mittelpunkt der indologischen Forschung?', ['Epische Literatur', 'Historische Dokumentationen', 'Vedische Literatur', 'Erzählungsliteratur', 'Literatur asketischer Traditionen', 'Systematisch-wissenschaftliche Literatur'], [0, 2, 3, 4, 5], 'Veda, Asketen, Epos, Systematik, Geschichtenozean.', T);
+m(1, 'Warum ist Indologie nicht mit Südasienkunde gleichzusetzen?', ['Die Indologie untersucht sprachlich vermittelte Quellen historisch-kritisch.', 'Die Südasienkunde untersucht ausschließlich die heutige Politik Südasiens.', 'Indologie befasst sich auch mit indisch geprägten Kulturräumen außerhalb Südasiens.', 'Die Erforschung südasiatischer Geschichte nutzt auch Archäologie und Anthropologie.'], [0, 2, 3], 'Indologie fokussiert sprachliche Quellen; Südasienkunde umfasst weitere Quellen und Disziplinen.', T);
+/* Einheit 2 – aus dem Tutoriums-Quiz */
+m(2, 'Welche Aussage über Sprache und Schrift trifft zu?', ['Eine Schrift kann nur eine Sprache wiedergeben.', 'Eine Sprache kann nur in einer Schrift geschrieben werden.', 'Dieselbe Schrift kann verschiedene Sprachen wiedergeben, und dieselbe Sprache kann in verschiedenen Schriften geschrieben werden.', 'Sprachfamilie und Schrift sind dasselbe.'], [2], 'Devanāgarī schreibt Sanskrit, Hindī, Marāṭhī, Nepālī; Sanskrit wird in Devanāgarī, Bāṅlā, Grantha … geschrieben.', T);
+m(2, 'Welche Zuordnungen von Sprachen zu Sprachfamilien sind richtig?', ['Munda – dravidisch', 'Munda – austroasiatisch', 'Tamiḻ – dravidisch', 'Persisch – iranisch', 'Meithei – tibetobirmanisch', 'Hindī – indoarisch', 'Tamiḻ – indoarisch'], [1, 2, 3, 4, 5], '', T);
+m(2, 'Welche Aussage über Retroflexe ist richtig?', ['Die Zungenspitze wird nach hinten gebogen; sie kommen in allen Sprachfamilien Südasiens vor.', 'Sie kommen ausschließlich in indoarischen Sprachen vor.', 'Sie bezeichnen eine besondere Schreibrichtung.', 'Sie sind in Südasien unbekannt.'], [0], 'Arealmerkmal des südasiatischen Sprachbunds.', T);
+m(2, 'Welche drei dravidischen Sprachen haben die ältesten Schriftzeugnisse?', ['Kannaḍa, Kuṛux und Tuḷu', 'Tamiḻ, Kannaḍa und Telugu', 'Malayāḷam, Tamiḻ und Kuṛux', 'Telugu, Brāhūī und Malayāḷam'], [1], 'Tamiḻ (2. Jh. v. u. Z.), Kannaḍa (450), Telugu (575). Vier Literatursprachen: + Malayāḷam.', T);
+m(2, 'Welche Aussage unterscheidet „Mittelindoarisch“ und „Prakrit“ in der Vorlesung am besten?', ['Mittelindoarisch bezeichnet eine Sprachstufe; „Prakrit“ steht hier für die literarischen Prakrits.', 'Beide bezeichnen ausschließlich Sanskrit.', 'Mittelindoarisch ist eine Schrift, Prakrit eine Sprachfamilie.', 'Prakrit ist die Sprachstufe, Mittelindoarisch nur eine Literatursprache.'], [0], '', T);
+m(2, 'Was ist an den Aśoka-Inschriften sprachlich besonders bemerkenswert?', ['Sie sind alle in Sanskrit und nur in Brāhmī geschrieben.', 'Sie belegen mittelindoarische Dialekte; im Nordwesten Kharoṣṭhī, sonst Brāhmī.', 'Sie sind die ersten Texte in literarischem Prakrit.', 'Sie sind nur in einer einzigen Sprachvarietät verfasst.'], [1], '', T);
+m(2, 'Was kennzeichnet das Abugida-Prinzip?', ['Grundzeichen = Konsonant mit inhärentem Vokal; andere Vokale durch Zusatzzeichen.', 'Jedes Zeichen steht für ein ganzes Wort.', 'Jedes Zeichen steht für einen einzelnen Laut ohne inhärenten Vokal.', 'Die Schrift kann keine Konsonanten darstellen.'], [0], '', T);
+m(2, 'Wie verbreitete sich die Schrifttradition ausgehend von der Brāhmī nach Südostasien?', ['Brāhmī war eine Grundlage; Sanskrit prägte die frühen Inschriften, später kamen regionale Sprachen hinzu.', 'Kharoṣṭhī wurde Grundlage aller südostasiatischen Schriften.', 'Die Schriftlichkeit begann ausschließlich mit Volkssprachen.', 'Die frühen Inschriften verwendeten nur Persisch.'], [0], '', T);
+m(2, 'Welche Schrift wird von rechts nach links geschrieben?', ['Brāhmī', 'Kharoṣṭhī', 'Grantha', 'Devanāgarī'], [1], 'Kharoṣṭhī – als einzige indische Schrift; sie stammt aus dem Aramäischen.');
+m(2, 'Wer vertritt die These, die Brāhmī sei um 250 v. u. Z. unter Aśoka bewusst entworfen worden?', ['Bühler', 'Falk', 'Pillai', 'Emeneau'], [1], 'Falk 2018. Bühler: semitisches Vorbild; Pillai: hybrid; Emeneau: Sprachbund.');
+m(2, 'Was nannte Louis Renou das „große linguistische Paradox“ Indiens?', ['Dass Sanskrit jünger als Hindī ist', 'Dass das Mittelindoarische in Inschriften vor dem Sanskrit erscheint', 'Dass Tamiḻ in Brāhmī geschrieben wurde', 'Dass die Indus-Schrift unentziffert ist'], [1], 'Vom 3. bis 1. Jh. v. u. Z. sind mittelindoarische Sprachen die einzigen Inschriftensprachen.');
+/* Einheit 3 */
+m(3, 'Welcher Zeitraum wird für die vedische Literatur angegeben?', ['ca. 3200–1300 v. Chr.', 'ca. 1500–500 v. Chr.', 'ca. 600–200 v. Chr.', 'ca. 200 v.–500 n. Chr.'], [1], '3200–1300 ist die erste Urbanisierung.');
+m(3, 'Was bedeutet „saṃhitā“?', ['Preisstrophe', 'Wissen', 'Sammlung', 'Opfer'], [2], 'ṛc = Preisstrophe, veda = Wissen, saṃhitā = Sammlung.');
+m(3, 'Welche Zuordnungen von Priester und Veda sind richtig?', ['Hotṛ – Ṛgveda', 'Udgātṛ – Yajurveda', 'Adhvaryu – Yajurveda', 'Udgātṛ – Sāmaveda', 'Brahman – Atharvaveda'], [0, 2, 3, 4], 'Udgātṛ singt die Melodien (sāman) des Sāmaveda.');
+m(3, 'Welche Schicht der vedischen Literatur enthält Ritualvorschriften und Ritualexegese?', ['Saṃhitā', 'Brāhmaṇa', 'Upaniṣad', 'Purāṇa'], [1], 'Purāṇas sind nicht vedisch.');
+m(3, 'Was zeigt das Textbeispiel „Der Tod und die Götter“?', ['Die Götter sind von Natur aus unsterblich.', 'Erst das genaue Wissen um die korrekte Ausführung führt zum Resultat.', 'Opfer sind sinnlos.', 'Der Tod ist ein vedischer Hauptgott.'], [1], 'Paradebeispiel für den Ritualismus (Śatapatha-Brāhmaṇa).');
+m(3, 'Welche Rituale gehören zu den Śrauta-Ritualen?', ['Aśvamedha', 'Hochzeit', 'Agnicayana', 'Rājasūya', 'Upanayana'], [0, 2, 3], 'Hochzeit und Upanayana sind Gṛhya-Rituale.');
+m(3, 'Welche These nimmt an, dass sich die arische Kultur aus der Indus-Kultur heraus entwickelte?', ['Aryan Migration Thesis', 'Cultural Transformation Thesis', 'Modified Aryan Migration Thesis', 'Greater-Magadha-Hypothese'], [1], '');
+m(3, 'Wie wurden die Veden überliefert?', ['Auf Palmblättern seit 1500 v. Chr.', 'Mündlich, gestützt durch Mnemotechniken', 'In Indus-Schrift', 'In Kharoṣṭhī'], [1], 'Schrift ist erst ab Aśoka sicher belegt.');
+m(3, 'Welche zwei vedischen Nebengottheiten haben ein prominentes Nachleben?', ['Indra', 'Viṣṇu', 'Rudra', 'Varuṇa'], [1, 2], 'Rudra → Śiva.');
+m(3, 'Was meint „Veda2“ (ab der spätvedischen Periode)?', ['Allgemein „Wissen“', 'Die vier kanonisierten Saṃhitās', 'Jegliches indische Wissen', 'Das Detailwissen zur Opferausführung'], [1], 'veda0 Wissen · veda1 Detailwissen · Veda2 vier Saṃhitās · Veda3 gesamtes Kulturwissen.');
+m(3, 'Ordnen Sie Michaels’ dritte Epoche zu.', ['Vedische Religionen', 'Asketischer Reformismus (500–200 v. Chr.)', 'Klassischer Hinduismus', 'Moderner Hinduismus'], [1], '');
+/* Einheit 4 */
+m(4, 'Welche Tradition lehrt, dass es kein permanentes Selbst gibt?', ['Jinismus', 'Buddhismus', 'Frühe Upaniṣaden', 'Vedischer Ritualismus'], [1], 'anātman.');
+m(4, 'Welche Tradition vertritt einen Determinismus, in dem das Handeln keine Rolle spielt?', ['Ājīvikas', 'Jainas', 'Buddhisten', 'Upaniṣaden'], [0], 'Erlösung tritt nach einer festgelegten Zahl von Geburten automatisch ein.');
+m(4, 'Wie werden Tatfolgen im Jinismus aufgefasst?', ['Als Illusion', 'Als Materiepartikel (pudgala), die an der Seele haften', 'Als Gnade einer Gottheit', 'Als Opferschuld gegenüber den Göttern'], [1], '');
+m(4, 'Was ist das Erlösungsziel im Jinismus?', ['nirvāṇa – Verwehen der Identitätsfaktoren', 'kaivalya – Abgeschiedenheit der Seele am Gipfel der Welt', 'Himmel bei den Ahnen', 'Wiedergeburt als Brahmane'], [1], '');
+m(4, 'Wer führt im Textbeispiel „Des Menschen Licht“ das Gespräch?', ['Uddālaka und Śvetaketu', 'Yājñavalkya und Janaka von Videha', 'Buddha und Ānanda', 'Manu und Bhṛgu'], [1], 'Bṛhadāraṇyaka-Upaniṣad.');
+m(4, 'Welche Aspekte veranschaulicht die Śvetaketu-Geschichte?', ['Unzulänglichkeit der vedischen Rituale', 'Identität von Brahman und Ātman', 'Bedeutung eines Guru', 'Notwendigkeit des Pferdeopfers'], [0, 1, 2], '');
+m(4, 'Was behauptet Bronkhorsts Greater-Magadha-Hypothese?', ['Karma und Wiedergeburt folgen direkt aus dem Ṛgveda.', 'Wiedergeburt und Tatvergeltung stammen aus einer Kultur im Osten und wurden von Sprechern des Vedischen übernommen.', 'Der Buddhismus entstand im Panjab.', 'Die Indus-Kultur war vedisch.'], [1], '');
+m(4, 'Wo werden die vier Stände erstmals genannt?', ['Manusmṛti 1.31', 'Puruṣasūkta, Ṛgveda 10.90', 'Bṛhadāraṇyaka-Upaniṣad', 'Aśoka-Edikte'], [1], 'Manu nimmt das Motiv später auf.');
+m(4, 'Welche drei Gruppen sind für die frühvedische Zeit vorauszusetzen?', ['brahmán, rājanya, viś', 'brāhmaṇa, vaiśya, śūdra', 'kṣatriya, vaiśya, śūdra', 'Hotṛ, Udgātṛ, Adhvaryu'], [0], '');
+m(4, 'Wann wurde der Pāli-Kanon schriftlich fixiert?', ['5. Jh. v. Chr.', '3. Jh. v. Chr.', '1. Jh. v. Chr.', '5. Jh. n. Chr.'], [2], 'Also nach den Aśoka-Inschriften.');
+m(4, 'Über welche Schulen wirkt die Upaniṣaden-Position bis in den heutigen Hinduismus?', ['Sāṅkhya/Yoga', 'Advaita-Vedānta', 'Ājīvika', 'Kharoṣṭhī'], [0, 1], '');
+/* Einheit 5 */
+m(5, 'Welche drei Fokusperioden wurden für die klassische Periode genannt?', ['Mauryas (4.–2. Jh. v.)', 'Kleinkönigreiche, „dark period“ (2. Jh. v.–4. Jh. n.)', 'Guptas (4.–5. Jh. n.)', 'Moguln (16.–18. Jh.)'], [0, 1, 2], '');
+m(5, 'Was bezeichnete „Hindu“ ursprünglich?', ['Eine Religion', 'Eine geographische Angabe (Gebiet am/jenseits des Indus)', 'Eine Sprache', 'Einen Stand'], [1], 'Altpersisch hinduš, Inschrift des 5. Jh. v. Chr.');
+m(5, 'Wie datiert Michaels den „Classical Hinduism“?', ['1750–500 v. Chr.', '500–200 v. Chr.', '200 v. Chr.–1100 n. Chr.', '1100–1850 n. Chr.'], [2], '');
+m(5, 'Was unterscheidet Brahmanismus vom Vedismus?', ['Er lehnt den Veda ab.', 'Er kombiniert vedischen Ritualismus mit Gedankengut der asketischen Traditionen.', 'Er entsteht erst im 19. Jh.', 'Er kennt keine Brahmanen.'], [1], 'Vedismus ab ca. 1000, Brahmanismus ab ca. 500 v. Chr.');
+m(5, 'Welche Aussagen zur Manusmṛti stimmen?', ['In Versen verfasst', 'Vermutlich um das 2. Jh. u. Z.', 'Rahmenerzählung: Seher und Manu; Bhṛgu trägt vor', 'Gehört zur śruti'], [0, 1, 2], 'Sie gehört zur smṛti.');
+m(5, 'Was bedeutet „dvija“?', ['Entsagender', 'Zweimalgeborener', 'Opferherr', 'Waldeinsiedler'], [1], 'Männer der drei oberen varṇas nach dem upanayana.');
+m(5, 'Welche Reihenfolge der āśramas ist richtig?', ['gṛhastha – brahmacārin – saṃnyāsin – vānaprastha', 'brahmacārin – gṛhastha – vānaprastha – saṃnyāsin', 'brahmacārin – vānaprastha – gṛhastha – saṃnyāsin', 'saṃnyāsin – vānaprastha – gṛhastha – brahmacārin'], [1], 'Schüler – Haushalter – Waldeinsiedler – Entsagender.');
+m(5, 'Welches Lebensziel kam erst später zum trivarga hinzu?', ['dharma', 'artha', 'kāma', 'mokṣa'], [3], '');
+m(5, 'Was ist das rājamaṇḍala?', ['Ein Königsweihe-Ritual', 'Das außenpolitische Modell des „Kreises der Könige“ im Arthaśāstra', 'Ein Kapitel der Manusmṛti', 'Die Hauptstadt der Mauryas'], [1], 'Nachbar = Feind (ari), dessen Nachbar = Freund (mitra).');
+m(5, 'Welche Merkmale kennzeichnen den klassischen Hinduismus gegenüber der vedischen Ritualkultur?', ['Götterbilder und Tempel', 'pūjā', 'bhakti', 'Temporäre Opferplätze ohne Bilder'], [0, 1, 2], '');
+m(5, 'Welche Aussage zu varṇa und jāti stimmt?', ['Beide Begriffe sind gleichbedeutend.', 'varṇa: vier ideale Kategorien; jāti: viele, regional verschiedene Geburtsgruppen.', 'jāti gibt es nur vier.', 'varṇa bezeichnet Berufsgilden.'], [1], '');
+m(5, 'Welche gehören zu den sechs Vedāṅgas?', ['Śikṣā (Phonetik)', 'Vyākaraṇa (Grammatik)', 'Jyotiṣa (Astralwissenschaft)', 'Arthaśāstra'], [0, 1, 2], 'Dazu Chandas, Nirukta, Kalpa.');
+
+// Folienverweise: "Foliensatz: PDF-Seiten", mehrere Sätze mit " · " getrennt. [Stichwort zur Kontrolle, Verweis]
+const REFSRC = {
+1: [['Gegenstand und Methode','01: 9–17, 29–37'],['Überblick frühe Geschichte','01: 17–29, 38–45'],['geographischen Räume','01: 4, 8'],['dasselbe Land','01: 4–6, 13'],['Philologien','01: 8'],['indologisch vorgehen','01: 46–56'],['kurze Definition','01: 13, 16'],['Sekundärquellen','01: 54'],['drei wissenschaftliche Disziplinen','01: 29–30, 37'],['fünf Literaturgruppen','01: 57'],['vormoderner Südasienkunde','01: 31, 35'],['ausschließlich auf Südasien','01: 32–34'],['zwei Geisteswissenschaften','01: 37'],['Reich der Mauryas','01: 40, 59'],['drei Typen von Quellen','01: 17–29'],['Artefakte','01: 18–22'],['ersten Dörfer','01: 20'],['ersten Städte','01: 21'],['Harappa-Kultur datiert','01: 21, 40 · 03: 7, 11'],['Münzfunde','01: 23'],['Edikte Aśokas','01: 24, 40, 59'],['menschlichen Verhaltens','01: 27–28'],['zwei Sprachfamilien','01: 7'],['frühen Epochen','01: 39–40']],
+2: [['Überblick über die Sprachfamilien','02: 7–26'],['dravidischen Sprachen vor','02: 9–12'],['Verhältnis von Sanskrit','02: 21, 29–36'],['vier Positionen','02: 46–48'],['aus der Brāhmī Schriften','02: 44, 51–57'],['Nennen Sie die Sprachfamilien','02: 7'],['Dieselbe Schrift','02: 5–6'],['Retroflexe','02: 8'],['drei ältesten belegten','02: 10–11'],['Brāhūī','02: 12'],['austroasiatischer','02: 14'],['Indoiranische','02: 18'],['Hatti','02: 19'],['aika','02: 19–20'],['drei Stufen','02: 21'],['Indoarisch und Indisch','02: 22'],['ārya','02: 22'],['iranische Sprachen','02: 24'],['Isolate','02: 25'],['drei Ebenen','02: 26'],['in welchen Schriften','02: 29–30'],['außer Mittelindoarisch','02: 30'],['sprachlicher Sicht','02: 29–31'],['saṁskr̥ta','02: 32'],['Mittelindoarisch und Prakrit','02: 35'],['Persischen','02: 24, 38'],['Indus-Schrift','02: 41'],['Abugida','02: 42'],['Kharoṣṭhī hervor','02: 43'],['Mutter','02: 44'],['Schreibmaterial','02: 44'],['Vergleichen Sie Brāhmī','02: 43–45'],['früheste Schriftzeugnis','02: 29, 41, 45, 48, 53 · 01: 24'],['Skizzieren Sie die Entwicklung','02: 41–44, 51–54'],['Grantha','02: 54'],['Rolle von Sanskrit','02: 29, 32–34, 55–56']],
+3: [['Kontextualisieren','03: 3–8, 20–38'],['Gattungen und Inhalte','03: 29–30, 39, 52–58'],['Wie heißen die drei','03: 36, 38'],['In welchen Sprachen','03: 37'],['erste Urbanisierung','03: 4, 7, 11'],['Fundorte','03: 8'],['Massenprodukt','03: 9'],['zweite Urbanisierung','03: 26–27'],['Migration','03: 20–25'],['Epochen des Hinduismus','03: 6'],['von Anfang an schriftlich','03: 31, 33'],['Technik','03: 31–32'],['In welchem Zeitraum','03: 30, 34'],['älteste Sammlung','03: 34'],['Kompositum','03: 34'],['agni-hotra','03: 43–44'],['besonders zentral','03: 41'],['Grundform','03: 44, 48'],['Nennen Sie vedische Götter','03: 49–51'],['brahmán','04: 18 · 03: 35'],['älteste literarische Quelle','03: 35'],['Elementen besteht der Ritualismus','03: 52'],['Was bedeuten die Begriffe','03: 52–53'],['Spezialwissen','03: 53'],['vier Veden','03: 29'],['Der Tod und die Götter','03: 54–55'],['Ritual der mittelvedischen','03: 56'],['spätvedischen','03: 57–58 · 04: 11'],['Sprachgebräuche','03: 59–60']],
+4: [['zentralen Fragen schließen','04: 3, 31–39'],['wesentliche Unterschiede','04: 38–51, 69–70'],['Licht des Menschen','04: 14–21'],['Greater-Magadha-Hypothese','04: 30'],['drei Bereichen','03: 46'],['zwei sozialen Klassen','04: 16'],['zum ersten Mal','04: 17–18'],['vier sozialen Klassen','04: 18'],['drei sozialen Stände','04: 18'],['Bis wann','04: 18 · 03: 29'],['Idealisierung','04: 17–21'],['Stammesfürstentums','04: 19–20'],['Bronkhorst dem Kulturraum','04: 30'],['Ideale kommen in Aśokas','04: 24–28'],['Grundzüge','04: 3, 31–34'],['Maschinerie','04: 33'],['übersetzen','04: 37'],['asketische Praxis','04: 39, 42–44'],['Erlösungsweg gemäß','04: 42–48'],['Konzeption des Subjekts','04: 41, 48–51'],['zentralen Konzepte','04: 53–55'],['Brahman = Ātman','04: 55–56'],['Śvetaketu','04: 56–59']],
+5: [['Begriff „Hinduismus“','05: 15–19'],['paradigm shifts','05: 12–14'],['idealisierten Gesellschaftsordnung','05: 44–45 · 04: 17–21'],['Olivelles','05: 25, 50–52'],['erstmals in den erhaltenen','05: 15–17'],['Schwerpunktperioden','05: 4–5'],['Axel Michaels','05: 12'],['Vedismus','05: 19'],['Dharmasūtras und die Manusmṛti','05: 20, 25–26'],['Schöpfungsgeschichte','05: 41, 43'],['śruti','05: 24'],['Kauṭilya','05: 33'],['Themen beschäftigt','05: 25, 33–34'],['Arthaśāstra zeitlich','05: 25, 33'],['vier āśramas','05: 41, 47–48, 50'],['varṇa und jāti','05: 46'],['vier varṇas','05: 45–46'],['dvija','05: 46'],['vier puruṣārthas','05: 51'],['Rolle spielen die puruṣārthas','05: 50–51'],['fünf zentrale Themen','05: 41'],['Sūtra-Literatur','05: 24–25 · 03: 57–58']]
+};
+{ const cnt = {}; Q.forEach(x => { cnt[x.u] = (cnt[x.u] || 0) + 1; const r = REFSRC[x.u][cnt[x.u] - 1]; if (!r || !x.f.includes(r[0])) throw new Error('REF ' + x.u + '-' + cnt[x.u] + ' ' + x.f.slice(0, 50)); x.ref = r[1]; }); Object.keys(REFSRC).forEach(u => { if (REFSRC[u].length !== cnt[u]) throw new Error('REFLEN ' + u); }); }
+
+
+</script>
+<script>
+"use strict";
+/* ───────── Zustand ───────── */
+const LS = 'indologie_steop_2026w_v1';
+let S = { q: {}, notes: {}, cards: {}, mc: {}, sims: [], theme: null };
+try { const r = localStorage.getItem(LS); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const PTS = { A: 3, B: 8, C: 15 }, TNAME = { A: 'Teil A · Detailfrage', B: 'Teil B · Verständnis', C: 'Teil C · offene Aufgabe' };
+{ const cnt = {}; Q.forEach(x => { cnt[x.u] = (cnt[x.u] || 0) + 1; x.id = 'e' + x.u + '-' + cnt[x.u]; }); }
+
+function inl(s) { return s.replace(/ < /g, ' &lt; ').replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*([^*\n]+)\*/g, '<em>$1</em>'); }
+function md(src) {
+  let out = '', ul = false;
+  const close = () => { if (ul) { out += '</ul>'; ul = false; } };
+  src.trim().split('\n').forEach(l => {
+    l = l.trim(); if (!l) return;
+    if (l.startsWith('## ')) { close(); out += '<h5>' + inl(l.slice(3)) + '</h5>'; }
+    else if (l.startsWith('- ')) { if (!ul) { out += '<ul>'; ul = true; } out += '<li>' + inl(l.slice(2)) + '</li>'; }
+    else { close(); out += '<p>' + inl(l) + '</p>'; }
+  });
+  close(); return out;
+}
+const DECK = { '01': '01_STEOP_Einführung in die Indologie_01 (Einheit 1)', '02': '02_StEOP Indologie Sprachen und Schriften (Einheit 2)', '03': '03_STEOP_Einführung in die Indologie_03 (Einheit 3)', '04': '04_STEOP_Einführung in die Indologie_04 (Einheit 4)', '05': '05_STEOP_Einführung in die Indologie_05 (Einheit 5)' };
+function refShort(x) { return x.ref.split(' · ').map(p => { const [d, s] = p.split(': '); return `<span class="ref" title="Datei ${DECK[d]}, PDF-Seite(n) ${s}">Folien ${d} · S. ${s}</span>`; }).join(' '); }
+function refLong(x) { return '<p class="src"><strong>Behandelt in:</strong> ' + x.ref.split(' · ').map(p => { const [d, s] = p.split(': '); return `Foliensatz ${d} (Einheit ${+d}), PDF-Seite${/[–,]/.test(s) ? 'n' : ''} ${s}`; }).join(' · ') + '</p>'; }
+const ansHtml = (x) => md(x.a) + refLong(x);
+function grade(p) { return p >= 90 ? 1 : p >= 76 ? 2 : p >= 63 ? 3 : p >= 50 ? 4 : 5; }
+const GN = ['', 'sehr gut', 'gut', 'befriedigend', 'genügend', 'nicht genügend'];
+function stats(list) { const c = [0, 0, 0, 0]; list.forEach(x => { const s = S.q[x.id]; c[s === undefined ? 3 : s]++; }); return c; } // [nicht, unsicher, sicher, offen]
+function meter(c, n) { return `<div class="meter" title="${c[2]} sicher · ${c[1]} unsicher · ${c[0]} nicht gewusst · ${c[3]} offen"><i class="s2" style="width:${c[2] / n * 100}%"></i><i class="s1" style="width:${c[1] / n * 100}%"></i><i class="s0" style="width:${c[0] / n * 100}%"></i></div>`; }
+
+/* ───────── Navigation ───────── */
+const VIEWS = [['start', 'Start'], ['stoff', 'Lernstoff'], ['zeit', 'Zeitachse'], ['fragen', 'Fragenkatalog'], ['karten', 'Karteikarten'], ['quiz', 'Quiz'], ['sim', 'Prüfungssimulation'], ['technik', 'Antworttechnik']];
+const R = {}; let cur = 'start', P = {};
+function go(v, params) { clearTimeout(waitT); cur = v; P = params || {}; $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('#brand').classList.toggle('on', v === 'start'); $$('#mnav button').forEach(b => b.classList.toggle('on', b.dataset.mv === v)); closeMenu(); const m = document.createElement('div'); $('#main').replaceChildren(m); R[v](m); window.scrollTo(0, 0); try { history.replaceState(null, '', '#' + v); } catch (e) {} }
+VIEWS.forEach(([v, n]) => { const b = el(`<button data-mv="${v}">${v === 'start' ? 'Startseite' : n}</button>`); b.onclick = () => go(v); $('#mnav').append(b); });
+{ const mb = $('#menubtn'), mn = $('#menu'), setM = o => { mn.hidden = !o; mb.setAttribute('aria-expanded', o); }; window.closeMenu = () => setM(false);
+  mb.onclick = e => { e.stopPropagation(); setM(mn.hidden); };
+  document.addEventListener('click', e => { if (!mn.hidden && !e.target.closest('.menuwrap')) setM(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mn.hidden) { setM(false); mb.focus(); } }); }
+VIEWS.filter(x => x[0] !== 'start').forEach(([v, n]) => { const b = el(`<button data-v="${v}">${n}</button>`); b.onclick = () => go(v); $('#nav').append(b); });
+$('#brand').onclick = () => go('start');
+function setTheme(t) { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
+setTheme(S.theme);
+$('#theme').onclick = () => { const d = document.documentElement.dataset.theme === 'dark' || (!S.theme && matchMedia('(prefers-color-scheme: dark)').matches); S.theme = d ? 'light' : 'dark'; setTheme(S.theme); save(); };
+if (!S.theme && matchMedia('(prefers-color-scheme: dark)').matches) setTheme('dark');
+const unitPills = (sel, all = true) => `<div class="row" data-pills>${all ? `<button class="pill ${sel == 0 ? 'on' : ''}" data-u="0">Alle</button>` : ''}${UNITS.map(u => `<button class="pill ${sel == u.n ? 'on' : ''}" data-u="${u.n}">Einheit ${u.n}</button>`).join('')}</div>`;
+
+/* ───────── Start ───────── */
+R.start = (m) => {
+  const c = stats(Q), n = Q.length, kc = FCL.filter(x => S.fc[x.id] && S.fc[x.id].st === 'review').length, kd = dueList(UIDS).length;
+  const last = S.sims[S.sims.length - 1];
+  m.append(el(`<div>
+  <div class="hero"><div class="hin"><div>
+    <p class="kicker">StEOP · Wintersemester 2026 · Einheiten 1–5</p>
+    <h1>Einführung in die Indologie: Prüfungsvorbereitung</h1>
+    <p>Alle Fragen der Fragenkataloge mit Musterantworten und Folienverweis, der Stoff der Folien in Kurzform, Karteikarten mit Wiederholungsplan und eine Prüfungssimulation nach den echten Modalitäten.</p></div>
+    <div class="today">
+      <div><div class="k">${c[2]}<span> / ${n}</span></div><div class="l">Katalogfragen sicher</div>${meter(c, n)}</div>
+      <div><div class="k">${kd}</div><div class="l">Karten fällig · ${Math.min(newLeft(), FCL.filter(x => !S.fc[x.id]).length)} neue heute</div></div>
+      <div><div class="k">${last ? last.p : '–'}</div><div class="l">${last ? 'Punkte, letzte Simulation · Note ' + grade(last.p) : 'noch keine Simulation'}</div></div>
+      <div class="act"><button class="btn pri" id="sess">15-Minuten-Einheit starten</button><button class="btn" data-go="karten">Karteikarten</button><button class="btn" id="tosim">Prüfung simulieren</button></div>
+      <small style="grid-column:1/-1">Die Kurz-Einheit zieht 6 Katalogfragen, bevorzugt offene und unsichere. ${c[1]} unsicher · ${c[0]} nicht gewusst · ${c[3]} offen · ${kc} von ${CARDS.length} Karten gelernt.</small>
+    </div></div></div>
+
+  <div class="sect"><h2>So läuft die Prüfung</h2>
+  <p class="lead">Schriftlich, in Präsenz, <strong>90 Minuten</strong>, <strong>keine Hilfsmittel</strong>, 100 Punkte. In jedem Teil gibt es Auswahl.</p>
+  <div class="grid g3">
+    <div class="card"><span class="chip A">Teil A</span><h3 style="margin-top:.5rem">Kurze Detailfragen</h3><div class="big">30 P.</div><p><strong>10 von 15</strong> Fragen, je 3 Punkte.</p><small>Fakten, Fachbegriffe, Datierungen, Zuordnungen. Wenige Worte oder kurze Sätze.</small></div>
+    <div class="card"><span class="chip B">Teil B</span><h3 style="margin-top:.5rem">Wissen und Verständnis</h3><div class="big">40 P.</div><p><strong>5 von 7</strong> Fragen, je 8 Punkte.</p><small>Zentrale Themen, Texte, Gattungen, Entwicklungen. Kurze, präzise Erläuterungen.</small></div>
+    <div class="card"><span class="chip C">Teil C</span><h3 style="margin-top:.5rem">Offene Arbeitsaufgaben</h3><div class="big">30 P.</div><p><strong>2 von 3</strong> Aufgaben, je 15 Punkte.</p><small>Größere Zusammenhänge strukturiert darstellen. Sätze oder ausführliche Stichpunkte.</small></div>
+  </div>
+  <div class="note"><strong>Achtung, Reihenfolge-Regel:</strong> Wer mehr Fragen beantwortet als vorgesehen, bekommt nur die <em>ersten</em> 10 (A), 5 (B) bzw. 2 (C) Antworten in der Reihenfolge des Prüfungsbogens gewertet. Also bewusst auswählen und Überzähliges gar nicht erst beantworten oder klar streichen. Teilpunkte sind möglich; es gibt keine Mindestpunkte je Teil.</div>
+  </div>
+
+  <div class="grid g2 sect">
+    <div class="card"><h3>Notenschlüssel und Rechner</h3>
+      <div class="tw"><table><tr><th>Note</th><th>Punkte</th></tr><tr><td>1 sehr gut</td><td>90–100</td></tr><tr><td>2 gut</td><td>76–89</td></tr><tr><td>3 befriedigend</td><td>63–75</td></tr><tr><td>4 genügend</td><td>50–62</td></tr><tr><td>5 nicht genügend</td><td>0–49</td></tr></table></div>
+      <div class="row" style="margin-top:.8rem"><label>A <input type="number" class="pts" id="ca" min="0" max="30" value="20"></label><label>B <input type="number" class="pts" id="cb" min="0" max="40" value="26"></label><label>C <input type="number" class="pts" id="cc" min="0" max="30" value="18"></label><label>Bonus <input type="number" class="pts" id="cx" min="0" max="10" value="0"></label></div>
+      <p id="cres" style="font-weight:600"></p>
+      <small>Bonus: zwei freiwillige Zusatzaufgaben zu je max. 5 Punkten (Moodle). Sie verbessern um höchstens einen Notengrad und zählen nur, wenn die Prüfung selbst positiv ist (ab 50 Punkten).</small>
+    </div>
+    <div class="card"><h3>Stand je Einheit</h3><div id="perunit"></div>
+      <small>Im Ordner liegen bisher Folien und Fragenkataloge zu den Einheiten 1–5. Die Vorlesung hat zehn Einheiten (6 Epen/Bhagavadgītā, 7 Purāṇa/Tantra, 8 Kāvya, 9 Philosophie/Śāstra, 10 Überblick) – diese fehlen hier noch.</small>
+    </div>
+  </div>
+
+  <div class="sect"><h2>Empfohlener Lernweg</h2>
+  <div class="steps">
+    <div><h4>Gerüst sichern</h4><small>Die Folien „Prominente historische Einheiten“ und „Epochen des Hinduismus“ auswendig können – laut Tutorium das Grundgerüst jeder Antwort.</small><p><button class="btn sm" data-go="zeit">Zur Zeitachse</button></p></div>
+    <div><h4>Stoff je Einheit</h4><small>Kurzfassung lesen, dann ohne Unterlagen wiedergeben. Verwechslungslisten beachten.</small><p><button class="btn sm" data-go="stoff">Zum Lernstoff</button></p></div>
+    <div><h4>Katalog aktiv abfragen</h4><small>Erst selbst in Stichworten antworten, dann vergleichen und ehrlich bewerten. Die Prüfung besteht aus einer Auswahl genau dieser Fragen.</small><p><button class="btn sm" data-go="fragen">Zum Fragenkatalog</button></p></div>
+    <div><h4>Unter Zeitdruck üben</h4><small>90 Minuten, Auswahl treffen, selbst bepunkten. Zeigt, wo das Wissen nur wiedererkannt statt gekonnt ist.</small><p><button class="btn sm" data-go="sim">Zur Simulation</button></p></div>
+  </div></div>
+  </div>`));
+  $('#perunit', m).innerHTML = UNITS.map(u => { const l = Q.filter(x => x.u === u.n), s = stats(l); return `<div style="margin:.55rem 0"><div class="row sp"><span><strong>E${u.n}</strong> ${u.t}</span><small>${s[2]}/${l.length}</small></div>${meter(s, l.length)}</div>`; }).join('');
+  const calc = () => { const v = id => Math.max(0, +$('#' + id, m).value || 0); const p = Math.min(30, v('ca')) + Math.min(40, v('cb')) + Math.min(30, v('cc')), x = Math.min(10, v('cx')); let g = grade(p), t = `${p} Punkte → Note ${g} (${GN[g]})`; if (x && p >= 50) { const g2 = Math.max(grade(p + x), g - 1); if (g2 < g) t += ` · mit Bonus: Note ${g2} (${GN[g2]})`; else t += ' · Bonus ändert die Note nicht'; } else if (x) t += ' · Bonus zählt nicht (Prüfung negativ)'; $('#cres', m).textContent = t; };
+  $$('input.pts', m).forEach(i => i.oninput = calc); calc();
+  $$('[data-go]', m).forEach(b => b.onclick = () => go(b.dataset.go));
+  $('#tosim', m).onclick = () => go('sim');
+  $('#sess', m).onclick = () => { const w = x => { const s = S.q[x.id]; return s === undefined ? 1 : s === 0 ? 0 : s === 1 ? 2 : 9; }; const pool = shuffle(Q).sort((a, b) => w(a) - w(b)).slice(0, 6); go('fragen', { ids: pool.map(x => x.id) }); };
+};
+
+/* ───────── Lernstoff ───────── */
+let stoffU = 1;
+R.stoff = (m) => {
+  const u = UNITS.find(x => x.n === stoffU);
+  m.append(el(`<div><p class="kicker">Lernstoff aus den Folien</p><h1>Einheit ${u.n}: ${u.t}</h1><p class="lead">${u.d} · Datei ${u.file}</p>${unitPills(stoffU, false)}
+  <div class="grid sect" style="gap:.6rem">${u.secs.map(([h, b], i) => i === 0 ? `<div class="note" style="margin:0"><strong>${h}:</strong> ${inl(b)}</div>` : `<details class="card" open><summary>${h}</summary><div>${md(b)}</div></details>`).join('')}</div>
+  <div class="row sect"><button class="btn pri" data-a="fragen">Fragen zu Einheit ${u.n} (${Q.filter(x => x.u === u.n).length})</button><button class="btn" data-a="karten">Karteikarten</button><button class="btn" data-a="quiz">Quiz</button><button class="btn" id="tog">Alle Abschnitte zuklappen</button></div></div>`));
+  $$('[data-pills] button', m).forEach(b => b.onclick = () => { stoffU = +b.dataset.u; go('stoff'); });
+  $$('[data-a]', m).forEach(b => b.onclick = () => go(b.dataset.a, { u: u.n }));
+  $('#tog', m).onclick = (e) => { const ds = $$('details', m), open = ds.some(d => d.open); ds.forEach(d => d.open = !open); e.target.textContent = open ? 'Alle Abschnitte aufklappen' : 'Alle Abschnitte zuklappen'; };
+};
+
+/* ───────── Zeitachse ───────── */
+R.zeit = (m) => {
+  const X0 = -3300, X1 = 900, pc = y => (y - X0) / (X1 - X0) * 100;
+  const bands = [
+    [['Erste Urbanisierung · Indus-Kultur', -3200, -1300, '#8a6d3b']],
+    [['Harappa-Blüte', -2600, -1900, '#b08a45']],
+    [['Vedische Literatur', -1500, -500, '#a8491a']],
+    [['Zweite Urbanisierung (Ganges)', -600, -200, '#6b7a3a']],
+    [['Literatur der asketischen Traditionen', -500, 300, '#2f3f6e']],
+    [['Maurya-Reich', -321, -185, '#7a2f4f']],
+    [['Regionale Reiche (Kuṣāṇa, Sātavāhana)', -185, 300, '#93708a']],
+    [['Gupta-Zeit', 320, 550, '#7a2f4f']],
+    [['Klassische Literatur →', -500, 900, '#2c6a4b']]
+  ];
+  const bandHtml = bands.map(r => `<div class="band">${r.map(([n, a, b, c]) => { const w = pc(b) - pc(a); return `<b style="left:${pc(a)}%;width:${w}%;background:${c}" title="${n}">${w > 24 ? n : ''}</b>${w <= 24 ? `<b class="out" style="left:${pc(b) + .6}%">${n}</b>` : ''}`; }).join('')}</div>`).join('');
+  const ticks = [-3000, -2500, -2000, -1500, -1000, -500, 0, 500].map(y => `<span style="left:${pc(y)}%">${y < 0 ? -y + ' v.' : y === 0 ? '0' : y + ' n.'}</span>`).join('');
+  m.append(el(`<div><p class="kicker">Orientierungswissen</p><h1>Zeitachse und Pflichtfolien</h1>
+  <p class="lead">Der Leitfaden des Tutoriums ist eindeutig: Die beiden Folien unten „sollten Sie auswendig können“. Jede offene Antwort beginnt mit der Verortung in einer historischen Einheit und einer Epoche.</p>
+  <div class="card sect"><h3>Überblick im Maßstab</h3><div class="tw"><div style="min-width:680px;padding-right:15rem">${bandHtml}<div class="axis">${ticks}</div></div></div><small>Vereinfachte Darstellung nach den Folien der Einheiten 1 und 3–5. Die Leisten sind Orientierung, keine scharfen Grenzen.</small></div>
+
+  <div class="sect"><div class="row sp"><h2>Prominente historische Einheiten</h2><div class="row"><button class="btn sm" data-cov="t1:1">Datierung verdecken</button><button class="btn sm" data-cov="t1:2">Inhalt verdecken</button><button class="btn sm" data-cov="t1:0">Alles zeigen</button></div></div>
+  <div class="card tw"><table id="t1"><tr><th>Einheit</th><th>Datierung</th><th>Kennzeichen</th></tr>${EINHEITEN.map(r => `<tr><td><strong>${r[0]}</strong></td><td data-c="1">${r[1]}</td><td data-c="2">${r[2]}</td></tr>`).join('')}</table></div></div>
+
+  <div class="sect"><div class="row sp"><h2>Epochen des „Hinduismus“ <small>(Michaels 2004: 32)</small></h2><div class="row"><button class="btn sm" data-cov="t2:1">Datierung verdecken</button><button class="btn sm" data-cov="t2:2">Bezeichnung verdecken</button><button class="btn sm" data-cov="t2:0">Alles zeigen</button></div></div>
+  <div class="card tw"><table id="t2"><tr><th>Epoche</th><th>Datierung</th><th>Bezeichnung</th></tr>${EPOCHEN.map(r => `<tr><td>${r[0] ? '<strong>' + r[0] + '</strong>' : ''}</td><td data-c="1" class="${r[3] ? 'sub' : ''}">${r[1]}</td><td data-c="2" class="${r[3] ? 'sub' : ''}">${r[3] ? r[2] : '<strong>' + r[2] + '</strong>'}</td></tr>`).join('')}</table></div>
+  <div class="note"><strong>Zwei Zählungen, nicht mischen:</strong> Die Vorlesung setzt die Grenze frühvedisch/mittelvedisch bei ca. 1000 v. Chr. und spätvedisch ab ca. 500 v. Chr. an; Michaels datiert mittelvedisch ab 1200 und spätvedisch ab 850. In der Antwort dazusagen, wem man folgt.</div></div>
+
+  <div class="sect"><div class="row sp"><h2>Datierungs-Drill</h2><div class="row"><button class="btn sm" id="dshuf">Mischen</button><button class="btn sm" id="dord">Chronologisch</button><button class="btn sm" id="dall">Alle aufdecken</button></div></div>
+  <p class="lead">Datierung im Kopf nennen, dann auf das Feld klicken.</p><div class="card tw"><table id="t3"></table></div></div></div>`));
+  const cover = (tb, col) => $$('#' + tb + ' td[data-c]', m).forEach(td => td.classList.toggle('hide', col != 0 && td.dataset.c == col));
+  $$('[data-cov]', m).forEach(b => b.onclick = () => { const [t, c] = b.dataset.cov.split(':'); cover(t, c); });
+  m.addEventListener('click', e => { const td = e.target.closest('td.hide'); if (td) td.classList.remove('hide'); });
+  const drill = (list) => { $('#t3', m).innerHTML = '<tr><th>Was?</th><th>Wann?</th><th></th></tr>' + list.map(r => `<tr><td>${r[2]}</td><td class="hide" style="white-space:nowrap">${r[1]}</td><td><span class="chip">E${r[3]}</span></td></tr>`).join(''); };
+  drill(shuffle(DATEN));
+  $('#dshuf', m).onclick = () => drill(shuffle(DATEN)); $('#dord', m).onclick = () => drill(DATEN);
+  $('#dall', m).onclick = () => $$('#t3 td.hide', m).forEach(td => td.classList.remove('hide'));
+};
+
+/* ───────── Fragenkatalog ───────── */
+let F = { u: 0, t: '', s: '', txt: '' };
+function qaCard(x, opt = {}) {
+  const s = S.q[x.id];
+  const c = el(`<div class="qa ${s !== undefined ? 's' + s : ''}"><div class="row sp"><div class="row"><span class="chip">E${x.u}</span><span class="chip ${x.t}">${TNAME[x.t]} · ${PTS[x.t]} P.</span></div><div class="row">${refShort(x)}</div></div>
+  <div class="f">${inl(x.f)}</div>
+  <textarea rows="${x.t === 'C' ? 5 : x.t === 'B' ? 3 : 1}" placeholder="Eigene Antwort in Stichworten (wird lokal gespeichert) …"></textarea>
+  <div class="row" style="margin-top:.5rem"><button class="btn sm pri" data-show>Musterantwort zeigen</button></div>
+  <div class="ans" hidden></div>
+  <div class="rate" hidden><small>Wie gut konnte ich das?</small><button class="r0">✗ nicht gewusst</button><button class="r1">~ unsicher</button><button class="r2">✓ sicher</button></div></div>`);
+  const ta = $('textarea', c); ta.value = S.notes[x.id] || ''; ta.oninput = () => { if (ta.value) S.notes[x.id] = ta.value; else delete S.notes[x.id]; save(); };
+  const ans = $('.ans', c), rate = $('.rate', c), mark = () => $$('button', rate).forEach((b, i) => b.classList.toggle('on', S.q[x.id] === i));
+  $('[data-show]', c).onclick = (e) => { if (ans.hidden) { ans.innerHTML = ansHtml(x); ans.hidden = false; rate.hidden = false; e.target.textContent = 'Musterantwort verbergen'; mark(); } else { ans.hidden = true; e.target.textContent = 'Musterantwort zeigen'; } };
+  $$('button', rate).forEach((b, i) => b.onclick = () => { S.q[x.id] = S.q[x.id] === i ? undefined : i; if (S.q[x.id] === undefined) delete S.q[x.id]; save(); c.className = 'qa ' + (S.q[x.id] !== undefined ? 's' + S.q[x.id] : ''); mark(); if (opt.onRate) opt.onRate(); });
+  return c;
+}
+R.fragen = (m) => {
+  if (P.u) F = { u: P.u, t: '', s: '', txt: '' };
+  const sess = P.ids;
+  m.append(el(`<div><p class="kicker">${sess ? '15-Minuten-Einheit' : 'Alle Fragen der Fragenkataloge'}</p><h1>${sess ? 'Sechs Fragen für jetzt' : 'Fragenkatalog mit Musterantworten'}</h1>
+  <p class="lead">${sess ? 'Erst selbst antworten, dann aufdecken und ehrlich bewerten.' : 'Die Prüfung besteht aus einer Auswahl der im Lauf der Vorlesung gestellten Fragen. Die Zuordnung zu Teil A oder B ist eine Einschätzung nach Umfang; die Kataloge trennen nur offene Arbeitsaufgaben (Teil C) von den übrigen.'} Der Folienverweis nennt den Foliensatz (01–05) und die <strong>PDF-Seite</strong> der Datei im Hauptordner – die auf manchen Folien aufgedruckten Nummern weichen davon ab.</p>
+  ${sess ? '<div class="row"><button class="btn" id="allq">Zum ganzen Katalog</button><button class="btn pri" id="again">Neue Kurz-Einheit</button></div>' : `<div class="toolbar tall"><div class="row">${unitPills(F.u)}</div><div class="row" style="margin-top:.5rem">
+    <select id="ft"><option value="">Alle Teile</option><option value="A">Teil A</option><option value="B">Teil B</option><option value="C">Teil C</option></select>
+    <select id="fs"><option value="">Jeder Stand</option><option value="o">noch offen</option><option value="0">nicht gewusst</option><option value="1">unsicher</option><option value="2">sicher</option><option value="w">offen + nicht gewusst + unsicher</option></select>
+    <input type="search" id="fx" placeholder="Suchen …" style="flex:1;min-width:120px"><button class="btn sm" id="fsh">Mischen</button><small id="fc"></small></div></div>`}
+  <div id="list"></div></div>`));
+  const list = $('#list', m); let order = Q;
+  const draw = () => {
+    list.innerHTML = '';
+    let l = sess ? sess.map(id => Q.find(x => x.id === id)) : order.filter(x => (!F.u || x.u == F.u) && (!F.t || x.t === F.t) && (!F.txt || (x.f + ' ' + x.a).toLowerCase().includes(F.txt)) && (F.s === '' || (F.s === 'o' ? S.q[x.id] === undefined : F.s === 'w' ? S.q[x.id] !== 2 : S.q[x.id] === +F.s)));
+    if (!sess) $('#fc', m).textContent = l.length + ' Fragen';
+    if (!l.length) list.innerHTML = '<p class="lead">Keine Fragen für diese Auswahl.</p>';
+    l.forEach(x => list.append(qaCard(x)));
+  };
+  if (sess) { $('#allq', m).onclick = () => go('fragen'); $('#again', m).onclick = () => { go('start'); $('#sess').click(); }; }
+  else {
+    $('#ft', m).value = F.t; $('#fs', m).value = F.s; $('#fx', m).value = F.txt;
+    $$('[data-pills] button', m).forEach(b => b.onclick = () => { F.u = +b.dataset.u; $$('[data-pills] button', m).forEach(o => o.classList.toggle('on', o === b)); draw(); });
+    $('#ft', m).onchange = e => { F.t = e.target.value; draw(); }; $('#fs', m).onchange = e => { F.s = e.target.value; draw(); };
+    $('#fx', m).oninput = e => { F.txt = e.target.value.toLowerCase().trim(); draw(); };
+    $('#fsh', m).onclick = () => { order = shuffle(Q); draw(); };
+  }
+  draw();
+};
+
+/* ───────── Karteikarten: Ablauf und Planung wie im Sanskrit Book Trainer (FSRS-5) ───────── */
+const FW = [0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046, 1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605, 2.2698, 0.2315, 2.9898, 0.51655, 0.6621];
+const DEC = -0.5, FAC = 19 / 81, DAY = 864e5, MINUTE = 6e4, UIDS = UNITS.map(u => u.n);
+S.fc = S.fc || {}; S.log = S.log || {}; S.fset = Object.assign({ npd: 15, ret: 0.9, rep: false, us: [], rev: false }, S.fset || {});
+const CARD = {}; CARDS.forEach(c => CARD[c[0]] = { id: c[0], term: c[0], mean: c[1], u: c[2] });
+const FCL = Object.values(CARD);
+const dayKey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const todayLog = () => S.log[dayKey()] || (S.log[dayKey()] = { r: 0, n: 0, ok: 0 });
+const newLeft = () => Math.max(0, S.fset.npd - (todayLog().n || 0));
+const dueList = (us) => FCL.filter(c => us.includes(c.u) && S.fc[c.id] && S.fc[c.id].due <= Date.now());
+const clampD = d => Math.min(10, Math.max(1, d));
+const d0 = G => clampD(FW[4] - Math.exp(FW[5] * (G - 1)) + 1);
+const ivlOf = s => Math.min(36500, Math.max(1, Math.round(s / FAC * (Math.pow(S.fset.ret, 1 / DEC) - 1))));
+function nextState(c0, g, now) { // g: 0 Nochmal · 1 Schwer · 2 Gut · 3 Einfach
+  const G = g + 1, isNew = !c0; let c = c0 ? { ...c0 } : { st: 'learn', s: FW[G - 1], d: d0(G), reps: 0, lapses: 0 }, wasReview = c.st === 'review';
+  if (!isNew) {
+    const dNew = clampD(FW[7] * d0(4) + (1 - FW[7]) * (c.d - FW[6] * (G - 3) * (10 - c.d) / 9));
+    if (wasReview) {
+      const R = Math.pow(1 + FAC * Math.max(0, (now - c.last) / DAY) / c.s, DEC);
+      if (G === 1) { c.s = Math.min(c.s, FW[11] * Math.pow(c.d, -FW[12]) * (Math.pow(c.s + 1, FW[13]) - 1) * Math.exp(FW[14] * (1 - R))); c.lapses++; c.st = 'relearn'; }
+      else c.s = c.s * (1 + Math.exp(FW[8]) * (11 - c.d) * Math.pow(c.s, -FW[9]) * (Math.exp(FW[10] * (1 - R)) - 1) * (G === 2 ? FW[15] : 1) * (G === 4 ? FW[16] : 1));
+    } else c.s = c.s * Math.exp(FW[17] * (G - 3 + FW[18]));
+    c.d = dNew;
+  }
+  c.s = Math.max(0.01, c.s);
+  const grad = () => { c.st = 'review'; c.ivl = ivlOf(c.s); c.due = now + c.ivl * DAY; };
+  if (wasReview && G > 1) grad();
+  else if (G === 1) c.due = now + MINUTE;
+  else if (G === 2) c.due = now + 5 * MINUTE;
+  else if (G === 3 && isNew && S.fset.rep) c.due = now + 10 * MINUTE;
+  else grad();
+  c.last = now; c.reps++; return c;
+}
+const fmtIvl = ms => { const m = ms / MINUTE; if (m < 60) return Math.max(1, Math.round(m)) + ' Min.'; const d = ms / DAY; if (d < 1) return Math.round(m / 60) + ' Std.'; if (d < 31) return Math.round(d) + (Math.round(d) === 1 ? ' Tag' : ' Tage'); if (d < 365) return (d / 30.4).toFixed(1).replace('.0', '').replace('.', ',') + ' Mon.'; return (d / 365).toFixed(1).replace('.0', '').replace('.', ',') + ' J.'; };
+const preview = (card, g) => { const now = Date.now(); return fmtIvl(nextState(S.fc[card.id], g, now).due - now); };
+function gradeCard(card, g) { const isNew = !S.fc[card.id]; S.fc[card.id] = nextState(S.fc[card.id], g, Date.now()); const L = todayLog(); L.r++; if (g > 0) L.ok++; if (isNew) L.n++; save(); }
+function updNav() { const d = dueList(UIDS).length; $$('#nav button[data-v=karten], #mnav button[data-mv=karten]').forEach(b => b.innerHTML = 'Karteikarten' + (d ? `<span class="nb">${d}</span>` : '')); }
+let sess = null, waitT = null;
+R.karten = (m) => {
+  clearTimeout(waitT); sess = null;
+  if (P.u) { S.fset.us = [P.u]; save(); }
+  m.append(el(`<div class="fcw"><p class="kicker">Fachbegriffe · Wiederholung mit Abstand</p><h1>Karteikarten</h1>
+  <p class="lead" id="revinfo"></p><div class="row" id="revch" style="margin-bottom:1rem"></div><div id="revstage"></div>
+  <details class="card sect"><summary>Einstellungen</summary><div>
+    <p class="row"><label for="npd">Neue Karten pro Tag</label> <select id="npd">${[5, 10, 15, 20, 30, 50].map(n => `<option>${n}</option>`).join('')}</select></p>
+    <p class="row"><label for="ret">Ziel-Erinnerungsquote</label> <select id="ret"><option value="0.85">85 % · weniger Wiederholungen</option><option value="0.9">90 % · empfohlen</option><option value="0.95">95 % · vor der Prüfung</option></select></p>
+    <p class="row"><label><input type="checkbox" id="lrep"> Neue Karte nach „Gut“ in derselben Sitzung noch einmal zeigen</label></p>
+    <p class="row"><label><input type="checkbox" id="frev"> Umgekehrt abfragen (Bedeutung → Begriff)</label></p>
+    <small>Aus: Eine neue Karte mit „Gut“ oder „Einfach“ kommt erst in einigen Tagen wieder; nur „Nochmal“ und „Schwer“ bringen sie heute zurück. Die Abstände berechnet FSRS-5 mit Standardparametern: Jede Karte kommt wieder, wenn die vorhergesagte Erinnerungsquote auf den Zielwert fällt.</small></div></details></div>`));
+  const st = $('#revstage', m), sel = () => S.fset.us && S.fset.us.length ? S.fset.us : UIDS;
+  $('#npd', m).value = String(S.fset.npd); $('#ret', m).value = String(S.fset.ret); $('#lrep', m).checked = !!S.fset.rep; $('#frev', m).checked = !!S.fset.rev;
+  $('#npd', m).onchange = e => { S.fset.npd = +e.target.value; save(); if (!sess) home(); }; $('#ret', m).onchange = e => { S.fset.ret = +e.target.value; save(); };
+  $('#lrep', m).onchange = e => { S.fset.rep = e.target.checked; save(); }; $('#frev', m).onchange = e => { S.fset.rev = e.target.checked; save(); if (sess) showCard(); };
+  const contBlock = (us) => { const now = Date.now(), fresh = FCL.filter(c => us.includes(c.u) && !S.fc[c.id]).length, learned = FCL.filter(c => us.includes(c.u) && S.fc[c.id] && S.fc[c.id].due > now).length;
+    const lab = us.length === UIDS.length ? 'allen Einheiten' : (us.length === 1 ? 'Einheit ' : 'den Einheiten ') + us.join(', ');
+    if (!fresh && !learned) return `<div class="cont"><p class="lead">In ${lab} noch nichts gelernt.</p></div>`;
+    return `<div class="cont"><p><strong>Weiter mit ${lab}</strong></p><div class="row" style="justify-content:center">${fresh ? '<button class="btn pri" data-more="new">10 weitere neue Karten lernen</button>' : ''}${learned ? `<button class="btn" data-more="practice">Gelernte Karten üben (${Math.min(20, learned)})</button>` : ''}</div><small>Neue Karten gehen in den normalen Plan. Üben verschiebt keine Karte – außer du bewertest sie mit „Nochmal“.</small></div>`; };
+  function home(keep) {
+    const us = sel();
+    $('#revch', m).innerHTML = '<small>Einheiten:</small>' + UNITS.map(u => { const d = dueList([u.n]).length; return `<button class="pill ${us.includes(u.n) ? 'on' : ''}" data-rc="${u.n}">E${u.n}${d ? `<span class="nb">${d}</span>` : ''}</button>`; }).join('') + (() => { const d = dueList(UIDS).length; return `<button class="pill" data-rc="all">Alle${d ? `<span class="nb">${d}</span>` : ''}</button>`; })();
+    const due = dueList(us).length, fresh = FCL.filter(c => us.includes(c.u) && !S.fc[c.id]).length, nl = Math.min(newLeft(), fresh);
+    const oth = dueList(UIDS).filter(c => !us.includes(c.u)), othU = UIDS.filter(u => oth.some(x => x.u === u));
+    $('#revinfo', m).innerHTML = `${due} fällig · ${nl} neue heute verfügbar (${fresh} ungesehen in der Auswahl).` + (oth.length ? ` <strong style="color:var(--acc)">${oth.length} weitere fällig in Einheit ${othU.join(', ')}.</strong>` : '');
+    if (!sess && !keep) st.innerHTML = `<div class="card done">${due + nl ? `<div class="big">${due + nl}</div><p>Karten in der heutigen Sitzung</p><button class="btn pri" id="fgo">Start</button>` : (oth.length ? `<div class="big">${oth.length}</div><p>In der Auswahl ist nichts fällig – aber ${oth.length} Karte${oth.length > 1 ? 'n sind' : ' ist'} anderswo fällig.</p><button class="btn pri" data-othdue>Fällige Karten aus Einheit ${othU.join(', ')} wiederholen</button>` : '<div class="big">✓</div><p>Die heutige Sitzung ist erledigt.</p>') + contBlock(us)}</div>`;
+    const g = $('#fgo', m); if (g) g.onclick = () => start(us, '');
+    updNav();
+  }
+  function start(us, mode) {
+    const now = Date.now(); let q;
+    if (mode === 'practice') q = shuffle(FCL.filter(c => us.includes(c.u) && S.fc[c.id] && S.fc[c.id].due > now).sort((a, b) => ((S.fc[a.id].ivl || 0) - (S.fc[b.id].ivl || 0)) || (S.fc[a.id].due - S.fc[b.id].due)).slice(0, 20));
+    else { const due = mode === 'new' ? [] : dueList(us).sort((a, b) => S.fc[a.id].due - S.fc[b.id].due), fresh = shuffle(FCL.filter(c => us.includes(c.u) && !S.fc[c.id])).slice(0, mode === 'new' ? 10 : newLeft());
+      q = []; let i = 0, j = 0; while (i < due.length || j < fresh.length) { for (let k = 0; k < 3 && i < due.length; k++) q.push(due[i++]); if (j < fresh.length) q.push(fresh[j++]); } }
+    sess = { q: q.slice(0, 120).map(c => c.id), done: 0, ok: 0, mode: mode || '', us, later: [], seen: new Set() }; showCard();
+  }
+  function showCard() {
+    clearTimeout(waitT); if (!document.body.contains(st)) return;
+    if (sess.later.length) { const now = Date.now(), due = sess.later.filter(id => (S.fc[id] ? S.fc[id].due : 0) <= now); if (due.length) { sess.later = sess.later.filter(id => !due.includes(id)); const ins = due.filter(id => id !== sess.last); sess.q.unshift(...ins); if (ins.length < due.length) sess.q.splice(Math.min(1, sess.q.length), 0, sess.last); } }
+    if (!sess.q.length && sess.later.length) { const next = Math.min(...sess.later.map(id => S.fc[id].due)), n = sess.later.length;
+      st.innerHTML = `<div class="card done"><div class="big" id="waitc">…</div><p>bis die nächste Karte zurückkommt</p><small>${n} Karte${n > 1 ? 'n' : ''} mit „Nochmal“ oder „Schwer“ ${n > 1 ? 'warten' : 'wartet'} auf den kurzen Abstand. Bleib hier, dann geht es automatisch weiter – oder beende jetzt; ${n > 1 ? 'sie erscheinen' : 'sie erscheint'} später als fällig.</small><p><button class="btn pri" id="waitend">Jetzt beenden</button></p></div>`;
+      const tick = () => { const e = $('#waitc', st); if (!sess || !e) return; const r = next - Date.now(); if (r <= 0) { showCard(); return; } e.textContent = Math.floor(r / 6e4) + ':' + String(Math.floor(r % 6e4 / 1e3)).padStart(2, '0'); waitT = setTimeout(tick, 1000); };
+      $('#waitend', st).onclick = () => { clearTimeout(waitT); sess.soon = n; sess.later = []; showCard(); }; tick(); return; }
+    if (!sess.q.length) { const us = sess.us, dueNow = dueList(us).length;
+      st.innerHTML = `<div class="card done"><div class="big">${sess.done}</div><p>${sess.mode === 'practice' ? 'Karten geübt' : 'Karten erledigt'} · ${sess.done ? Math.round(sess.ok / sess.done * 100) : 0} % beim ersten Mal gewusst</p>${sess.soon ? `<small>${sess.soon} Karte${sess.soon > 1 ? 'n kommen' : ' kommt'} in ein paar Minuten zurück und erschein${sess.soon > 1 ? 'en' : 't'} dann als fällig.</small>` : ''}<p class="row" style="justify-content:center">${dueNow ? `<button class="btn pri" data-more="">Weiter: ${dueNow} fällig</button>` : ''}<button class="btn" data-home>Zur Übersicht</button></p>${contBlock(us)}</div>`;
+      sess = null; home(true); return; }
+    const card = CARD[sess.q[0]], isNew = !S.fc[card.id], pct = Math.round(sess.done / (sess.done + sess.q.length) * 100), rev = S.fset.rev;
+    st.innerHTML = `<div class="progress"><i style="width:${pct}%"></i></div><div class="card fcard"><div class="row sp"><small>${sess.mode === 'practice' ? '<strong>Üben</strong> · ' : ''}Einheit ${card.u}${isNew ? ' · <strong style="color:var(--acc)">neu</strong>' : ''}</small><small>${sess.q.length} übrig</small></div>
+      <div class="fq ${rev ? 'rv' : ''}">${inl(rev ? card.mean : card.term)}</div><div class="row" style="justify-content:center" id="showrow"><button class="btn pri" id="fshow">Antwort zeigen <small style="color:inherit">(Leertaste)</small></button></div><div id="cans"></div></div><p class="kbd">Tasten: Leertaste = aufdecken · 1–4 = bewerten</p>`;
+    $('#fshow', st).onclick = () => { $('#showrow', st).hidden = true; $('#cans', st).innerHTML = `<div class="fa">${inl(rev ? card.term : card.mean)}</div><div class="grades">${['Nochmal', 'Schwer', 'Gut', 'Einfach'].map((g, i) => `<button type="button" class="g${i}" data-gr="${i}">${i + 1} · ${g}<small>${sess.mode === 'practice' && i > 0 ? 'keine Änderung' : preview(card, i)}</small></button>`).join('')}</div>`; $('[data-gr="2"]', st).focus(); };
+  }
+  function doGrade(g) { const id = sess.q.shift(); sess.last = id; const card = CARD[id], first = !sess.seen.has(id), keepPlan = sess.mode === 'practice' && g > 0;
+    if (keepPlan) { const L = todayLog(); L.r++; L.ok++; S.fc[id].last = Date.now(); save(); } else gradeCard(card, g);
+    if (first) { sess.done++; if (g > 0) sess.ok++; } sess.seen.add(id);
+    if (!keepPlan && S.fc[id].st !== 'review') sess.later.push(id);
+    updNav(); showCard(); }
+  st.addEventListener('click', e => { const b = e.target.closest('[data-gr]'); if (b && sess) { doGrade(+b.dataset.gr); return; }
+    if (e.target.closest('[data-home]')) { home(); return; }
+    if (e.target.closest('[data-othdue]')) { const ch = UIDS.filter(u => dueList([u]).length); S.fset.us = UIDS.filter(u => sel().includes(u) || ch.includes(u)); save(); home(); start(S.fset.us, ''); return; }
+    const mo = e.target.closest('[data-more]'); if (mo) start(sel(), mo.dataset.more); });
+  $('#revch', m).addEventListener('click', e => { const b = e.target.closest('[data-rc]'); if (!b) return; let us = new Set(sel()); const id = b.dataset.rc; if (id === 'all') us = new Set(UIDS); else { const n = +id; us.has(n) ? us.delete(n) : us.add(n); if (!us.size) us.add(n); } S.fset.us = UIDS.filter(u => us.has(u)); save(); clearTimeout(waitT); sess = null; home(); });
+  document.onkeydown = (e) => { if (cur !== 'karten' || !sess || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === ' ') { const b = $('#fshow', st); if (b && !$('#showrow', st).hidden) { e.preventDefault(); b.click(); } }
+    if (/^[1-4]$/.test(e.key)) { const b = $(`[data-gr="${+e.key - 1}"]`, st); if (b) { e.preventDefault(); b.click(); } } };
+  home();
+};
+
+/* ───────── Quiz ───────── */
+let Z = { u: 0 };
+R.quiz = (m) => {
+  if (P.u) Z.u = P.u;
+  m.append(el(`<div><p class="kicker">Auswahlfragen</p><h1>Quiz</h1><p class="lead">Zum Aufwärmen und für Datierungen und Zuordnungen. Die Fragen zu Einheit 1 und 2 stammen großteils aus den Tutoriums-Quizzen. Die Prüfung selbst hat keine Auswahlfragen.</p>${unitPills(Z.u)}<div id="zq" class="sect"></div></div>`));
+  const box = $('#zq', m); let qs, i, score;
+  const start = () => { qs = shuffle(MC.filter(x => !Z.u || x.u == Z.u)).slice(0, 10); i = 0; score = 0; step(); };
+  const step = () => {
+    if (i >= qs.length) { const k = 'u' + Z.u; S.mc[k] = Math.max(S.mc[k] || 0, score); save(); box.innerHTML = `<div class="card"><div class="kicker">Ergebnis</div><div class="big">${score} / ${qs.length}</div><p>Bestes Ergebnis für diese Auswahl: ${S.mc[k]}.</p><button class="btn pri" id="zr">Neue Runde</button></div>`; $('#zr', box).onclick = start; return; }
+    const x = qs[i], multi = x.c.length > 1, ord = shuffle(x.o.map((_, k) => k));
+    box.innerHTML = `<div class="card"><div class="row sp"><span class="chip">E${x.u}${x.src ? ' · ' + x.src : ''}</span><small>Frage ${i + 1} von ${qs.length} · ${score} richtig</small></div><div class="f" style="font:500 1.12rem/1.4 var(--serif);margin:.6rem 0">${x.q}</div><small>${multi ? 'Mehrere Antworten sind richtig.' : 'Eine Antwort ist richtig.'}</small>
+    ${ord.map(k => `<label class="opt"><input type="${multi ? 'checkbox' : 'radio'}" name="o" value="${k}"><span>${x.o[k]}</span></label>`).join('')}
+    <div class="note" id="zf" hidden></div><div class="row"><button class="btn pri" id="zc">Prüfen</button></div></div>`;
+    $('#zc', box).onclick = (e) => {
+      if (e.target.dataset.next) { i++; step(); return; }
+      const sel = $$('input:checked', box).map(n => +n.value); if (!sel.length) return;
+      const ok = sel.length === x.c.length && sel.every(v => x.c.includes(v)); if (ok) score++;
+      $$('.opt', box).forEach(l => { const v = +$('input', l).value; $('input', l).disabled = true; if (x.c.includes(v)) l.classList.add('right'); else if (sel.includes(v)) l.classList.add('wrong'); });
+      const f = $('#zf', box); f.hidden = false; f.innerHTML = `<strong>${ok ? 'Richtig.' : 'Nicht ganz.'}</strong> ${x.e || ''}`; e.target.textContent = i + 1 < qs.length ? 'Weiter' : 'Zum Ergebnis'; e.target.dataset.next = 1;
+    };
+  };
+  $$('[data-pills] button', m).forEach(b => b.onclick = () => { Z.u = +b.dataset.u; $$('[data-pills] button', m).forEach(o => o.classList.toggle('on', o === b)); start(); });
+  start();
+};
+
+/* ───────── Prüfungssimulation ───────── */
+let simTimer = null;
+R.sim = (m) => {
+  clearInterval(simTimer);
+  m.append(el(`<div><p class="kicker">Unter Prüfungsbedingungen</p><h1>Prüfungssimulation</h1>
+  <p class="lead">Der Bogen wird aus den Fragenkatalogen der Einheiten 1–5 gezogen und folgt den echten Modalitäten. Danach vergleichst du jede Antwort mit der Musterantwort und vergibst die Punkte selbst.</p>
+  <div class="grid g2 sect">
+    <div class="card"><h3>Volle Prüfung</h3><p>90 Minuten · 100 Punkte</p><small>A: 10 von 15 · B: 5 von 7 · C: 2 von 3</small><p><button class="btn pri" data-m="full">Starten</button></p></div>
+    <div class="card"><h3>Halbe Prüfung</h3><p>45 Minuten · auf 100 Punkte hochgerechnet</p><small>A: 5 von 8 · B: 3 von 4 · C: 1 von 2</small><p><button class="btn" data-m="half">Starten</button></p></div>
+  </div>
+  <div class="note"><strong>Zeitvorschlag für 90 Minuten:</strong> 5 Min. alles lesen und auswählen · Teil A ca. 20 Min. (2 Min. je Frage) · Teil B ca. 35 Min. (7 Min. je Frage) · Teil C ca. 25 Min. (12 Min. je Aufgabe) · 5 Min. Kontrolle. Das ist eine Faustregel nach der Punkteverteilung, keine Vorgabe der Lehrveranstaltung.</div>
+  ${S.sims.length ? `<div class="sect"><h3>Bisherige Ergebnisse</h3><div class="card tw"><table><tr><th>Datum</th><th>Modus</th><th>Punkte</th><th>Note</th></tr>${S.sims.slice().reverse().map(s => `<tr><td>${s.d}</td><td>${s.m === 'half' ? 'halb' : 'voll'}</td><td>${s.p}</td><td>${grade(s.p)} ${GN[grade(s.p)]}</td></tr>`).join('')}</table></div></div>` : ''}</div>`));
+  $$('[data-m]', m).forEach(b => b.onclick = () => runSim(m, b.dataset.m));
+};
+function runSim(m, mode) {
+  const cfg = mode === 'full' ? { A: [15, 10], B: [7, 5], C: [3, 2], min: 90 } : { A: [8, 5], B: [4, 3], C: [2, 1], min: 45 };
+  const seen = new Set(), draw = (t) => shuffle(Q.filter(x => x.t === t)).filter(x => { const k = x.f.slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, cfg[t][0]);
+  const paper = { A: draw('A'), B: draw('B'), C: draw('C') };
+  m.innerHTML = '';
+  const names = { A: 'Teil A: Kurze Detailfragen', B: 'Teil B: Wissens- und Verständnisfragen', C: 'Teil C: Offene Arbeitsaufgaben' };
+  m.append(el(`<div class="sim"><div class="toolbar"><div class="row sp"><strong>${mode === 'full' ? 'Volle' : 'Halbe'} Prüfung</strong><span class="timer" id="tm"></span><button class="btn pri" id="fin">Abgeben und auswerten</button></div></div>
+  <p class="lead">Keine Hilfsmittel. Gewertet werden wie in der echten Prüfung nur die <strong>ersten</strong> beantworteten Fragen je Teil bis zur geforderten Anzahl.</p>
+  ${['A', 'B', 'C'].map(t => `<div class="sect"><h2>${names[t]}</h2><p class="lead">${cfg[t][1]} von ${cfg[t][0]} beantworten · je ${PTS[t]} Punkte · <span data-cnt="${t}">0</span> beantwortet</p>${paper[t].map((x, i) => `<div class="qa" data-t="${t}" data-i="${i}"><div class="row"><span class="chip ${t}">${t}${i + 1}</span><span class="chip">${PTS[t]} P.</span></div><div class="f">${inl(x.f)}</div><textarea rows="${t === 'C' ? 9 : t === 'B' ? 4 : 2}"></textarea></div>`).join('')}</div>`).join('')}
+  <div class="row sect"><button class="btn pri" id="fin2">Abgeben und auswerten</button></div></div>`));
+  const end = Date.now() + cfg.min * 60000, tm = $('#tm', m);
+  const tick = () => { const r = Math.round((end - Date.now()) / 1000), a = Math.abs(r); tm.textContent = (r < 0 ? '+' : '') + String(Math.floor(a / 60)).padStart(2, '0') + ':' + String(a % 60).padStart(2, '0') + (r < 0 ? ' überzogen' : ''); tm.classList.toggle('low', r < 300); };
+  tick(); simTimer = setInterval(() => { if (!document.body.contains(tm)) return clearInterval(simTimer); tick(); }, 1000);
+  m.addEventListener('input', () => ['A', 'B', 'C'].forEach(t => { const n = $$(`.qa[data-t=${t}] textarea`, m).filter(a => a.value.trim()).length, s = $(`[data-cnt=${t}]`, m); if (!s) return; s.textContent = n; s.style.color = n > cfg[t][1] ? 'var(--bad)' : ''; }));
+  const finish = () => {
+    clearInterval(simTimer);
+    const res = []; ['A', 'B', 'C'].forEach(t => { let n = 0; $$(`.qa[data-t=${t}]`, m).forEach(d => { const v = $('textarea', d).value.trim(); if (v && n < cfg[t][1]) { res.push({ x: paper[t][+d.dataset.i], v, t }); n++; } }); });
+    const max = cfg.A[1] * 3 + cfg.B[1] * 8 + cfg.C[1] * 15;
+    m.innerHTML = '';
+    m.append(el(`<div class="sim"><p class="kicker">Auswertung</p><h1>Selbst bepunkten</h1><p class="lead">Vergleiche jede gewertete Antwort mit der Musterantwort. Maßstab laut Modalitäten: fachliche Richtigkeit und Vollständigkeit des Wesentlichen; bei B und C zusätzlich nachvollziehbare Struktur. Teilpunkte sind möglich.</p>
+    <div class="toolbar"><div class="row sp"><strong id="sum"></strong><button class="btn pri" id="sv">Ergebnis speichern</button></div></div>
+    ${res.length ? '' : '<p class="lead">Es wurde keine Frage beantwortet.</p>'}<div id="ev"></div></div>`));
+    const ev = $('#ev', m);
+    res.forEach((r, k) => { const d = el(`<div class="qa"><div class="row sp"><div class="row"><span class="chip ${r.t}">${TNAME[r.t]}</span><span class="chip">E${r.x.u}</span></div><label>Punkte <input type="number" class="pts" min="0" max="${PTS[r.t]}" value="0" data-k="${k}"> / ${PTS[r.t]}</label></div><div class="f">${inl(r.x.f)}</div><div class="grid g2"><div><h5>Meine Antwort</h5><p style="white-space:pre-wrap"></p></div><div class="ans" style="margin:0">${ansHtml(r.x)}</div></div></div>`); $('p', d).textContent = r.v; ev.append(d); });
+    const total = () => { let p = 0; $$('input.pts', m).forEach(i => p += Math.min(+i.max, Math.max(0, +i.value || 0))); const sc = Math.round(p / max * 100); $('#sum', m).textContent = `${p} von ${max} Punkten` + (max !== 100 ? ` ≙ ${sc} von 100` : '') + ` → Note ${grade(sc)} (${GN[grade(sc)]})`; return sc; };
+    ev.addEventListener('input', total); total();
+    $('#sv', m).onclick = () => { const sc = total(); S.sims.push({ d: new Date().toLocaleDateString('de-AT'), m: mode, p: sc }); $$('input.pts', m).forEach(i => { const r = res[+i.dataset.k], f = (+i.value || 0) / PTS[r.t]; S.q[r.x.id] = f >= .8 ? 2 : f >= .4 ? 1 : 0; }); save(); go('sim'); };
+  };
+  $('#fin', m).onclick = $('#fin2', m).onclick = () => { if (confirmBox(m, finish)) finish(); };
+}
+function confirmBox(m, cb) { const n = $$('.sim textarea', m).filter(a => a.value.trim()).length; if (n) return true; const b = $('#fin2', m); if (b.dataset.sure) return true; b.dataset.sure = 1; b.textContent = 'Noch nichts beantwortet – trotzdem abgeben?'; b.scrollIntoView({ block: 'center' }); return false; }
+
+/* ───────── Antworttechnik ───────── */
+R.technik = (m) => {
+  m.append(el(`<div><p class="kicker">Aus dem Leitfaden des Tutoriums</p><h1>Offene Fragen beantworten</h1>
+  <p class="lead">Merksatz: Erst verorten, dann Inhalte darstellen, mit Textbeispielen konkretisieren und – wenn verlangt – Zusammenhänge erklären. Stichworte und Halbsätze genügen ausdrücklich, solange die Zusammenhänge verständlich bleiben.</p>
+  <div class="steps sect">
+    <div><h4>Verortung</h4><small>Was? Wann? Wo? Wer? In welchem Zusammenhang? Thema einer historischen Einheit und einer Epoche zuordnen und abgrenzen (Stichwort Paradigm Shift).</small></div>
+    <div><h4>Inhalt</h4><small>Die wichtigsten Fakten, Begriffe, Zusammenhänge – passend zur Fragestellung. Fachbegriffe kurz in Klammern übersetzen.</small></div>
+    <div><h4>Beispiele</h4><small>Konkrete Textbeispiele oder Artefakte nennen und einer Gattung, Tradition oder Epoche zuordnen.</small></div>
+    <div><h4>Erklärung</h4><small>Aussage → Begründung → Beispiel. Nur Fakten aufzählen genügt nicht, wenn nach Ursachen oder einem Vergleich gefragt ist.</small></div>
+  </div>
+  <div class="grid g2 sect">
+    <div class="card"><h3>Was verlangt die Frage?</h3><div class="tw"><table><tr><th>Formulierung</th><th>Erwartet</th></tr>
+      <tr><td>Was ist …?</td><td>Definition und Einordnung</td></tr><tr><td>Wann / Wo …?</td><td>historische oder geografische Verortung</td></tr><tr><td>Beschreiben Sie …</td><td>wesentliche Merkmale darstellen</td></tr><tr><td>Erklären Sie …</td><td>Zusammenhänge erläutern</td></tr><tr><td>Vergleichen Sie …</td><td>Gemeinsamkeiten und Unterschiede ausdrücklich nennen</td></tr><tr><td>Warum …?</td><td>Ursachen und Begründungen</td></tr><tr><td>Welche Bedeutung …?</td><td>historische oder religionsgeschichtliche Relevanz</td></tr></table></div></div>
+    <div class="card"><h3>Selbstkontrolle am Ende</h3><ul>
+      <li>Thema historisch und kulturell richtig eingeordnet?</li><li>Die eigentliche Frage beantwortet?</li><li>Relevante Textbeispiele genannt?</li><li>Unterschiede zwischen Epochen und Kulturräumen erkennbar?</li><li>Daten, Ereignisse oder Fachbegriffe verwechselt?</li><li>Aussagen sachlich richtig und begründet?</li></ul>
+      <h3 style="margin-top:1rem">Zusätzliche Blickwinkel</h3><ul><li><strong>Messaging:</strong> Wer richtet sich an wen, mit welcher Botschaft und welchem Interesse? (z. B. Aśoka-Edikte, Manusmṛti)</li><li><strong>Eliten:</strong> Welche Ranggruppen spielen eine Rolle – Herrscher, Priester, Asketen?</li></ul></div>
+  </div>
+  <div class="grid g2 sect">
+    <div class="card"><h3>Wissenschaftlich präzise</h3><ul><li>Fachbegriffe korrekt verwenden.</li><li>Epochen nicht vermischen: Späteres nicht auf Früheres übertragen (z. B. „Hinduismus“ oder „Kaste“ für die vedische Zeit).</li><li>Fakten von Interpretationen trennen – Hypothesen als solche benennen (Greater Magadha, Brāhmī-Ursprung, Migrationsthesen).</li><li>Nicht verallgemeinern: Traditionen unterscheiden sich regional und zeitlich.</li><li>Lieber eine korrekte ungefähre Datierung („3. Jh. v. Chr.“) als eine falsche Jahreszahl.</li></ul></div>
+    <div class="card"><h3>Lernen bei wenig Zeit</h3><ul><li>Zuerst Orientierungswissen: Epochen, politische Einheiten, Chronologie.</li><li>Kurze Einheiten von 15–20 Minuten, über die Woche verteilt.</li><li>Aktiv wiedergeben statt wiederlesen.</li><li>Verwechslungspaare im direkten Vergleich lernen.</li><li>Nach einigen Tagen und vor der Prüfung wiederholen.</li><li>Kein Themengebiet ganz auslassen.</li></ul><small>Das Tutorium bietet an, vorformulierte Antworten auf offene Fragen durchzusehen (Termin und Kontakt siehe Leitfaden im Ordner 2_Tutorium/07).</small></div>
+  </div>
+  <div class="card sect"><h3>Beispielgerüst für Teil C</h3><p class="lead">Aufgabe: „Kontextualisieren Sie die vedische Literatur innerhalb der frühen Geschichte Indiens.“</p>
+  <div class="ans">${md(`## 1 Verortung
+- ca. 1500–500 v. Chr.; zwischen erster (Indus) und zweiter Urbanisierung (Ganges); Michaels: Epoche 2
+## 2 Inhalt
+- Träger: Sprecher des Indoarischen (Migrationsthesen); früh-/mittel-/spätvedisch; mündliche Überlieferung
+## 3 Beispiele
+- Ṛgveda-Saṃhitā (RV 1.1 Agni; 10.90 Puruṣasūkta) · Śatapatha-Brāhmaṇa · Bṛhadāraṇyaka-Upaniṣad
+## 4 Erklärung
+- Opfer → Ritualismus → Infragestellung; Ostwanderung und Mahājanapadas; danach die asketischen Traditionen`)}</div></div>
+  <div class="row sect"><button class="btn" id="reset">Lernstand zurücksetzen</button><small>Löscht Bewertungen, Notizen, Kartenstand und Simulationsergebnisse in diesem Browser.</small></div></div>`));
+  $('#reset', m).onclick = (e) => { if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = 'Wirklich alles löschen? Nochmals klicken'; return; } S = { q: {}, notes: {}, cards: {}, mc: {}, sims: [], theme: S.theme, fc: {}, log: {}, fset: S.fset }; save(); updNav(); go('start'); };
+};
+
+updNav(); const h = location.hash.slice(1); go(R[h] ? h : 'start');
+</script>
+</body>
+</html>
