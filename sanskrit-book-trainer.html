@@ -475,6 +475,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.10 Learning phase: pressing Hard repeatedly now grows 5 min → 15 min → 1 day instead of staying at 5 min; Again resets to 1 min.
 0.8.9 Card answers show the meaning after every verb root that had none (first mention per card).
 0.8.8 Sandhi questions (consonant, visarga, vowel, between words) and the matching flashcards now explain the rule behind the answer.
 0.8.7 Verb cards (present/imperfect paradigms, active/middle/perfect/imperative endings) show a person × number table like the noun cards.
@@ -2143,10 +2144,10 @@ const STEP={1:1,2:5,3:10};
 function fsrsNext(c,g,now){
  const n=c?{...c}:{reps:0,lapses:0};
  const grad=()=>{n.st='review';n.ivl=fIvl(n.S);n.due=now+n.ivl*DAY-36e5};
- if(!c||n.S==null){n.S=FW[g-1];n.D=fD0(g);if(g==4||(g==3&&!S.settings.learnRepeat))grad();else{n.st='learn';n.ivl=0;n.due=now+STEP[g]*MIN}}
- else if(n.st=='learn'||n.st=='relearn'){n.D=fNextD(n.D,g);n.S=Math.max(.1,fShortS(n.S,g));if(g>=3)grad();else{n.ivl=0;n.due=now+STEP[g]*MIN}}
+ if(!c||n.S==null){n.S=FW[g-1];n.D=fD0(g);if(g==4||(g==3&&!S.settings.learnRepeat))grad();else{n.st='learn';n.ivl=0;n.hs=g==2?1:0;n.due=now+STEP[g]*MIN}}
+ else if(n.st=='learn'||n.st=='relearn'){n.D=fNextD(n.D,g);n.S=Math.max(.1,fShortS(n.S,g));if(g>=3){delete n.hs;grad()}else if(g==2){n.hs=(n.hs||0)+1;if(n.hs>=3){delete n.hs;n.st='review';n.ivl=1;n.due=now+DAY-36e5}else{n.ivl=0;n.due=now+(n.hs==1?5:15)*MIN}}else{n.hs=0;n.ivl=0;n.due=now+STEP[1]*MIN}}
  else{const t=Math.max(0,(now-(n.last||now))/DAY);const r=fR(t,n.S);const d=n.D;n.D=fNextD(d,g);
-  if(g==1){n.S=Math.max(.1,fForgetS(d,n.S,r));n.lapses=(n.lapses||0)+1;n.st='relearn';n.ivl=0;n.due=now+STEP[1]*MIN}
+  if(g==1){n.S=Math.max(.1,fForgetS(d,n.S,r));n.lapses=(n.lapses||0)+1;n.st='relearn';n.ivl=0;n.hs=0;n.due=now+STEP[1]*MIN}
   else{n.S=fRecallS(d,n.S,r,g);grad()}}
  n.reps=(n.reps||0)+1;n.last=now;delete n.ease;return n}
 function grade(card,g){const now=Date.now();const c=S.cards[card.id];const n=fsrsNext(c,g+1,now);S.cards[card.id]=n;const L=todayLog();L.r++;if(!c)L.n++;if(g>0)L.ok++;save();return n}
@@ -3365,7 +3366,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.9';
+const VERSION='0.8.10';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
