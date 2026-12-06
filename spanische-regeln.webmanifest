@@ -1,0 +1,18 @@
+{
+  "id": "./spanische-regeln.html",
+  "name": "Spanische Regeln – Trainer",
+  "short_name": "Regeln",
+  "description": "Alle 698 Regeln aus „Spanische Regeln in Farbe“ lernen: Übersicht mit Fortschritt, Karteikarten mit FSRS, Übungen und das ganze Regelbuch.",
+  "lang": "de",
+  "start_url": "./spanische-regeln.html#heute",
+  "scope": "./spanische-regeln",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "spanische-regeln-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "spanische-regeln-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "spanische-regeln-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
