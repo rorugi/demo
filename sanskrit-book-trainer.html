@@ -475,6 +475,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.11 Card answers show declensions and conjugations as tables (endings, pronouns, go-, rājan-, vāri-, path-, puṃs-).
 0.8.10 Learning phase: pressing Hard repeatedly now grows 5 min → 15 min → 1 day instead of staying at 5 min; Again resets to 1 min.
 0.8.9 Card answers show the meaning after every verb root that had none (first mention per card).
 0.8.8 Sandhi questions (consonant, visarga, vowel, between words) and the matching flashcards now explain the rule behind the answer.
@@ -629,7 +630,7 @@ const ans=a=>{a=glossRoots(a);const CS=/^((?:NOM|VOC|ACC|INS|DAT|ABL|GEN|LOC)(?:
   if(tb.length){const r=tb.map(x=>x.split(' | ').map(c=>c.trim()));out.push(`<div class="tscroll"><table class="cmp"><thead><tr>${r[0].map(c=>`<th>${mark(c)}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(c=>`<tr>${c.map((x,i)=>i?`<td>${mark(x)}</td>`:`<th>${mark(x).replace(CS,'<span class="csab">$1</span> ')}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`);tb=[]}};
  const grid=l=>{const p=l.split(' | ').map(x=>x.trim()),rows=p.slice(1).map(x=>x.split(' ')),sp=rows.map(()=>[0,1,1,1]);
   for(let c=1;c<=3;c++)for(let i=0;i<rows.length;){let j=i+1;while(j<rows.length&&rows[j][c]==rows[i][c]){sp[j][c]=0;j++}sp[i][c]=j-i;i=j}
-  const cell=x=>{const d=x[0]=='*';if(d)x=x.slice(1);return [d,DT(x)]};
+  const cell=x=>{const d=x[0]=='*';if(d)x=x.slice(1);return [d,/^[-–(]/.test(x)?`<i class="tr">${esc(x)}</i>`:DT(x)]};
   return `<div class="tscroll"><table class="cgrid"><caption>${mark(p[0])}</caption><thead><tr><th></th><th>Singular</th><th>Dual</th><th>Plural</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><th><span class="csab">${esc(r[0])}</span></th>${[1,2,3].map(c=>{if(!sp[i][c])return '';const [d,h]=cell(r[c]);return `<td${sp[i][c]>1?` rowspan="${sp[i][c]}"`:''}${d?' class="df"':''}>${h}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`};
  const vgrid=l=>{const p=l.split(' | ').map(x=>x.trim()),rows=p.slice(1).map(x=>x.split(' '));const cell=x=>/^-|[()\/]/.test(x)?`<i class="tr">${esc(x)}</i>`:DT(x);
   return `<div class="tscroll"><table class="cgrid vgrid">${p[0]?`<caption>${mark(p[0])}</caption>`:''}<thead><tr><th></th><th>Singular</th><th>Dual</th><th>Plural</th></tr></thead><tbody>${rows.map(r=>`<tr><th><span class="csab">${esc(r[0])}</span></th>${[1,2,3].map(c=>`<td>${r[c]?cell(r[c]):''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
@@ -1110,9 +1111,9 @@ CQ.push(
 ['12','What does the imperfect express, and what marks it?','Past time (“he carried”). It is marked by the augment a- before the stem: ⟨bharati⟩ → ⟨abharat⟩.'],
 ['12','What can the potential express?','\n- possibility: “he may, might carry”\n- wish or obligation: “he should carry”\n- future: “he will carry”\n- conditions: “if he carried”\n- 1st du/pl: “let us carry”'],
 ['12','What marks the potential?','The vowel -e- before the ending: ⟨bharet⟩, ⟨bhareyam⟩, ⟨bhareyuḥ⟩ (with -y- before the 1st sg and 3rd pl endings).'],
-['12','Give the secondary active endings.','\n- Sg: -(a)m, -ḥ, -t\n- Du: -va, -tam, -tām\n- Pl: -ma, -ta, -an (potential: -uḥ)'],
+['12','Give the secondary active endings.','% Secondary active endings | 1st -(a)m -va -ma | 2nd -ḥ -tam -ta | 3rd -t -tām -an\nPotential 3rd pl: -uḥ.'],
 ['12','Give the imperfect of ⟨√bhṛ⟩.','% Imperfect of ⟨√bhṛ⟩ | 1st abharam abharāva abharāma | 2nd abharaḥ abharatam abharata | 3rd abharat abharatām abharan'],
-['12','Give the present potential of ⟨√bhṛ⟩.','\n- ⟨bhareyam⟩, ⟨bhareḥ⟩, ⟨bharet⟩\n- ⟨bhareva⟩, ⟨bharetam⟩, ⟨bharetām⟩\n- ⟨bharema⟩, ⟨bhareta⟩, ⟨bhareyuḥ⟩'],
+['12','Give the present potential of ⟨√bhṛ⟩.','% Present potential of ⟨√bhṛ⟩ | 1st bhareyam bhareva bharema | 2nd bhareḥ bharetam bhareta | 3rd bharet bharetām bhareyuḥ'],
 ['12','Where does the augment go in a verb with a preverb?','Between preverb and root, with sandhi: ⟨prati-a-gacchat⟩ → ⟨pratyagacchat⟩, ⟨upa-a-viśat⟩ → ⟨upāviśat⟩.'],
 ['12','How do vowel-initial verbs form the imperfect?','The initial vowel goes into vṛddhi: ⟨icchati⟩ → ⟨aicchat⟩.'],
 ['12','Primary vs secondary endings?','Primary (present): with final -i. Secondary (imperfect, potential): without it. The m–s–t pattern stays.\n| Person | Primary | Secondary\n| 1st sg | -mi | -m\n| 2nd sg | -si | -ḥ\n| 3rd sg | -ti | -t\n| 3rd pl | -nti | -an'],
@@ -1136,7 +1137,7 @@ CQ.push(
 ['14','What number does a dvandva take?','Dual if it names exactly two (⟨sūryacandrau⟩), plural if more (⟨putrapautrāḥ⟩). How many are meant must come from context.'],
 ['14','What are āmreḍita and avyayībhāva compounds?','\n- āmreḍita: a repeated inflected form, “X after X”: ⟨divedive⟩ day by day\n- avyayībhāva: indeclinable + Acc sg n., used as adverb: ⟨yathāgatam⟩ as they came'],
 ['14','How do you analyse a long compound?','Split it into two members, one of which is itself a compound: [[⟨rājya-sukha⟩]-⟨lobha⟩] greed for royal happiness. Context decides type and meaning.'],
-['15','Give the consonant-stem endings (m./f.).','\n- Sg: (–), –, -am, -ā, -e, -aḥ, -aḥ, -i\n- Du: -au, -bhyām, -oḥ\n- Pl: -aḥ, -aḥ (Acc), -bhiḥ, -bhyaḥ, -ām, -su'],
+['15','Give the consonant-stem endings (m./f.).','# Consonant-stem endings (m./f.) | NOM – -au -aḥ | VOC – -au -aḥ | ACC -am -au -aḥ | INS -ā -bhyām -bhiḥ | DAT -e -bhyām -bhyaḥ | ABL -aḥ -bhyām -bhyaḥ | GEN -aḥ -oḥ -ām | LOC -i -oḥ -su\nNom/Voc sg have no ending.'],
 ['15','Where do consonant-stem neuters differ?','Only in Nom/Voc/Acc: sg = bare stem, du -ī, pl nasal + consonant + -i.\n# Masculine ⟨marut-⟩ | NOM marut marutau marutaḥ | VOC marut marutau marutaḥ | ACC marutam marutau marutaḥ\n# Neuter ⟨jagat-⟩ | NOM jagat *jagatī *jaganti | VOC jagat *jagatī *jaganti | ACC *jagat *jagatī *jaganti'],
 ['15','Which cases can the ending -aḥ denote in consonant stems?','Abl sg, Gen sg, and Nom/Voc/Acc pl (m./f.) — besides the Nom sg m. of a-stems.'],
 ['15','What happens to a stem-final dental (marut, āpad)?','\n- before vowels: unchanged (⟨marutā⟩, ⟨āpadā⟩)\n- before voiced consonants: voiced (⟨marudbhiḥ⟩)\n- before voiceless and at the end: voiceless (⟨marutsu⟩, ⟨āpat⟩)'],
@@ -1244,7 +1245,7 @@ CQ.push(
 ['25','What is special about ⟨mahat-⟩?','Its strong stem has vṛddhi: ⟨mahānt-⟩ (Nom ⟨mahān⟩, Acc ⟨mahāntam⟩), weak ⟨mahat-⟩ (⟨mahatā⟩); Voc ⟨mahan⟩; f. ⟨mahatī⟩; ⟨mahā-⟩ in compounds.'],
 ['26','What is unusual about masculine i-stems like ⟨agni-⟩?','- Instr sg adds -n-: ⟨agninā⟩\n- guṇa -e/-ay in Voc sg ⟨agne⟩, Dat ⟨agnaye⟩, Abl/Gen ⟨agneḥ⟩, Nom pl ⟨agnayaḥ⟩\n- Loc sg ⟨agnau⟩\n- Acc pl ⟨agnīn⟩, Gen pl ⟨agnīnām⟩'],
 ['26','How do feminine i-stems differ from masculine ones?','| Case | f. ⟨mati-⟩ | m. ⟨agni-⟩\n| INS sg | ⟨matyā⟩ | ⟨agninā⟩\n| DAT sg | ⟨mataye⟩ / ⟨matyai⟩ | ⟨agnaye⟩\n| ABL/GEN sg | ⟨mateḥ⟩ / ⟨matyāḥ⟩ | ⟨agneḥ⟩\n| LOC sg | ⟨matau⟩ / ⟨matyām⟩ | ⟨agnau⟩\n| ACC pl | ⟨matīḥ⟩ | ⟨agnīn⟩\nThe second feminine forms are optional ī-stem endings.'],
-['26','How do neuter i/u-stems decline?','They add -n- before vowel endings, like consonant stems: ⟨vāriṇā⟩, ⟨vāriṇe⟩, du ⟨vāriṇī⟩, pl ⟨vārīṇi⟩. Nom = Acc.'],
+['26','How do neuter i/u-stems decline?','They add -n- before vowel endings, like consonant stems. Nom = Acc.\n# ⟨vāri-⟩ n. “water” | NOM vāri vāriṇī vārīṇi | VOC vāri vāriṇī vārīṇi | ACC vāri vāriṇī vārīṇi | INS vāriṇā vāribhyām vāribhiḥ | DAT vāriṇe vāribhyām vāribhyaḥ | ABL vāriṇaḥ vāribhyām vāribhyaḥ | GEN vāriṇaḥ vāriṇoḥ vārīṇām | LOC vāriṇi vāriṇoḥ vāriṣu'],
 ['26','How are u-stems related to i-stems?','Exactly parallel: i/u, ī/ū, y/v, e/o, ay/av. ⟨guroḥ⟩ (Abl/Gen sg) vs ⟨gurvoḥ⟩ (Gen/Loc du). Feminine u-adjectives may be ī-stems: ⟨gurvī⟩, ⟨bahvī⟩.'],
 ['26','How are abstract nouns in -ti formed?','Zero-grade root + ⟨-ti-⟩ (f.), with the same sandhi as before ⟨-ta-⟩: √man → ⟨mati-⟩, √nī → ⟨nīti-⟩, √dṛś → ⟨dṛṣṭi-⟩, √budh → ⟨buddhi-⟩.'],
 ['27','What does the perfect mean, and what is it made of?','It means the same as the imperfect (past). Parts:\n- reduplicative syllable\n- root: strong (guṇa) in the active singular, weak (zero grade) elsewhere\n- special perfect endings\nThere are no verb classes in the perfect.'],
@@ -1257,7 +1258,7 @@ CQ.push(
 ['28','When does the 3rd sg perfect have vṛddhi?','When the guṇa form has -a- before a single consonant (or ends in a vowel): √pat ⟨papāta⟩, √nī ⟨nināya⟩, √kṛ ⟨cakāra⟩. The 1st sg may have either: ⟨papata / papāta⟩.'],
 ['29','How do the two kinds of ṛ-stem differ?','- kinship terms ⟨pitṛ-, mātṛ-, duhitṛ-, bhrātṛ-⟩ (and ⟨nṛ-⟩): strong stem in guṇa\n- agent nouns (and ⟨svasṛ-⟩, ⟨naptṛ-⟩): strong stem in vṛddhi\n# Kinship ⟨pitṛ-⟩ | NOM pitā pitarau pitaraḥ | VOC pitaḥ pitarau pitaraḥ | ACC pitaram pitarau pitṝn\n# Agent ⟨netṛ-⟩ | NOM netā *netārau *netāraḥ | VOC netaḥ *netārau *netāraḥ | ACC *netāram *netārau netṝn\nBoth: Nom sg ⟨pitā/netā⟩, Abl/Gen sg ⟨-uḥ⟩, Loc sg ⟨-ari⟩, Acc pl m. ⟨-ṝn⟩ (f. ⟨-ṝḥ⟩), Gen pl ⟨-ṝṇām⟩.'],
 ['29','How are agent nouns in -tṛ formed?','Root in guṇa + ⟨-tṛ⟩ (or ⟨-itṛ⟩ where the infinitive has -itum): √nī → ⟨netṛ-⟩ “leader”, √kṛ → ⟨kartṛ-⟩ “doer”, √rakṣ → ⟨rakṣitṛ-⟩ “protector”.'],
-['29','How do an-stems decline?','- strong (vṛddhi): ⟨rājānam⟩, ⟨rājānau⟩, ⟨rājānaḥ⟩\n- weak before vowels (zero grade): ⟨rājñā⟩, ⟨rājñaḥ⟩ (n → ñ after j)\n- before consonants: -a-: ⟨rājabhiḥ⟩\n- Nom sg ⟨rājā⟩; Loc ⟨rājñi/rājani⟩\n- after consonant + m/v: no zero grade: ⟨ātmanā⟩'],
+['29','How do an-stems decline?','# ⟨rājan-⟩ “king” | NOM rājā rājānau rājānaḥ | VOC rājan rājānau rājānaḥ | ACC rājānam rājānau rājñaḥ | INS rājñā rājabhyām rājabhiḥ | DAT rājñe rājabhyām rājabhyaḥ | ABL rājñaḥ rājabhyām rājabhyaḥ | GEN rājñaḥ rājñoḥ rājñām | LOC rājñi rājñoḥ rājasu\n- strong (vṛddhi): ⟨rājānam⟩, ⟨rājānau⟩, ⟨rājānaḥ⟩\n- weak before vowels (zero grade): ⟨rājñā⟩, ⟨rājñaḥ⟩ (n → ñ after j)\n- before consonants: -a-: ⟨rājabhiḥ⟩\n- Nom sg ⟨rājā⟩; Loc also ⟨rājani⟩\n- after consonant + m/v: no zero grade: ⟨ātmanā⟩'],
 ['29','What does the suffix -in mean?','- added to a noun: “having X”: ⟨balin-⟩ “strong”, ⟨pakṣin-⟩ “bird”, ⟨hastin-⟩ “elephant”; also ⟨-vin⟩: ⟨tejasvin-⟩\n- added to a root: “doing”: ⟨kārin-⟩, ⟨jayin-⟩\nNom sg ⟨balī⟩, before consonants -i-: ⟨balibhiḥ⟩; f. ⟨balinī-⟩.'],
 ['29','How is the periphrastic future formed?','Agent noun in -tṛ + √as: 1st/2nd persons ⟨netāsmi⟩, ⟨netāsi⟩, ⟨netāsvaḥ⟩, ⟨netāsmaḥ⟩; 3rd persons are the bare Nom: ⟨netā⟩, ⟨netārau⟩, ⟨netāraḥ⟩ “he/they will lead”. Translate like the future.'],
 ['30','What are the secondary middle endings?','% Secondary middle endings | 1st -i/-(y)a -vahi -mahi | 2nd -thāḥ -thām -dhvam | 3rd -ta -tām -(n)ta/-ran\n% Imperfect middle of ⟨√bhṛ⟩ | 1st abhare abharāvahi abharāmahi | 2nd abharathāḥ abharethām abharadhvam | 3rd abharata abharetām abharanta'],
@@ -1531,8 +1532,8 @@ CQ.push(
 ['31','How do athematic verbs form the middle imperfect and potential?','- always the <b>weak</b> stem\n- imperfect: augment + weak stem + secondary middle endings: ⟨ayuṅkta⟩\n- potential: weak stem + ⟨-ī-⟩ + endings: ⟨yuñjīta⟩, 3rd pl ⟨yuñjīran⟩\n- 2nd/3rd du ⟨-āthām, -ātām⟩ (potential: ⟨-īyāthām, -īyātām⟩)'],
 ['31','Why is the thematic potential marked by -e-?','The potential marker is ⟨-ī-⟩ (athematic ⟨yuñjīta⟩); thematic -a- + ī gives -e- (⟨bhareta⟩).'],
 ['31','Which 3rd pl middle ending looks like a 3rd sg?','Athematic imperfect 3rd pl ⟨-ata⟩: ⟨ayuñjata⟩ “they joined” — compare Class III active ⟨-ati⟩.'],
-['32','Give the singular of ⟨aham⟩ and ⟨tvam⟩.','- ⟨aham, mām/mā, mayā, mahyam/me, mat, mama/me, mayi⟩\n- ⟨tvam, tvām/tvā, tvayā, tubhyam/te, tvat, tava/te, tvayi⟩\nOnly Dat and Gen sg differ in shape (⟨mahyam/tubhyam⟩, ⟨mama/tava⟩).'],
-['32','Give the plural of the 1st and 2nd person pronouns.','- ⟨vayam, asmān/naḥ, asmābhiḥ, asmabhyam/naḥ, asmat, asmākam/naḥ, asmāsu⟩\n- ⟨yūyam, yuṣmān/vaḥ, yuṣmābhiḥ, yuṣmabhyam/vaḥ, yuṣmat, yuṣmākam/vaḥ, yuṣmāsu⟩\nDat pl ends in ⟨-bhyam⟩!'],
+['32','Give the singular of ⟨aham⟩ and ⟨tvam⟩.','| Case | 1st “I” | 2nd “you”\n| NOM | ⟨aham⟩ | ⟨tvam⟩\n| ACC | ⟨mām⟩, ⟨mā⟩ | ⟨tvām⟩, ⟨tvā⟩\n| INS | ⟨mayā⟩ | ⟨tvayā⟩\n| DAT | ⟨mahyam⟩, ⟨me⟩ | ⟨tubhyam⟩, ⟨te⟩\n| ABL | ⟨mat⟩ | ⟨tvat⟩\n| GEN | ⟨mama⟩, ⟨me⟩ | ⟨tava⟩, ⟨te⟩\n| LOC | ⟨mayi⟩ | ⟨tvayi⟩\nOnly Dat and Gen sg differ in shape (⟨mahyam/tubhyam⟩, ⟨mama/tava⟩).'],
+['32','Give the plural of the 1st and 2nd person pronouns.','| Case | 1st “we” | 2nd “you”\n| NOM | ⟨vayam⟩ | ⟨yūyam⟩\n| ACC | ⟨asmān⟩, ⟨naḥ⟩ | ⟨yuṣmān⟩, ⟨vaḥ⟩\n| INS | ⟨asmābhiḥ⟩ | ⟨yuṣmābhiḥ⟩\n| DAT | ⟨asmabhyam⟩, ⟨naḥ⟩ | ⟨yuṣmabhyam⟩, ⟨vaḥ⟩\n| ABL | ⟨asmat⟩ | ⟨yuṣmat⟩\n| GEN | ⟨asmākam⟩, ⟨naḥ⟩ | ⟨yuṣmākam⟩, ⟨vaḥ⟩\n| LOC | ⟨asmāsu⟩ | ⟨yuṣmāsu⟩\nDat pl ends in ⟨-bhyam⟩!'],
 ['32','What are enclitic pronouns?','Short unstressed forms (⟨me, te, naḥ, vaḥ, nau, vām⟩) used when the pronoun is not emphasised. They cannot open a sentence: ⟨namas te⟩ “greetings to you”.'],
 ['32','How do you tell ⟨asmat⟩ from ⟨asmāt⟩?','⟨asmat⟩ = Abl pl “from us”; ⟨asmāt⟩ = Abl sg of ⟨ayam/idam⟩ “from this”.'],
 ['33','How are desideratives formed?','- reduplication (vowel u if the root has u/ū, otherwise i)\n- root + ⟨-sa-⟩ / ⟨-iṣa-⟩ + endings: √kṛ → ⟨cikīrṣati⟩ “wants to do”, √yudh → ⟨yuyutsate⟩\n- adjective in ⟨-su⟩: ⟨cikīrṣu-⟩; noun in ⟨-sā⟩: ⟨jijñāsā-⟩'],
@@ -1553,9 +1554,9 @@ CQ.push(
 ['38','Name the aorist types.','- root aorist (⟨abhūt⟩)\n- a-aorist (⟨avidat⟩, ⟨agamat⟩)\n- reduplicated (⟨ajījanat⟩)\n- s-aorist (⟨arautsīt⟩), iṣ-aorist (⟨abodhīt⟩), siṣ-aorist (⟨ayāsīt⟩), sa-aorist (⟨adikṣat⟩)'],
 ['38','How are prohibitions formed with the aorist?','⟨mā⟩ + unaugmented aorist: ⟨mā bhūḥ⟩ “don’t be”, ⟨mā śucaḥ⟩ “don’t grieve”.'],
 ['39','How do you learn ⟨asau/adas-⟩?','Memorise the Nom/Acc forms (⟨asau, adaḥ, amum, amūm, amū, amī, amūn, amūni, amūḥ⟩) and the stems ⟨amu-, amuṣ-, amī- (m. pl), amū- (du, f. pl)⟩; the endings are the usual pronoun ones.'],
-['40','How does ⟨go-⟩ decline?','Strong vṛddhi, weak guṇa: ⟨gauḥ, gām (!), gavā, gave, goḥ, gavi⟩; du ⟨gāvau⟩; pl ⟨gāvaḥ, gāḥ (!), gobhiḥ, gavām, goṣu⟩.'],
-['40','How does ⟨path-⟩ “path” decline?','Strong ⟨panthān-⟩ (Nom ⟨panthāḥ⟩, Acc ⟨panthānam⟩), weak ⟨path-⟩ before vowels (⟨pathā, pathaḥ⟩), ⟨pathi-⟩ before consonants (⟨pathibhiḥ⟩).'],
-['40','How does ⟨puṃs-⟩ “man” decline?','Strong ⟨pumāṃs-⟩ (Nom ⟨pumān⟩, Acc ⟨pumāṃsam⟩), weak ⟨puṃs-⟩ before vowels (⟨puṃsā⟩), ⟨pum-⟩ before consonants (⟨pumbhiḥ⟩), Loc pl ⟨puṃsu⟩.']
+['40','How does ⟨go-⟩ decline?','Strong vṛddhi, weak guṇa; watch Acc sg and pl.\n# ⟨go-⟩ “cow” | NOM gauḥ gāvau gāvaḥ | VOC gauḥ gāvau gāvaḥ | ACC *gām gāvau *gāḥ | INS gavā gobhyām gobhiḥ | DAT gave gobhyām gobhyaḥ | ABL goḥ gobhyām gobhyaḥ | GEN goḥ gavoḥ gavām | LOC gavi gavoḥ goṣu'],
+['40','How does ⟨path-⟩ “path” decline?','Strong ⟨panthān-⟩, weak ⟨path-⟩ before vowels, ⟨pathi-⟩ before consonants.\n# ⟨path-⟩ m. “path” | NOM panthāḥ panthānau panthānaḥ | VOC panthāḥ panthānau panthānaḥ | ACC panthānam panthānau pathaḥ | INS pathā pathibhyām pathibhiḥ | DAT pathe pathibhyām pathibhyaḥ | ABL pathaḥ pathibhyām pathibhyaḥ | GEN pathaḥ pathoḥ pathām | LOC pathi pathoḥ pathiṣu'],
+['40','How does ⟨puṃs-⟩ “man” decline?','Strong ⟨pumāṃs-⟩, weak ⟨puṃs-⟩ before vowels, ⟨pum-⟩ before consonants.\n# ⟨puṃs-⟩ m. “man” | NOM pumān pumāṃsau pumāṃsaḥ | VOC puman pumāṃsau pumāṃsaḥ | ACC pumāṃsam pumāṃsau puṃsaḥ | INS puṃsā pumbhyām pumbhiḥ | DAT puṃse pumbhyām pumbhyaḥ | ABL puṃsaḥ pumbhyām pumbhyaḥ | GEN puṃsaḥ puṃsoḥ puṃsām | LOC puṃsi puṃsoḥ puṃsu']
 );
 MCB.push(
 ['31','3rd sg imperfect middle of √yuj (VII):','⟨ayuṅkta⟩',['⟨ayunakta⟩','⟨ayuñjata⟩','⟨yuñjīta⟩']],['31','3rd sg potential middle of √yuj:','⟨yuñjīta⟩',['⟨yuñjeta⟩','⟨yuñjyāt⟩','⟨ayuṅkta⟩']],['31','3rd pl potential middle of √yuj:','⟨yuñjīran⟩',['⟨yuñjīyuḥ⟩','⟨yuñjeran⟩','⟨ayuñjata⟩']],['31','⟨ayuñjata⟩ is…','3rd pl imperfect middle',['3rd sg imperfect middle','3rd pl present active','2nd pl imperfect active']],['31','The athematic potential marker is…','⟨-ī-⟩',['⟨-e-⟩','⟨-yā-⟩','⟨-a-⟩']],
@@ -3366,7 +3367,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.10';
+const VERSION='0.8.11';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
