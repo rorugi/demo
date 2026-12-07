@@ -475,6 +475,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.13 New word: pīyūṣa “nectar, drink of the gods” (extra words, Food).
 0.8.12 Chapter 16: vowel sandhi cards and drill explanations name the Indian types (savarṇa-dīrgha, guṇa, vṛddhi, yaṇ, ayādi, pūrvarūpa sandhi).
 0.8.11 Card answers show declensions and conjugations as tables (endings, pronouns, go-, rājan-, vāri-, path-, puṃs-).
 0.8.10 Learning phase: pressing Hard repeatedly now grows 5 min → 15 min → 1 day instead of staying at 5 min; Again resets to 1 min.
@@ -1573,7 +1574,7 @@ MCB.push(
 );
 
 VOC.push({ch:'W',sa:'dhanyavāda',grp:'Abstract nouns',st:1,g:'m.',en:'thanks, gratitude; praise',info:'⟨dhanyavādaḥ⟩ “thank you!” (modern usage); classical: “praise, commendation”'});
-VOC.push({ch:'W',sa:'liṅga',grp:'Abstract nouns',st:1,g:'n.',en:'mark, sign, characteristic; grammatical gender',info:'in grammar: ⟨puṃliṅga-⟩ masculine, ⟨strīliṅga-⟩ feminine, ⟨napuṃsakaliṅga-⟩ neuter; also the emblem of Śiva'},{ch:'W',sa:'sūtra',grp:'Abstract nouns',st:1,g:'n.',en:'thread, string; short rule, aphorism',info:'also a work made of such rules: Pāṇini’s grammar, the ⟨yogasūtra-⟩'},{ch:'W',sa:'kāka',grp:'Animals',st:1,g:'m.',en:'crow',info:'f. ⟨kākī-⟩; ⟨kākatālīya-⟩ “like the crow and the palm fruit” = by pure coincidence'});
+VOC.push({ch:'W',sa:'liṅga',grp:'Abstract nouns',st:1,g:'n.',en:'mark, sign, characteristic; grammatical gender',info:'in grammar: ⟨puṃliṅga-⟩ masculine, ⟨strīliṅga-⟩ feminine, ⟨napuṃsakaliṅga-⟩ neuter; also the emblem of Śiva'},{ch:'W',sa:'sūtra',grp:'Abstract nouns',st:1,g:'n.',en:'thread, string; short rule, aphorism',info:'also a work made of such rules: Pāṇini’s grammar, the ⟨yogasūtra-⟩'},{ch:'W',sa:'kāka',grp:'Animals',st:1,g:'m.',en:'crow',info:'f. ⟨kākī-⟩; ⟨kākatālīya-⟩ “like the crow and the palm fruit” = by pure coincidence'},{ch:'W',sa:'pīyūṣa',grp:'Food',st:1,g:'n.',en:'nectar, the drink of the gods',info:'also m.; like ⟨amṛta-⟩ the drink of immortality; originally the first milk of a cow after calving'});
 VOC.push({ch:'Y',sa:'citta',st:1,g:'n.',en:'mind; thought',info:'→ ⟨√cit⟩ “perceive”'},
 {ch:'Y',sa:'vṛtti',st:1,g:'f.',dk:'i',en:'activity, movement (of the mind); way of being',info:'→ ⟨√vṛt⟩ “turn”'},
 {ch:'Y',sa:'nirodha',st:1,g:'m.',en:'stilling, stopping, restraint',info:'→ ⟨ni-√rudh⟩'},
@@ -3368,7 +3369,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.12';
+const VERSION='0.8.13';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
