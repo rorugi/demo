@@ -475,6 +475,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.12 Chapter 16: vowel sandhi cards and drill explanations name the Indian types (savarṇa-dīrgha, guṇa, vṛddhi, yaṇ, ayādi, pūrvarūpa sandhi).
 0.8.11 Card answers show declensions and conjugations as tables (endings, pronouns, go-, rājan-, vāri-, path-, puṃs-).
 0.8.10 Learning phase: pressing Hard repeatedly now grows 5 min → 15 min → 1 day instead of staying at 5 min; Again resets to 1 min.
 0.8.9 Card answers show the meaning after every verb root that had none (first mention per card).
@@ -868,10 +869,10 @@ function whyVis(v,i,orig){if(i=='')return 'Before a pause the visarga stays.';
  if(isV(i))return '-aḥ before a vowel other than a- loses its visarga; the two vowels stay apart.';
  return '-aḥ becomes -o before a voiced consonant.'}
 function whyVow(f,i){const sh=x=>({ā:'a',ī:'i',ū:'u',ṝ:'ṛ'})[x]||x;const F=sh(f),I=sh(i);
- if(F=='a'){if(I=='a')return 'Similar vowels merge into the long one: a/ā + a/ā → ā.';if(I=='i')return 'a/ā + i/ī → e, the guṇa of i.';if(I=='u')return 'a/ā + u/ū → o, the guṇa of u.';if(I=='ṛ')return 'a/ā + ṛ → ar, the guṇa of ṛ.';if(i=='e'||i=='ai')return 'a/ā + e/ai → ai (vṛddhi).';if(i=='o'||i=='au')return 'a/ā + o/au → au (vṛddhi).'}
- if(F=='i')return I=='i'?'Similar vowels merge into the long one: i/ī + i/ī → ī.':'i/ī before a different vowel becomes the semivowel y.';
- if(F=='u')return I=='u'?'Similar vowels merge into the long one: u/ū + u/ū → ū.':'u/ū before a different vowel becomes the semivowel v.';
- if(F=='ṛ')return I=='ṛ'?'Similar vowels merge into the long one: ṛ + ṛ → ṝ.':'ṛ before a different vowel becomes r.';
+ if(F=='a'){if(I=='a')return 'Similar vowels merge into the long one: a/ā + a/ā → ā. (savarṇa-dīrgha sandhi)';if(I=='i')return 'a/ā + i/ī → e, the guṇa of i. (guṇa sandhi)';if(I=='u')return 'a/ā + u/ū → o, the guṇa of u. (guṇa sandhi)';if(I=='ṛ')return 'a/ā + ṛ → ar, the guṇa of ṛ. (guṇa sandhi)';if(i=='e'||i=='ai')return 'a/ā + e/ai → ai (vṛddhi). (vṛddhi sandhi)';if(i=='o'||i=='au')return 'a/ā + o/au → au (vṛddhi). (vṛddhi sandhi)'}
+ if(F=='i')return I=='i'?'Similar vowels merge into the long one: i/ī + i/ī → ī. (savarṇa-dīrgha sandhi)':'i/ī before a different vowel becomes the semivowel y. (yaṇ sandhi)';
+ if(F=='u')return I=='u'?'Similar vowels merge into the long one: u/ū + u/ū → ū. (savarṇa-dīrgha sandhi)':'u/ū before a different vowel becomes the semivowel v. (yaṇ sandhi)';
+ if(F=='ṛ')return I=='ṛ'?'Similar vowels merge into the long one: ṛ + ṛ → ṝ. (savarṇa-dīrgha sandhi)':'ṛ before a different vowel becomes r. (yaṇ sandhi)';
  if(f=='e'||f=='o')return i=='a'?`-${f} + a- → -${f}, and the a- is dropped; the gap is marked by the avagraha ’.`:`-${f} before a vowel other than a- becomes -a; the two vowels stay apart.`;
  if(f=='ai')return '-ai before a vowel becomes -ā; the two vowels stay apart.';
  if(f=='au')return '-au before a vowel becomes -āv.';
@@ -1146,10 +1147,10 @@ CQ.push(
 ['15','How do verb-final tatpuruṣas end?','\n- consonant roots: as consonant stems: ⟨vedavid-⟩, ⟨yajñabhuj-⟩\n- roots in other vowels often add -t: ⟨yuddhajit-⟩, ⟨sukhakṛt-⟩\n- roots in a/ā, or guṇa + -a, give a-stems: ⟨khaga-⟩ bird, ⟨rathastha-⟩, ⟨balakara-⟩'],
 ['15','What does the prefix ⟨sa-⟩ do?','Makes a bahuvrīhi “with X”: ⟨saputra-⟩ having children. ⟨nṛpaḥ sabhāryaḥ⟩ = the king and his wife; Acc sg n. as adverb: ⟨sakrodham⟩ angrily.'],
 ['16','State the basic rule of vowel sandhi.','A final vowel merges with a following vowel; before a consonant nothing happens.'],
-['16','What do two like vowels give?','The long vowel: a/ā + a/ā → ā, i/ī + i/ī → ī, u/ū + u/ū → ū: ⟨senāgacchati⟩, ⟨gacchatīti⟩.'],
-['16','What does a/ā give before other vowels?','\n- + i/ī → e (⟨tatreti⟩)\n- + u/ū → o\n- + ṛ → ar\n- + e/ai → ai\n- + o/au → au'],
-['16','What do final i, u, ṛ do before an unlike vowel?','They become y, v, r: ⟨iti uktvā⟩ → ⟨ityuktvā⟩.'],
-['16','What happens to final e, o, ai, au before vowels?','\n- e, o → a with a gap: ⟨vane āśramaḥ⟩ → ⟨vana āśramaḥ⟩\n- but before a- they stay and a- drops (avagraha): ⟨vane ’tiṣṭhat⟩\n- ai → ā with a gap\n- au → āv: ⟨kumārāv āgacchataḥ⟩'],
+['16','What do two like vowels give?','The long vowel: a/ā + a/ā → ā, i/ī + i/ī → ī, u/ū + u/ū → ū: ⟨senāgacchati⟩, ⟨gacchatīti⟩.\nIndian name: <b>savarṇa-dīrgha sandhi</b> (“like vowels → long”).'],
+['16','What does a/ā give before other vowels?','\n- + i/ī → e (⟨tatreti⟩)\n- + u/ū → o\n- + ṛ → ar\n- + e/ai → ai\n- + o/au → au\nIndian names: the first three are <b>guṇa sandhi</b>, the last two <b>vṛddhi sandhi</b>.'],
+['16','What do final i, u, ṛ do before an unlike vowel?','They become y, v, r: ⟨iti uktvā⟩ → ⟨ityuktvā⟩.\nIndian name: <b>yaṇ sandhi</b> (yaṇ = Pāṇini’s label for the semivowels y, v, r, l).'],
+['16','What happens to final e, o, ai, au before vowels?','\n- e, o → a with a gap: ⟨vane āśramaḥ⟩ → ⟨vana āśramaḥ⟩\n- but before a- they stay and a- drops (avagraha): ⟨vane ’tiṣṭhat⟩\n- ai → ā with a gap\n- au → āv: ⟨kumārāv āgacchataḥ⟩\nIndian names: e, o, ai, au → ay, av, āy, āv is <b>ayādi sandhi</b> (seen unchanged inside words); e/o + a- with avagraha is <b>pūrvarūpa sandhi</b>.'],
 ['16','Which vowels never combine (pragṛhya)?','The -ī, -ū and -e of Nom/Voc/Acc dual endings, ⟨amī⟩, and interjections like ā, he, aho.'],
 ['16','External vs internal sandhi of e, o, ai?','\n| Before a vowel | Internal | External\n| e | ay | a\n| o | av | a\n| ai | āy | ā\nExternal e, o stay before a- (which is then dropped).'],
 ['16','Which sandhi rules are internal only?','Buddha sandhi, the ruki rule and the retroflexion of n.'],
@@ -3367,7 +3368,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.11';
+const VERSION='0.8.12';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
