@@ -2195,8 +2195,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 <script>
 (() => {
-  const VERSION = 'RRnotes_215';   // internal build (counts every release; the update check compares it); storage keys keep the name 'notizblock'
-  const APP_VERSION = '0.3.92';     // the version people see: x.y.z (z counts up with every release)
+  const VERSION = 'RRnotes_216';   // internal build (counts every release; the update check compares it); storage keys keep the name 'notizblock'
+  const APP_VERSION = '0.3.93';     // the version people see: x.y.z (z counts up with every release)
   const VERSION_LABEL = `RRnotes ${APP_VERSION}`;
 
   // ---- Paper (all drawing coordinates are millimetres) ----
@@ -3186,6 +3186,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     layout();
     if (mv && mv.z > 0) { const sc = S(); view.tx = vw / 2 - mv.cx * sc; view.ty = vh / 2 - mv.cy * sc; clampView(); applyView(); }
     else centrePage();
+    if (typeof sharpRestore === 'function') sharpRestore();   // the page pictures kept from last time (PDF pages)
     renderPage();
     if (!$('overview').hidden) buildOverview();
     if (typeof prepThumbs === 'function') prepThumbs();
@@ -3201,7 +3202,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     const sc = S();
     m.view = { z: +view.zoom.toFixed(4), cx: +((vw / 2 - view.tx) / sc).toFixed(2), cy: +((vh / 2 - view.ty) / sc).toFixed(2) };
   }
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { keepView(); saveIdx(); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { keepView(); saveIdx(); if (typeof sharpKeepNow === 'function') { sharpKeepNow(); dropKept(); } } });
   window.addEventListener('pagehide', () => { keepView(); saveIdx(); });
   async function switchNotebook(id) {
     if (id === nbIdx.current || !nbMeta(id)) return;
@@ -7352,6 +7353,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       for (const k of await idb.keys()) {
         if (typeof k === 'string' && k.startsWith('pdf:') && !used.has(k.slice(4))) { await idb.del(k); pdfStore.delete(k.slice(4)); continue; }
         if (typeof k === 'string' && k.startsWith('ptext:')) { await idb.del(k); continue; }
+        if (typeof k === 'string' && k.startsWith('psharp:') && !nbIdx.loaded.some(m => m.id === k.slice(7))) { await idb.del(k); continue; }   // the page pictures kept for a closed notebook
         if (typeof k === 'string' && k.startsWith('fh:') && !nbIdx.loaded.some(m => m.id === k.slice(3))) { await idb.del(k); continue; }   // the file of a closed notebook
         if (typeof k === 'string' && k.startsWith('pdfni:') && !used.has(k.slice(6))) { await idb.del(k); continue; }
         if (typeof k === 'string' && (k.startsWith('pthumb:') || k.startsWith('pthumbsz:')) && !used.has(k.split(':')[1])) { await idb.del(k); thumbBytes.delete(k.split(':')[1]); continue; }   // small page pictures of a PDF no notebook uses   // a PDF's copy without pictures   // the PDF text without line breaks (before 0.3.48)
@@ -8458,6 +8460,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   const bgKey = (b, st = setup) => b.pdf + ':' + b.n + (st.pdfNoImages ? ':t' : '');   // (:t a picture without the PDF's own pictures; st: the notebook's page setup)
   const bgRast = { S: new Map(), L: new Map() };  // key -> { url, blob, w, h } (large ones: most recently used last)
   let bgQueue = [], bgBusy = false, bgRefresh = 0, libWarned = false;
+  let bgRun = null;                                // the picture being drawn right now (not asked for a second time)
   const bgFailed = new Set(), bgDone = new Set();
   // the small pictures (page overview) are also kept in the browser's storage, so they are drawn only once per PDF page
   const thumbState = new Map();                    // key -> 'look' (being read) | 'miss' (not stored: drawn) | 'hit'
@@ -8491,25 +8494,51 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     if (!LIVE_VIEW) { thumbState.set(k, 'hit'); idb.set('pthumb:' + k, { blob: out.blob, w: out.w, h: out.h }).then(() => addThumbBytes(b.pdf, out.blob.size), () => {}); }
     bgChanged('S' + k);
   }
+  // reads a page's stored small picture into memory. draw: when none is stored, it is drawn (otherwise it is made
+  // from the large picture once that is there, see bgPump)
+  const thumbAsk = new Set();                      // small pictures asked for while their stored one is being read
+  function thumbLook(b, k, st, draw) {
+    thumbState.set(k, 'look');
+    const done = v => {
+      const asked = thumbAsk.delete(k);
+      if (bgRast.S.has(k)) { thumbState.set(k, 'hit'); return; }
+      if (v && v.blob) { bgRast.S.set(k, { blob: v.blob, w: v.w, h: v.h, url: URL.createObjectURL(v.blob) }); thumbState.set(k, 'hit'); bgChanged('S' + k); return; }
+      thumbState.set(k, 'miss');
+      // not stored: drawn, unless the large picture is on its way (the small one is then made from it)
+      if ((draw || asked) && bgRun !== 'L' + k && !bgQueue.some(q => q.qk === 'L' + k)) bgGet(b, 'S', st);
+    };
+    idb.get('pthumb:' + k).then(done, () => done(null));
+  }
+  // the small picture made from the large one (no second drawing of the PDF page)
+  async function thumbFromLarge(b, big, st) {
+    try {
+      const bmp = await createImageBitmap(big.blob), kk = BG_PX.S / Math.max(bmp.width, bmp.height);
+      const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(bmp.width * kk)); c.height = Math.max(1, Math.round(bmp.height * kk));
+      const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(bmp, 0, 0, c.width, c.height);
+      if (bmp.close) bmp.close();
+      const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.9));
+      if (blob) keepThumb(b, { blob, w: c.width, h: c.height }, st);
+    } catch (_) {}
+  }
   function bgGet(b, size, st = setup) {
     const k = bgKey(b, st), m = bgRast[size], r = m.get(k);
     if (r) { if (size === 'L') { m.delete(k); m.set(k, r); } return r; }
     const qk = size + k;
     if (LIVE_VIEW && !pdfStore.has(b.pdf)) return null;   // a viewer: the PDF is still on its way
-    if (size === 'S' && !LIVE_VIEW) {
-      const st = thumbState.get(k);
-      if (st === 'look') return null;
-      if (!st) {                                   // stored already? then no drawing
-        thumbState.set(k, 'look');
-        idb.get('pthumb:' + k).then(v => {
-          if (v && v.blob && !bgRast.S.has(k)) { bgRast.S.set(k, { blob: v.blob, w: v.w, h: v.h, url: URL.createObjectURL(v.blob) }); thumbState.set(k, 'hit'); bgChanged('S' + k); }
-          else { thumbState.set(k, 'miss'); bgGet(b, 'S', st); }
-        }, () => { thumbState.set(k, 'miss'); bgGet(b, 'S', st); });
-        return null;
-      }
+    if (!LIVE_VIEW) {
+      const ts = thumbState.get(k);
+      if (size === 'S') {
+        if (ts === 'look') { thumbAsk.add(k); return null; }
+        if (!ts) { thumbLook(b, k, st, true); return null; }   // stored already? then no drawing
+      } else if (!ts && !bgRast.S.has(k)) thumbLook(b, k, st, false);   // the large one is asked: the stored small one shows meanwhile
     }
-    if (!bgFailed.has(qk) && !bgQueue.some(q => q.qk === qk)) { bgQueue.push({ b, size, qk, st }); bgPump(); }
+    if (!bgFailed.has(qk) && qk !== bgRun && !bgQueue.some(q => q.qk === qk)) { bgQueue.push({ b, size, qk, st }); bgPump(); }
     return size === 'L' ? bgRast.S.get(k) || null : null;   // meanwhile the small one, if there is one
+  }
+  let bgKept = null, bgKeptT = 0;                   // { page (of the PDF viewer), pdf, n }: the page on screen
+  function dropKept() {
+    const k = bgKept; bgKept = null; clearTimeout(bgKeptT);
+    if (k) { try { k.page.cleanup(); } catch (_) {} }
   }
   async function renderPdfPage(b, longPx, region, quality = 0.9, st = setup) {   // region: { x, y, w, h } in mm of the background box, drawn at longPx for the whole page
     let doc = null;
@@ -8536,12 +8565,24 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     const g = c.getContext('2d');
     g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
     const task = page.render({ canvasContext: g, viewport: vp, background: 'rgb(255,255,255)' });
-    task.promise.then(() => { try { page.cleanup(); } catch (_) {} }, () => { try { page.cleanup(); } catch (_) {} });
+    // The page on screen keeps what the PDF viewer decoded for it (a scan's pictures above all), so the next sharp
+    // picture after moving or zooming needs no decoding again. It is let go when another page shows, when the app
+    // goes to the background, or after two minutes without a new picture. Other pages are tidied up at once.
+    const pg0 = pages[cur], mine = st === setup && pg0 && pg0.bg && pg0.bg.pdf === b.pdf && pg0.bg.n === b.n;
+    if (mine) {
+      if (bgKept && bgKept.page !== page) dropKept();
+      bgKept = { page, pdf: b.pdf, n: b.n };
+      clearTimeout(bgKeptT); bgKeptT = setTimeout(dropKept, 120000);
+    }
+    const tidy = () => { if (!bgKept || bgKept.page !== page) { try { page.cleanup(); } catch (_) {} } };
+    task.promise.then(tidy, tidy);
     return { task, done: task.promise.then(() => new Promise(res => c.toBlob(bl => res({ blob: bl, w: c.width, h: c.height }), region ? 'image/png' : 'image/jpeg', quality))) };
   }
   async function bgPump() {
     if (bgBusy || !bgQueue.length || filePrep) return;
     bgBusy = true;
+    if (sharpWait) { try { await sharpWait; } catch (_) {} }   // pictures kept from last time first: they need no drawing
+    if (!bgQueue.length) { bgBusy = false; return; }
     // the page on screen first, then its neighbours; small pictures before large ones further away.
     // With the page overview open, the small pictures of the pages in view come first.
     const at = new Map(); pages.forEach((pg, i) => { if (pg.bg && !at.has(bgKey(pg.bg))) at.set(bgKey(pg.bg), i); });
@@ -8554,16 +8595,24 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     };
     bgQueue.sort((p, q) => dist(p) - dist(q));
     const q = bgQueue.shift(), k = bgKey(q.b, q.st);
+    // there meanwhile; or a small picture whose large one is waiting too: that one is drawn, the small one made from it
+    if (bgRast[q.size].has(k) || (q.size === 'S' && !LIVE_VIEW && bgQueue.some(x => x.qk === 'L' + k))) { bgBusy = false; if (bgQueue.length) setTimeout(bgPump, 0); return; }
+    bgRun = q.qk;
     try {
       const out = await (await renderPdfPage(q.b, BG_PX[q.size], null, 0.9, q.st)).done, m = bgRast[q.size];
       if (q.size === 'S') keepThumb(q.b, out, q.st);   // (kept for next time as well)
       else m.set(k, { ...out, url: URL.createObjectURL(out.blob) });
       if (q.size === 'L') while (m.size > BG_KEEP) { const [k0, r0] = m.entries().next().value; URL.revokeObjectURL(r0.url); m.delete(k0); }
       if (q.size === 'L') bgChanged(q.size + k);
+      if (q.size === 'L' && !LIVE_VIEW && !bgRast.S.has(k) && thumbState.get(k) === 'miss') {   // its small picture is made from it, not drawn
+        bgQueue = bgQueue.filter(x => x.qk !== 'S' + k);
+        thumbFromLarge(q.b, out, q.st);
+      }
     } catch (e) {
       bgFailed.add(q.qk);
       if (!libWarned) { libWarned = true; toast(navigator.onLine === false ? 'PDF pages need the PDF viewer, which loads once from the internet. Connect and try again.' : 'A PDF page could not be shown.', 5000); }
     }
+    bgRun = null;
     bgBusy = false;
     if (bgQueue.length) setTimeout(bgPump, 0);
   }
@@ -8656,6 +8705,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   };
   function renderBg() {                            // only touched when something changed: no flicker while writing
     const pg = pages[cur];
+    if (bgKept && !(pg && pg.bg && pg.bg.pdf === bgKept.pdf && pg.bg.n === bgKept.n)) dropKept();   // another page shows
     pageEl.classList.toggle('onpdf', !!(pg && pg.bg));
     if (!pg || !pg.bg) { if (bgHtml) { bgLayer.innerHTML = ''; bgHtml = ''; } bgDetail = null; return; }
     const d = bgDetail && bgDetail.page === pg && bgDetail.key === bgKey(pg.bg) ? bgDetail : null, f = v => +(+v).toFixed(3);
@@ -8665,10 +8715,59 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     const html = (d ? `${hole}<g clip-path="url(#bgHole)">${bgMarkup(pg, 'ui')}</g>` : bgMarkup(pg, 'ui')) + (d ? `<image href="${d.url}" x="${f(d.x)}" y="${f(d.y)}" width="${f(d.w)}" height="${f(d.h)}" preserveAspectRatio="none" style="${bgStyle()}"/>` : '');
     if (html !== bgHtml) { bgLayer.innerHTML = html; bgHtml = html; }
     bgSharpSoon();
+    sharpKeepSoon();
+  }
+  // ---- The page pictures of the page on screen are kept in the browser (per notebook): reopening the app or the
+  // notebook shows the page sharp at once, without drawing the PDF page again ----
+  let sharpWait = null, sharpT = 0, sharpSig = '';
+  const sharpNow = () => {                          // what is on screen: { id, key, box, L, d }
+    const pg = pages[cur], b = pg && pg.bg;
+    if (!b || LIVE_VIEW || !nbIdx.current) return null;
+    const key = bgKey(b), L = bgRast.L.get(key) || null, d = bgDetail && bgDetail.page === pg && bgDetail.key === key && bgDetail.blob ? bgDetail : null;
+    return L || d ? { id: nbIdx.current, key, box: [b.x, b.y, b.w, b.h], L, d, sig: nbIdx.current + '|' + key + '|' + (L ? L.url : '') + '|' + (d ? d.url : '') } : null;
+  };
+  function sharpKeepSoon() { if (LIVE_VIEW) return; clearTimeout(sharpT); sharpT = setTimeout(sharpKeepNow, 2500); }
+  function sharpKeepNow() {
+    clearTimeout(sharpT); sharpT = 0;
+    const n = sharpNow();
+    if (!n || n.sig === sharpSig || sharpWait) return;
+    sharpSig = n.sig;
+    idb.set('psharp:' + n.id, { key: n.key, box: n.box, L: n.L ? { blob: n.L.blob, w: n.L.w, h: n.L.h } : null,
+      d: n.d ? { blob: n.d.blob, x: n.d.x, y: n.d.y, w: n.d.w, h: n.d.h, long: n.d.long } : null }).catch(() => { sharpSig = ''; });
+  }
+  function sharpRestore() {
+    if (LIVE_VIEW) return;
+    const id = nbIdx.current, pg = pages[cur], b = pg && pg.bg;
+    if (!id || !b) return;
+    const key = bgKey(b);
+    const p = sharpWait = (async () => {
+      let r = null;
+      try { r = await idb.get('psharp:' + id); } catch (_) {}
+      const same = () => nbIdx.current === id && pages[cur] === pg && pg.bg === b;
+      if (!r || r.key !== key || !same() || !Array.isArray(r.box) || [b.x, b.y, b.w, b.h].some((v, i) => Math.abs(v - r.box[i]) > 0.01)) return;
+      if (r.L && r.L.blob && !bgRast.L.has(key)) {
+        bgRast.L.set(key, { blob: r.L.blob, w: r.L.w, h: r.L.h, url: URL.createObjectURL(r.L.blob) });
+        bgQueue = bgQueue.filter(q => q.qk !== 'L' + key);
+      }
+      if (r.d && r.d.blob && !bgDetail) {
+        const url = URL.createObjectURL(r.d.blob);
+        await preload(url);
+        if (same() && !bgDetail) bgDetail = { page: pg, key, x: r.d.x, y: r.d.y, w: r.d.w, h: r.d.h, long: r.d.long, url, blob: r.d.blob };
+        else URL.revokeObjectURL(url);
+      }
+      if (!same()) return;
+      const n = sharpNow(); if (n) sharpSig = n.sig;   // (as stored: not written again)
+      renderBg();
+      // nothing had to be drawn: the PDF page is still made ready in the background (a tiny drawing decodes it), so the
+      // first sharp picture after moving or zooming comes as fast as the later ones
+      if (n) setTimeout(() => { if (same() && !bgKept && !filePrep) renderPdfPage(b, 64).then(o => o.done).catch(() => {}); }, 700);
+    })().catch(() => {}).then(() => { if (sharpWait === p) sharpWait = null; });
   }
   const preload = url => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = url; if (im.decode) im.decode().then(res, res); });
   function bgSharpSoon() { clearTimeout(bgDetailT); bgDetailT = setTimeout(bgSharp, 220); }
+  let bgDetailWant = null;                         // the sharp picture being drawn
   async function bgSharp() {
+    if (sharpWait) { try { await sharpWait; } catch (_) {} }
     const pg = pages[cur], b = pg && pg.bg;
     if (!b || nav || !$('overview').hidden) return;
     const k = S(), dpr = devicePixelRatio || 1;
@@ -8685,21 +8784,25 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     if (bgDetail && bgDetail.page === pg && bgDetail.key === key && bgDetail.long >= want.long * 0.95 &&
         bgDetail.x <= Math.max(b.x, vx0) + 0.5 && bgDetail.y <= Math.max(b.y, vy0) + 0.5 &&
         bgDetail.x + bgDetail.w >= Math.min(b.x + b.w, vx1) - 0.5 && bgDetail.y + bgDetail.h >= Math.min(b.y + b.h, vy1) - 0.5) return;   // what is in view is covered already
+    const w0 = bgDetailWant;                       // the very same picture is on its way already (e.g. the page picture arrived meanwhile)
+    if (w0 && w0.page === pg && w0.key === key && Math.abs(w0.long - want.long) < 1 && Math.abs(w0.x - x0) < 0.5 && Math.abs(w0.y - y0) < 0.5 && Math.abs(w0.w - rw) < 0.5 && Math.abs(w0.h - rh) < 0.5) return;
     try { if (bgDetailTask) bgDetailTask.cancel(); } catch (_) {}
+    bgDetailWant = want;
     try {
       const r = await renderPdfPage(b, want.long, { x: x0 - b.x, y: y0 - b.y, w: rw, h: rh });
       bgDetailTask = r.task;
       const out = await r.done;
       bgDetailTask = null;
+      if (bgDetailWant === want) bgDetailWant = null;
       if (pages[cur] !== pg) return;
       const url = URL.createObjectURL(out.blob);
       await preload(url);                          // decoded before it replaces the old one: no blank moment
       if (pages[cur] !== pg) { URL.revokeObjectURL(url); return; }
       const old = bgDetail;
-      bgDetail = { ...want, url };
+      bgDetail = { ...want, url, blob: out.blob };
       renderBg();
       if (old) setTimeout(() => URL.revokeObjectURL(old.url), 1000);
-    } catch (_) { bgDetailTask = null; }
+    } catch (_) { bgDetailTask = null; if (bgDetailWant === want) bgDetailWant = null; }
   }
 
   // ---- Opening a PDF: a new notebook in its size, or its pages added to this notebook (fitted in) ----
