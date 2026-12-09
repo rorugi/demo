@@ -272,7 +272,7 @@ span.dv{font-size:1.4em;line-height:1}
 .hsearch{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;color:var(--ink)}.hsearch:hover,.hsearch[aria-current=page]{background:var(--sur)}
 .mnav{display:none}
 @media(max-width:900px){nav#nav{order:0;flex-basis:auto}nav#nav a:not([href="#review"]){display:none}.hright{gap:4px}.mnav{display:grid;gap:2px;padding-bottom:8px;margin-bottom:2px;border-bottom:1px solid var(--line)}.mnav a{padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}.mnav a[aria-current=page]{background:var(--red);color:var(--onred)}}
-.sbox{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;padding:4px 14px;background:var(--bg);margin:6px 0 16px;position:sticky;top:calc(var(--toph,65px) + 8px);z-index:5}.sbox:focus-within{border-color:var(--ink)}.sbox svg{color:var(--mut);flex:none}
+.sbox{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;padding:4px 14px;background:var(--bg);margin:6px 0 16px;position:sticky;top:calc(var(--toph,65px) + 8px);z-index:5;box-shadow:0 -14px 0 0 var(--bg)}.sbox:focus-within{border-color:var(--ink)}.sbox svg{color:var(--mut);flex:none}
 .sbox input{border:0;outline:none;flex:1;min-width:0;font-size:19px;padding:10px 0;background:transparent;box-shadow:none}
 @media(max-width:600px){.sbox{top:calc(var(--toph,65px) + 4px)}}
 .sr{border-bottom:1px solid var(--line);padding:14px 0}.srh{font-size:18px}.srh .dv{font-size:1.5em;color:var(--red)}.sren{margin:4px 0 2px;font-size:16px}table.cg td{border:1px solid var(--line);vertical-align:middle}table.cg td[rowspan]{text-align:center}.cg1{font-size:1em!important}.cg1 td{padding:6px 16px!important;text-align:left}.cg1 td .dv{display:inline!important}.vgrid td .tr{font-size:1.1em}.cgrid{border-collapse:collapse;margin:10px 0 14px;font-size:.8em;text-align:center}.cgrid caption{text-align:left;font-weight:700;padding:0 0 5px;font-size:.95em}.cgrid thead th{font-size:.78em;color:var(--mut);font-weight:700;padding:3px 8px}.cgrid tbody th{padding:6px 6px 6px 0;text-align:right;white-space:nowrap}.cgrid .csab{min-width:0}.cgrid td{border:1px solid var(--line);padding:5px 6px;vertical-align:middle}.cgrid td .dv{display:block;line-height:1.35}.cgrid td.df{background:color-mix(in srgb,var(--yel) 24%,var(--bg))}.cmp{border-collapse:collapse;margin:8px 0;font-size:.92em;text-align:left}.cmp th,.cmp td{padding:6px 10px 6px 0;border-bottom:1px solid var(--line);vertical-align:baseline}.cmp thead th{font-size:.8em;color:var(--mut);font-weight:700;border-bottom:2px solid var(--line)}.cmp tbody th{font-weight:400;white-space:nowrap;font-size:.9em;color:var(--mut)}.cmp .csab{min-width:0}.cmp td .dv{display:block;line-height:1.35}.cmp tr:last-child>*{border-bottom:0}.csab{display:inline-block;min-width:3.4em;font-size:.72em;font-weight:700;letter-spacing:.06em;color:var(--mut)}#v-settings h2{margin:30px 0 8px;font-size:1.3rem}#v-settings h1{margin-bottom:4px}.ety{margin:3px 0;color:var(--mut)}.ety b{font-weight:600;color:var(--ink)}.srm{color:var(--mut)}.srm b{color:var(--ink)}.srterm .srh b{font-size:1.15em}.srterm{border-left:3px solid var(--red);padding-left:12px}.srterm ul.tl{margin:6px 0 4px;padding-left:20px}.srterm ul.tl li{margin:2px 0}.srtag{background:var(--sur);border-radius:10px;padding:1px 8px;color:var(--ink)}
@@ -475,6 +475,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.19 Search field stays pinned right under the header while scrolling (offset follows the real header height; no text shows above it).
 0.8.18 Header: on screens up to 900px (phones in landscape, small tablets) the compact header with Review, search and menu is used instead of a second row of links.
 0.8.17 Search: the search term is highlighted in yellow (words, translations, matching table cells); new ā≠a button for an exact search where diacritics must match.
 0.8.16 pratyaya-: derivation from prati + √i added to the word.
@@ -3123,7 +3124,7 @@ function renderLearn(sub){
  requestAnimationFrame(()=>{if(pendingLine)revealPending();else if(el)el.scrollIntoView();else window.scrollTo(0,0)})}
 $('#ltabs').addEventListener('change',e=>{if(e.target.type=='checkbox'){S.settings.lflt=[...document.querySelectorAll('#lflt input:checked')].map(i=>i.value);save();applyLFilter();return}const v=e.target.value.toLowerCase();e.target.blur();if(location.hash.toLowerCase()=='#learn-'+v)document.getElementById('chap-'+v)?.scrollIntoView();else location.hash='#learn-'+v});
 function setTopH(){const h=document.querySelector('.top');if(h)document.documentElement.style.setProperty('--toph',h.offsetHeight+'px')}
-setTopH();window.addEventListener('resize',setTopH);
+setTopH();window.addEventListener('resize',setTopH);if(window.ResizeObserver){const _h=document.querySelector('.top');if(_h)new ResizeObserver(setTopH).observe(_h)}
 
 /* ================= REVIEW ================= */
 let sess=null;
@@ -3374,7 +3375,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.18';
+const VERSION='0.8.19';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
