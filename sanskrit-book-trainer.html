@@ -475,6 +475,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.16 pratyaya-: derivation from prati + √i added to the word.
 0.8.15 New root: śas “to cut down” (extra words, Verbs).
 0.8.14 Mnemonic pīyūṣe for the dual vowels ī, ū, e that never combine (pragṛhya), on the Chapter 16 card and the word.
 0.8.13 New word: pīyūṣa “nectar, drink of the gods” (extra words, Food).
@@ -1594,7 +1595,7 @@ VOC.push({ch:'Y',sa:'citta',st:1,g:'n.',en:'mind; thought',info:'→ ⟨√cit�
 {ch:'Y',sa:'śabda',st:1,g:'m.',en:'word; sound'},
 {ch:'Y',sa:'vastu',st:1,g:'n.',dk:'u',en:'thing, real object'},
 {ch:'Y',sa:'abhāva',st:1,g:'m.',en:'absence, non-existence',info:'⟨a-⟩ + ⟨bhāva-⟩ “being”'},
-{ch:'Y',sa:'pratyaya',st:1,g:'m.',en:'notion, cognition',info:'in grammar: “suffix”'},
+{ch:'Y',sa:'pratyaya',st:1,g:'m.',en:'notion, cognition; cause',info:'⟨prati⟩ “towards” + ⟨√i⟩ “to go” (II ⟨eti⟩): guṇa ⟨e⟩ + suffix ⟨-a⟩ → ⟨aya-⟩ “a going”; ⟨prati⟩ + ⟨aya⟩ → ⟨pratyaya-⟩ (i → y, yaṇ sandhi). Literally “a going towards”: what the mind goes to (notion, conviction) or what something goes back to (cause, Yogasūtra 1.19). In grammar: “suffix”. Verb ⟨pratyeti⟩ “goes towards; trusts, believes”'},
 {ch:'Y',sa:'viṣaya',st:1,g:'m.',en:'object (of the senses); sphere, topic'},
 {ch:'Y',sa:'abhyāsa',st:1,g:'m.',en:'practice, repetition'},
 {ch:'Y',sa:'vairāgya',st:1,g:'n.',en:'dispassion, freedom from desire',info:'abstract noun of ⟨virāga-⟩ “without passion”'},
@@ -3371,7 +3372,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.15';
+const VERSION='0.8.16';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
