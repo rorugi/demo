@@ -86,7 +86,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .pri{background:var(--red);border-color:var(--red);color:var(--onred)}
 .hero .pri{background:var(--yel);border-color:var(--yel);color:#1d1613}
 button:disabled{opacity:.45;cursor:default}
-.chip{padding:7px 12px;min-height:40px;font-size:14px;border-radius:20px}
+.chip{padding:7px 12px;min-height:40px;min-width:40px;font-size:14px;border-radius:20px;text-align:center;justify-content:center}
 .chip .cn{display:inline-block;min-width:18px;margin-left:5px;padding:0 5px;border-radius:9px;background:var(--yel);color:#1d1613;font-size:11px;font-weight:800;line-height:18px;text-align:center;vertical-align:1px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip.cdone{border-color:var(--ok);color:var(--ok);font-weight:700}.chip.cdone[aria-pressed=true]{background:var(--ok);color:var(--bg);border-color:var(--ok)}
@@ -134,7 +134,7 @@ h2>.mctl,h3>.mctl{margin-left:10px;vertical-align:middle;position:relative;top:-
 .cmt{background:color-mix(in srgb,var(--yel) 22%,var(--bg));border:1px solid color-mix(in srgb,var(--yel) 60%,var(--bg));border-radius:10px;padding:8px 10px;margin:6px 0 10px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:flex-start;color:var(--ink);font-weight:400}
 .cmt .cmtx{flex:1 1 240px;white-space:normal}
 .cmt textarea{flex:1 1 100%;min-height:70px}
-.cmt .cmact{display:flex;gap:6px}.cmt .chip{min-height:34px;padding:4px 10px;font-size:13px}
+.cmt .cmact{display:flex;gap:6px}.cmt .chip{min-height:34px;min-width:34px;padding:4px 10px;font-size:13px}
 .flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{background:color-mix(in srgb,var(--yel) 45%,transparent)}100%{background:transparent}}
 .cmitem{border-bottom:1px solid var(--line);padding:12px 0}
 .cmitem .ex{color:var(--mut);font-size:14px;border-left:3px solid var(--line);padding-left:10px;margin:4px 0 8px}
@@ -476,6 +476,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.25 Chapter chips are at least as wide as they are tall (round, not a vertical oval).
 0.8.24 Review chapter chips turn green when a started chapter has nothing due; “All” toggles between selecting all and none. Present-stem cards show the meaning of the root and the 3rd sg.
 0.8.23 Ch 4 card on easily confused verb endings: question names the tense and number, answer shows the full present table with the two dual forms marked. Special-character buttons are smaller and fit in two rows.
 0.8.22 Word popups: tapping the popup (or the word again) only closes it; the tap no longer reaches what lies underneath.
@@ -3384,7 +3385,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.24';
+const VERSION='0.8.25';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
