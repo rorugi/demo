@@ -233,7 +233,7 @@ ul.al{margin:6px 0 0;padding-left:22px}ul.al li{margin:3px 0}.ca p{margin:0 0 4p
 .nugd{margin-top:10px}
 @media(max-width:600px){.ovsum{grid-template-columns:repeat(2,minmax(0,1fr))}.nug{width:20px;height:20px}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
-.toast.on{opacity:1}
+.toast.on{opacity:1;pointer-events:auto}
 footer{border-top:1px solid var(--line);margin-top:40px}
 footer .wrap{padding:22px max(5vw,16px);font-size:14px;color:var(--mut)}
 textarea{width:100%;min-height:90px}
@@ -476,6 +476,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.26 After an update, a short notice at start shows the new and the previous version (tap to close).
 0.8.25 Chapter chips are at least as wide as they are tall (round, not a vertical oval).
 0.8.24 Review chapter chips turn green when a started chapter has nothing due; “All” toggles between selecting all and none. Present-stem cards show the meaning of the root and the 3rd sg.
 0.8.23 Ch 4 card on easily confused verb endings: question names the tense and number, answer shows the full present table with the two dual forms marked. Special-character buttons are smaller and fit in two rows.
@@ -2179,7 +2180,8 @@ function say(text,auto){const v=hiVoice();
  if(auto)return;
  if(ttsNS){ttsNS.speak(text,{language:'hi',rate:.8}).catch(()=>toast('Audio is not available here'));return}
  toast('No Hindi/Sanskrit voice on this device')}
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
+function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),ms||2200)}
+setTimeout(()=>{try{const t=$('#toast');t.onclick=()=>t.classList.remove('on');const K='sbt-lastver',o=localStorage.getItem(K);localStorage.setItem(K,VERSION);if(!o||o==VERSION)return;const x=o.split('.').map(Number),y=VERSION.split('.').map(Number);let c=0;for(let i=0;i<3&&!c;i++)c=(y[i]||0)-(x[i]||0);if(c>0)toast('Updated to version '+VERSION+' (was '+o+')',6000)}catch(e){}},600);
 const sayBtn=t=>`<button class="say" data-say="${esc(t)}" type="button" aria-label="Listen">▶ listen</button>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
 
@@ -3385,7 +3387,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.25';
+const VERSION='0.8.26';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
