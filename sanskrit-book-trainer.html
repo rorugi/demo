@@ -89,6 +89,7 @@ button:disabled{opacity:.45;cursor:default}
 .chip{padding:7px 12px;min-height:40px;font-size:14px;border-radius:20px}
 .chip .cn{display:inline-block;min-width:18px;margin-left:5px;padding:0 5px;border-radius:9px;background:var(--yel);color:#1d1613;font-size:11px;font-weight:800;line-height:18px;text-align:center;vertical-align:1px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.cdone{border-color:var(--ok);color:var(--ok);font-weight:700}.chip.cdone[aria-pressed=true]{background:var(--ok);color:var(--bg);border-color:var(--ok)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 input[type=text],select,textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 /* chapter rows */
@@ -475,6 +476,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.24 Review chapter chips turn green when a started chapter has nothing due; “All” toggles between selecting all and none. Present-stem cards show the meaning of the root and the 3rd sg.
 0.8.23 Ch 4 card on easily confused verb endings: question names the tense and number, answer shows the full present table with the two dual forms marked. Special-character buttons are smaller and fit in two rows.
 0.8.22 Word popups: tapping the popup (or the word again) only closes it; the tap no longer reaches what lies underneath.
 0.8.21 More animals in the extra words: chicken, goat, fox, jackal, pig, boar, monkey, mouse, donkey, camel, buffalo, bear, wolf, sheep, bull, peacock, parrot, frog, tortoise, bee; bird and dog with their other common words.
@@ -1994,7 +1996,8 @@ CONJ.forEach(([w,h])=>CARDS.push({id:'c:'+w,ch:'1',deck:'Conjuncts',kind:'type',
 for(let i=0;i<10;i++)CARDS.push({id:'d:'+i,ch:'1',deck:'Numerals',kind:'type',front:`<div class="glyph">${DIG[i]}</div>`,ans:[String(i)],back:()=>`<div class="a">${i}</div>`,q:'Which numeral? (used to number the exercises)'});
 CQ.forEach((c,i)=>CARDS.push({id:'q:'+c[0]+':'+i,ch:c[0],deck:'Concepts',kind:'self',front:`<div class="prompt">${mark(esc(c[1]))}</div>`,back:()=>`<div class="a ca" style="font-size:18px;font-weight:400">${ans(c[2])}</div>`,q:'Answer, then check'}));
 [0,1,2].forEach(p=>[0,1,2].forEach(n=>CARDS.push({id:'e:'+p+n,ch:'4',deck:'Endings',kind:'type',front:`<div class="prompt big">Present indicative active ending:<br><b>${PERS[p]} person ${NUMF[n]}</b></div>`,ans:[END[p][n]],back:()=>`<div class="a">-${END[p][n]}</div><div class="mut">bhar${p==0?'ā':'a'}${END[p][n]}</div>`,q:'Type the ending'})));
-VERBS.filter(v=>!v.x).forEach(v=>CARDS.push({id:'s:'+v.r,ch:'4',deck:'Present stems',kind:'type',front:`<div class="prompt big">Present stem of ${DT('√'+v.r)} (class ${v.c})?</div>`,ans:[v.st,v.st+'-'],back:()=>`<div class="a">${DT(v.st+'-')}</div><div class="mut">3rd sg ${esc(form(v,2,0))}</div>`,q:'Type the stem'}));
+function rootGl(r,ch){r=String(r).replace(/^√/,'');const L=VOC.filter(x=>x.root&&x.sa==r);const e=L.find(x=>x.ch==ch)||L[0];return e&&e.en?`<div class="small" style="margin-top:4px">${DT('√'+r)} ${esc(e.en)}</div>`:''}
+VERBS.filter(v=>!v.x).forEach(v=>CARDS.push({id:'s:'+v.r,ch:'4',deck:'Present stems',kind:'type',front:`<div class="prompt big">Present stem of ${DT('√'+v.r)} (class ${v.c})?</div>`,ans:[v.st,v.st+'-'],back:()=>`<div class="a">${DT(v.st+'-')}</div><div class="mut">3rd sg ${esc(form(v,2,0))}${v.en&&v.en[1]?` “he/she ${esc(v.en[1])}”`:''}</div>${rootGl(v.r,v.ch||'4')}`,q:'Type the stem'}));
 VOC.filter(v=>!v.pron).forEach(v=>{const key=(v.id||v.sa)+(v.root?'√':'')+(v.st?'-':'');
  const info=[v.root?'class '+v.cls+', ⟨'+v.f+'⟩':'',v.g||'',v.info||''].filter(Boolean).join(' · ');
  const shown=vshow(v);
@@ -2007,7 +2010,7 @@ VOC.filter(v=>!v.pron).forEach(v=>{const key=(v.id||v.sa)+(v.root?'√':'')+(v.s
 GR.forEach(([v,gr,pos,a],i)=>CARDS.push({id:'gr:'+i,ch:'7',deck:'Vowel grades',kind:'type',front:`<div class="prompt big"><b>${gr}</b> of <b>${v}</b>${pos?' '+pos:''}</div>`,ans:[a],back:()=>`<div class="a">${a}</div>`,q:'Type the grade'}));
 CAUS.forEach(([r,f,m])=>CARDS.push({id:'ca:'+r,ch:'7',deck:'Causatives',kind:'type',front:`<div class="prompt big">Causative (3rd sg) of ${DT('√'+r)}</div>`,ans:[f],back:()=>`<div class="a">${DT(f)}</div><div class="mut">“${esc(m)}”</div>`,q:'Type the form'}));
 ZG.forEach(([r,z,vr])=>CARDS.push({id:'zg:'+r,ch:'7',deck:'Roots cited in guṇa',kind:'type',front:`<div class="prompt big">${DT('√'+r)} (cited in guṇa)<br>zero grade?</div>`,ans:z.split(' / '),back:()=>`<div class="a">${esc(z)}</div><div class="mut">vṛddhi ${vr}</div>`,q:'Type the zero grade'}));
-VERBS7.forEach(v=>CARDS.push({id:'s:'+v.r,ch:v.ch,deck:'Present stems',kind:'type',front:`<div class="prompt big">Present stem of ${DT(rootShow(v.r))} (class ${esc(v.c)})?</div>`,ans:[v.st,v.st+'-'],back:()=>`<div class="a">${DT(v.st+'-')}</div><div class="mut">3rd sg ${esc(form(v,2,0))}</div>`,q:'Type the stem'}));
+VERBS7.forEach(v=>CARDS.push({id:'s:'+v.r,ch:v.ch,deck:'Present stems',kind:'type',front:`<div class="prompt big">Present stem of ${DT(rootShow(v.r))} (class ${esc(v.c)})?</div>`,ans:[v.st,v.st+'-'],back:()=>`<div class="a">${DT(v.st+'-')}</div><div class="mut">3rd sg ${esc(form(v,2,0))}${v.en&&v.en[1]?` “he/she ${esc(v.en[1])}”`:''}</div>${rootGl(v.r,v.ch||'4')}`,q:'Type the stem'}));
 FORMS8.forEach(([r,k,f,m])=>CARDS.push({id:'f8:'+r+k,ch:'8',deck:'Participles etc.',kind:'type',front:`<div class="prompt big"><b>${KIND[k]}</b> of ${DT('√'+r)}</div>`,ans:[f,f+'-'],back:()=>`<div class="a">${DT(f+(k=='ta'?'-':''))}</div><div class="mut">“${esc(m)}”</div>`,q:'Type the form'}));
 COMPS.forEach(([p,m,c,s])=>{CARDS.push({id:'cmp:'+p,ch:'9',deck:'Comparison',kind:'type',front:`<div class="prompt big">Comparative of ${DT(p+'-')} “${m}”</div>`,ans:[c,c+'-'],back:()=>`<div class="a">${DT(c+'-')}</div>`,q:'Type the stem'});CARDS.push({id:'sup:'+p,ch:'9',deck:'Comparison',kind:'type',front:`<div class="prompt big">Superlative of ${DT(p+'-')} “${m}”</div>`,ans:[s,s+'-'],back:()=>`<div class="a">${DT(s+'-')}</div>`,q:'Type the stem'})});
 CABS.forEach(([r,a])=>CARDS.push({id:'cab:'+r,ch:'10',deck:'Compound absolutives',kind:'type',front:`<div class="prompt big">Absolutive of ${DT(rootShow(r))}</div>`,ans:[a],back:()=>`<div class="a">${DT(a)}</div><div class="mut">-tya after a short vowel, else -ya</div>`,q:'Type the form'}));
@@ -3136,17 +3139,19 @@ function contBlock(chs){const fresh=CARDS.filter(c=>chs.includes(c.ch)&&!S.cards
  const lab=chs.length==CHIDS.length?'all chapters':(chs.length==1?'chapter ':'chapters ')+chs.join(', ');
  if(!fresh&&!learned)return `<div class="cont"><p class="mut">Nothing studied yet in ${lab}. Pick other chapters above.</p></div>`;
  return `<div class="cont"><p><b>Keep going with ${esc(lab)}</b> <span class="mut small">(pick chapters above)</span></p><div class="row">${fresh?`<button class="pri" data-more="new">Learn 10 more new cards</button>`:''}${learned?`<button data-more="practice">Practise learned cards (${Math.min(20,learned)})</button>`:''}</div><p class="small mut">New cards go into your normal schedule. Practice doesn’t move any card’s next review unless you get it wrong (“Again”).</p></div>`}
+function chDone(ids){return !dueList(ids).length&&CARDS.some(c=>ids.includes(c.ch)&&S.cards[c.id])}
 function renderReviewHome(keep){
- const chs=S.settings.chs&&S.settings.chs.length?S.settings.chs:CHIDS;
- $('#revch').innerHTML=`<span class="small mut">Chapters:</span>`+CHAPS.map(c=>{const d=dueList([c.id]).length;return `<button class="chip" aria-pressed="${chs.includes(c.id)}" data-rc="${c.id}"${d?` aria-label="Chapter ${c.id}, ${d} due" title="${d} due"`:''}>${c.id}${d?`<span class="cn">${d}</span>`:''}</button>`}).join('')+(()=>{const d=dueList(CHIDS).length;return `<button class="chip" data-rc="all">All${d?`<span class="cn">${d}</span>`:''}</button>`})();
+ const chs=Array.isArray(S.settings.chs)?S.settings.chs:CHIDS;
+ $('#revch').innerHTML=`<span class="small mut">Chapters:</span>`+CHAPS.map(c=>{const d=dueList([c.id]).length;const ok=!d&&chDone([c.id]);return `<button class="chip${ok?' cdone':''}" aria-pressed="${chs.includes(c.id)}" data-rc="${c.id}"${d?` aria-label="Chapter ${c.id}, ${d} due" title="${d} due"`:(ok?` aria-label="Chapter ${c.id}, all done" title="Nothing due"`:'')}>${c.id}${d?`<span class="cn">${d}</span>`:''}</button>`}).join('')+(()=>{const d=dueList(CHIDS).length;const all=chs.length==CHIDS.length,ok=!d&&chDone(CHIDS);return `<button class="chip${ok?' cdone':''}" data-rc="all" aria-pressed="${all}" title="${all?'Deselect all chapters':'Select all chapters'}">All${d?`<span class="cn">${d}</span>`:''}</button>`})();
  const due=dueList(chs).length,fresh=CARDS.filter(c=>chs.includes(c.ch)&&!S.cards[c.id]).length;const nl=Math.min(newLeft(),fresh);
  const oth=dueList(CHIDS).filter(c=>!chs.includes(c.ch));const othCh=CHIDS.filter(c=>oth.some(x=>x.ch==c));
  $('#revinfo').innerHTML=`${due} due · ${nl} new available today (${fresh} unseen in the selected chapters).`+(oth.length?` <b style="color:var(--red)">${oth.length} more due in chapter${othCh.length>1?'s':''} ${othCh.join(', ')}.</b>`:'');
  const othBtn=oth.length?`<div class="cont" style="border-top:0;margin-top:0;padding-top:0"><button class="pri" data-othdue="1">Review the ${oth.length} card${oth.length>1?'s':''} due in chapter${othCh.length>1?'s':''} ${othCh.join(', ')}</button></div>`:'';
+ if(!sess&&!keep&&!chs.length){$('#revstage').innerHTML=`<div class="card done"><p>No chapter selected.</p><p class="small mut">Tap one or more chapters above, or “All”.</p>${oth.length?othBtn:''}</div>`;return}
  if(!sess&&!keep)$('#revstage').innerHTML=`<div class="card done">${due+nl?`<div class="k">${due+nl}</div><p>cards in today’s session</p><button class="pri" id="go">Start</button>`:(oth.length?`<div class="k">${oth.length}</div><p>Nothing due in the selected chapter${chs.length>1?'s':''} — but ${oth.length} card${oth.length>1?'s are':' is'} due elsewhere.</p>${othBtn}`:`<div class="k">✓</div><p>Today’s session is done.</p>`)+contBlock(chs)}</div>`;
  const g=$('#go');if(g&&!keep)g.onclick=()=>startSess(chs,'')}
-$('#revstage').addEventListener('click',e=>{const o=e.target.closest('[data-othdue]');if(o){const ch=CHIDS.filter(c=>dueList([c]).length);S.settings.chs=CHIDS.filter(c=>(S.settings.chs||[]).includes(c)||ch.includes(c));save();sess=null;renderReviewHome();startSess(S.settings.chs,'');return}const b=e.target.closest('[data-more]');if(!b)return;const chs=S.settings.chs&&S.settings.chs.length?S.settings.chs:CHIDS;startSess(chs,b.dataset.more)});
-$('#revch').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;let chs=new Set(S.settings.chs||CHIDS);const id=b.dataset.rc;if(id=='all')chs=new Set(CHIDS);else{chs.has(id)?chs.delete(id):chs.add(id);if(!chs.size)chs.add(id)}S.settings.chs=CHIDS.filter(c=>chs.has(c));save();sess=null;renderReviewHome()});
+$('#revstage').addEventListener('click',e=>{const o=e.target.closest('[data-othdue]');if(o){const ch=CHIDS.filter(c=>dueList([c]).length);S.settings.chs=CHIDS.filter(c=>(S.settings.chs||[]).includes(c)||ch.includes(c));save();sess=null;renderReviewHome();startSess(S.settings.chs,'');return}const b=e.target.closest('[data-more]');if(!b)return;const chs=Array.isArray(S.settings.chs)?S.settings.chs:CHIDS;startSess(chs,b.dataset.more)});
+$('#revch').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;let chs=new Set(Array.isArray(S.settings.chs)?S.settings.chs:CHIDS);const id=b.dataset.rc;if(id=='all')chs=chs.size==CHIDS.length?new Set():new Set(CHIDS);else{chs.has(id)?chs.delete(id):chs.add(id)}S.settings.chs=CHIDS.filter(c=>chs.has(c));save();sess=null;renderReviewHome()});
 function startSess(chs,mode,ids){
  const now=Date.now();let q;
  if(mode=='nug'){const cs=ids.map(id=>CARD[id]);q=cs.filter(c=>!S.cards[c.id]||S.cards[c.id].due<=now);if(!q.length){q=shuffle(cs);mode='practice'}}
@@ -3379,7 +3384,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.23';
+const VERSION='0.8.24';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
