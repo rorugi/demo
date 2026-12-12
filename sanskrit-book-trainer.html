@@ -476,6 +476,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.37 Vocabulary search also finds words typed without diacritics (nari → nārī), like the main search.
 0.8.36 Tapping an open word popup only closes it; the page no longer moves (touch handled directly, scroll position kept). Popups no longer run past the right edge.
 0.8.35 Vocabulary chapter buttons work like in Review: all selected by default, tap to remove, “All” selects all or none.
 0.8.34 Reference → Vocabulary: chapter buttons (combine several chapters; All) and a PDF / print button for the selected words.
@@ -3342,7 +3343,7 @@ function renderRef(){
   b.innerHTML=`<div class="row"><input type="text" class="raw" id="vq" placeholder="Search Sanskrit or English" aria-label="Search vocabulary" style="flex:1 1 240px"></div><div class="chips vchips" id="vchips" role="group" aria-label="Chapters"></div><div class="row vbar"><span id="vcount" class="small mut" aria-live="polite"></span><button type="button" class="btn ghost" id="vpdf">⤓ PDF / print</button></div><div class="scroll"><table class="stack vocab"><thead><tr><th>Sanskrit</th><th>IAST</th><th>Meaning</th><th>Notes</th><th>Ch</th></tr></thead><tbody id="vt"></tbody></table></div>`;
   const lab=c=>/^\d/.test(c)?c:c,full=c=>/^\d/.test(c)?'Chapter '+c:(CHAPS.find(x=>x.id==c)||{t:c}).t;
   const notes=v=>[v.root?'class '+v.cls+', ⟨'+v.f+'⟩':'',v.g,v.info].filter(Boolean).join(' · ');
-  const list=()=>{const q=norm($('#vq').value);return VOC.filter(v=>sel.has(v.ch)&&(!q||norm(v.sa).includes(q)||v.en.toLowerCase().includes(q)))};
+  const list=()=>{const q=norm($('#vq').value),plain=q&&fold(q)===q;return VOC.filter(v=>sel.has(v.ch)&&(!q||norm(v.sa).includes(q)||(plain&&fold(v.sa).includes(q))||v.en.toLowerCase().includes(q)))};
   const chips=()=>{$('#vchips').innerHTML=VCH.map(c=>`<button type="button" class="chip" data-vc="${c}" aria-pressed="${sel.has(c)}" title="${esc(full(c))}">${esc(lab(c))}</button>`).join('')+`<button type="button" class="chip" data-vc="" aria-pressed="${isAll()}" title="${isAll()?'Deselect all chapters':'Select all chapters'}">All</button>`};
   const draw=()=>{const L=list();$('#vcount').textContent=`${L.length} word${L.length==1?'':'s'} · ${isAll()?'all chapters':sel.size>4?sel.size+' chapters':sel.size?[...sel].sort((a,b)=>VCH.indexOf(a)-VCH.indexOf(b)).map(full).join(', '):'no chapter selected'}`;$('#vpdf').disabled=!L.length;
    $('#vt').innerHTML=L.map(v=>`<tr><td><button class="say" data-say="${dev(v.sa)}"><span class="dv">${DV(vshow(v))}</span></button></td><td>${esc(vshow(v))}</td><td>${esc(v.en)}</td><td class="small">${mark(esc(notes(v)))}</td><td>${v.ch}</td></tr>`).join('')||`<tr><td colspan="5">${sel.size?'No match.':'No chapter selected. Tap one or more chapters, or “All”.'}</td></tr>`};
@@ -3420,7 +3421,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.36';
+const VERSION='0.8.37';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
