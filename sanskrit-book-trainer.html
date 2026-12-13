@@ -476,6 +476,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.44 Card “Consonant-stem endings”: endings that differ from the a-stems are shaded.
 0.8.43 Reference → Prefixes: all 21 prefixes as a picture (arrows around a reference point), one example each with root meaning, opposite pairs and grammar notes.
 0.8.42 Overview: vocabulary nuggets show a small text icon.
 0.8.41 Declension tables of consonant stems: the stem consonant is no longer coloured as ending (marut-aḥ); a stem consonant changed by sandhi is green (marud-bhiḥ, vāk).
@@ -1170,7 +1171,7 @@ CQ.push(
 ['14','What number does a dvandva take?','Dual if it names exactly two (⟨sūryacandrau⟩), plural if more (⟨putrapautrāḥ⟩). How many are meant must come from context.'],
 ['14','What are āmreḍita and avyayībhāva compounds?','\n- āmreḍita: a repeated inflected form, “X after X”: ⟨divedive⟩ day by day\n- avyayībhāva: indeclinable + Acc sg n., used as adverb: ⟨yathāgatam⟩ as they came'],
 ['14','How do you analyse a long compound?','Split it into two members, one of which is itself a compound: [[⟨rājya-sukha⟩]-⟨lobha⟩] greed for royal happiness. Context decides type and meaning.'],
-['15','Give the consonant-stem endings (m./f.).','# Consonant-stem endings (m./f.) | NOM – -au -aḥ | VOC – -au -aḥ | ACC -am -au -aḥ | INS -ā -bhyām -bhiḥ | DAT -e -bhyām -bhyaḥ | ABL -aḥ -bhyām -bhyaḥ | GEN -aḥ -oḥ -ām | LOC -i -oḥ -su\nNom/Voc sg have no ending.'],
+['15','Give the consonant-stem endings (m./f.).','# Consonant-stem endings (m./f.) | NOM *– -au *-aḥ | VOC *– -au *-aḥ | ACC -am -au *-aḥ | INS *-ā -bhyām *-bhiḥ | DAT *-e -bhyām -bhyaḥ | ABL *-aḥ -bhyām -bhyaḥ | GEN *-aḥ -oḥ *-ām | LOC *-i -oḥ -su\nNom/Voc sg have no ending. Shaded: different from the a-stems (⟨deva-⟩: ⟨devaḥ⟩, ⟨devena⟩, ⟨devāya⟩, ⟨devāt⟩, ⟨devasya⟩, ⟨deve⟩; pl ⟨devāḥ⟩, ⟨devān⟩, ⟨devaiḥ⟩, ⟨devānām⟩). The others look the same: ⟨devam⟩, ⟨devau⟩, ⟨devābhyām⟩, ⟨devayoḥ⟩, ⟨devebhyaḥ⟩, ⟨deveṣu⟩.'],
 ['15','Where do consonant-stem neuters differ?','Only in Nom/Voc/Acc: sg = bare stem, du -ī, pl nasal + consonant + -i.\n# Masculine ⟨marut-⟩ | NOM marut marutau marutaḥ | VOC marut marutau marutaḥ | ACC marutam marutau marutaḥ\n# Neuter ⟨jagat-⟩ | NOM jagat *jagatī *jaganti | VOC jagat *jagatī *jaganti | ACC *jagat *jagatī *jaganti'],
 ['15','Which cases can the ending -aḥ denote in consonant stems?','Abl sg, Gen sg, and Nom/Voc/Acc pl (m./f.) — besides the Nom sg m. of a-stems.'],
 ['15','What happens to a stem-final dental (marut, āpad)?','\n- before vowels: unchanged (⟨marutā⟩, ⟨āpadā⟩)\n- before voiced consonants: voiced (⟨marudbhiḥ⟩)\n- before voiceless and at the end: voiceless (⟨marutsu⟩, ⟨āpat⟩)'],
@@ -3428,7 +3429,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.43';
+const VERSION='0.8.44';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
