@@ -219,7 +219,7 @@ ul.al{margin:6px 0 0;padding-left:22px}ul.al li{margin:3px 0}.ca p{margin:0 0 4p
 .ovsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
 .ovsum div{background:var(--sur);border-radius:12px;padding:12px 14px}.ovsum .k{font-size:clamp(24px,4vw,36px);font-weight:800;line-height:1.1}.ovsum .l{font-size:13px;color:var(--mut)}
 .ovsum .bar{grid-column:1/-1;background:none;padding:0}
-.legend2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-bottom:10px}.legend2 span{display:flex;align-items:center;gap:6px}.legend2 .nug{width:14px;height:14px;cursor:default}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-bottom:10px}.legend2 span{display:flex;align-items:center;gap:6px}.legend2 .nug{width:14px;height:14px;cursor:default}.legend2 select{font:inherit;font-size:13px;padding:2px 6px;min-height:30px;border-radius:8px}
 .ovch{border-top:1px solid var(--line);padding:14px 0}
 .ovch h3{margin:0 0 8px;font-size:17px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.ovch h3 .mut{font-weight:400;font-size:14px}
 .ovch .here-lab{font-size:12px;font-weight:800;color:#1d1613;background:var(--yel);border-radius:10px;padding:1px 8px}
@@ -360,7 +360,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h1>Where you are</h1>
  <p class="mut">Every circle is one knowledge nugget: a letter, a rule, a paradigm row, a set of ten words. Green means learned; tap a circle to see it and study just that nugget.</p>
  <div class="ovsum" id="ovsum"></div>
- <div class="legend2"><span><i class="nug"></i> not started</span><span><i class="nug s-part"></i> in progress</span><span><i class="nug s-done"></i> learned</span><span><i class="nug voc"></i> vocabulary</span><span><i class="nug s-master"></i> mastered (stable 3+ weeks)</span><span><i class="nug here"></i> next up</span></div>
+ <div class="legend2"><span><i class="nug"></i> not started</span><span><i class="nug s-part"></i> in progress</span><span><i class="nug s-done"></i> learned</span><span><i class="nug voc"></i> vocabulary</span><span><i class="nug s-master"></i> mastered: stable for at least <label class="mastw"><select id="mastw" aria-label="Weeks of stable memory that count as mastered"><option value="1">1 week</option><option value="2">2 weeks</option><option value="3">3 weeks</option><option value="4">4 weeks</option><option value="6">6 weeks</option><option value="8">8 weeks</option><option value="12">12 weeks</option></select></label></span><span><i class="nug here"></i> next up</span></div>
  <div id="ovlist"></div>
 </div></section>
 
@@ -476,6 +476,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.49 Overview: choose how many weeks of stable memory count as “mastered” (1–12 weeks, default 2; before it was fixed at 3 weeks). Also used for the chapter meters.
 0.8.48 Search: a direct link card to the reference page for prefix/upasarga/preverb, sandhi, ruki, pronouns …; Prefixes page: box on the names (preverb, upasarga, Pāṇini’s 22); example table sortable by Prefix or Root (Sanskrit order, default: root).
 0.8.47 Prefix diagram: ud- and pra- now have normal arrows like all others (the double arrows had no meaning of their own).
 0.8.46 Sandhi page: Buddha sandhi as its own section (chip at the top, table dh/bh/h + t, 11 examples, comparison with regular sandhi, exception √dhā); glossary term “Buddha sandhi” in the search.
@@ -2163,7 +2164,7 @@ async function initSync(){
 
 const dayKey=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const todayLog=()=>S.log[dayKey()]||(S.log[dayKey()]={r:0,n:0,ok:0,d:0});
-const mastery=id=>{const c=S.cards[id];return c&&c.st=='review'?Math.min(1,(c.S||0)/21):0};
+const MASTD=()=>7*(+((S.settings||{}).mastW)||2);const mastery=id=>{const c=S.cards[id];return c&&c.st=='review'?Math.min(1,(c.S||0)/MASTD()):0};
 function chMastery(ch){const cs=CARDS.filter(c=>c.ch==ch);return cs.reduce((s,c)=>s+mastery(c.id),0)/cs.length}
 function chSeen(ch){const cs=CARDS.filter(c=>c.ch==ch);return [cs.filter(c=>S.cards[c.id]).length,cs.length]}
 function dueList(chs){const now=Date.now();return CARDS.filter(c=>chs.includes(c.ch)&&S.cards[c.id]&&S.cards[c.id].due<=now)}
@@ -3434,7 +3435,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.48';
+const VERSION='0.8.49';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
@@ -3507,9 +3508,10 @@ const NUGS=[];
   const vs=VOC.filter(v=>v.ch==ch&&!v.pron);for(let i=0;i<vs.length;i+=10){const part=vs.slice(i,i+10);add(ch,`Vocabulary ${i+1}–${i+part.length}: ${part.map(v=>vshow(v)).join(', ')}`,part.flatMap(v=>['vs:'+vkey(v),'ve:'+vkey(v)]))}}}
 function nugState(n){const cs=n.ids.map(id=>S.cards[id]);const seen=cs.filter(Boolean);if(!seen.length)return 'todo';
  if(seen.length<cs.length||seen.some(c=>c.st!='review'))return 'part';
- return seen.every(c=>(c.S||0)>=21)?'master':'done'}
+ return seen.every(c=>(c.S||0)>=MASTD())?'master':'done'}
 let ovSel=null,pendingStart=null;
 function renderOverview(){
+ {const m=$('#mastw');if(m){m.value=String(+((S.settings||{}).mastW)||2);if(!m.dataset.on){m.dataset.on=1;m.onchange=()=>{S.settings.mastW=+m.value;save();renderOverview()}}}}
  const st=NUGS.map(nugState);const tot=NUGS.length;const done=st.filter(x=>x=='done'||x=='master').length,mast=st.filter(x=>x=='master').length,part=st.filter(x=>x=='part').length;
  const hereIdx=st.findIndex(x=>x=='todo'||x=='part');
  $('#ovsum').innerHTML=`<div><div class="k">${done}<span class="mut" style="font-size:.5em"> / ${tot}</span></div><div class="l">nuggets learned</div></div><div><div class="k">${part}</div><div class="l">in progress</div></div><div><div class="k">${mast}</div><div class="l">mastered</div></div><div><div class="k">${hereIdx<0?'—':'Ch '+NUGS[hereIdx].ch}</div><div class="l">${hereIdx<0?'all learned':'you are here'}</div></div><div class="bar"><div class="meter" title="${Math.round(done/tot*100)}% learned"><i style="width:${(done/tot*100).toFixed(1)}%"></i></div></div>`;
