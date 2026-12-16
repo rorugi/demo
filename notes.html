@@ -6,6 +6,259 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script id="rrdiag">
+/* Diagnostics: runs on its own, before the app and without it, in plain old JavaScript, so it still works where the app
+   does not. It keeps errors and slow moments, shows a small bar when an error happens, and builds a report that can be
+   copied: open the app with ?diag at the end of its address, or Settings → Support → Diagnostics. */
+(function () {
+  var L = window.__rrLog = { err: [], longN: 0, longMs: 0, longTop: [], slow: [] };
+  function hhmmss() { try { return new Date().toISOString().slice(11, 19); } catch (e) { return ''; } }
+  function keep(kind, msg, line, col) {
+    var s = kind + ': ' + msg + (line ? ' (line ' + line + (col ? ':' + col : '') + ')' : '');
+    if (L.err.length < 40) L.err.push(hhmmss() + ' ' + s);
+    try {
+      var a = JSON.parse(localStorage.getItem('notizblock.errlog') || '[]');
+      a.push(new Date().toISOString().slice(0, 19) + ' ' + s);
+      localStorage.setItem('notizblock.errlog', JSON.stringify(a.slice(-20)));
+    } catch (e) {}
+    return s;
+  }
+  var barShown = false;
+  function bar(s) {                                 // once per start: a bar at the top; a tap opens the report
+    if (barShown || !document.body) return;
+    barShown = true;
+    var b = document.createElement('div');
+    b.setAttribute('style', 'position:fixed;left:8px;right:8px;top:8px;z-index:2147483646;background:#b3261e;color:#fff;font:14px/1.35 system-ui,sans-serif;padding:10px 44px 10px 12px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.3);cursor:pointer');
+    b.textContent = 'RRnotes ran into an error: ' + s.slice(0, 160) + ' · Tap for the report.';
+    var x = document.createElement('span');
+    x.setAttribute('style', 'position:absolute;right:6px;top:2px;font-size:24px;padding:4px 10px');
+    x.textContent = '×';
+    x.addEventListener('click', function (e) { e.stopPropagation(); b.parentNode && b.parentNode.removeChild(b); });
+    b.appendChild(x);
+    b.addEventListener('click', function () { b.parentNode && b.parentNode.removeChild(b); window.__rrDiag(); });
+    document.body.appendChild(b);
+  }
+  window.addEventListener('error', function (e) {
+    if (!e || !e.message) return;                   // (a picture that did not load is not an error of the app)
+    var s = keep('error', e.message, e.lineno, e.colno);
+    if (document.body) bar(s); else document.addEventListener('DOMContentLoaded', function () { bar(s); });
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e && e.reason, st = r && r.stack ? String(r.stack).split('\n').slice(0, 2).join(' | ') : '';
+    keep('promise', (r && (r.message || r.name)) || String(r), 0, 0);
+    if (st && L.err.length) L.err[L.err.length - 1] += ' [' + st.slice(0, 200) + ']';
+  });
+  // moments in which the app could not react: long tasks, and taps or key presses that were answered late
+  try {
+    new PerformanceObserver(function (list) {
+      list.getEntries().forEach(function (en) {
+        L.longN++; L.longMs += en.duration;
+        L.longTop.push([Math.round(en.duration), Math.round(en.startTime / 100) / 10]);
+        L.longTop.sort(function (a, b) { return b[0] - a[0]; }); L.longTop.length = Math.min(L.longTop.length, 8);
+      });
+    }).observe({ type: 'longtask', buffered: true });
+  } catch (e) {}
+  try {
+    new PerformanceObserver(function (list) {
+      list.getEntries().forEach(function (en) {
+        L.slow.push([Math.round(en.duration), en.name, Math.round(en.processingStart - en.startTime), Math.round(en.startTime / 100) / 10]);
+        L.slow.sort(function (a, b) { return b[0] - a[0]; }); L.slow.length = Math.min(L.slow.length, 12);
+      });
+    }).observe({ type: 'event', durationThreshold: 150, buffered: true });
+  } catch (e) {}
+
+  // what was slow is also kept for the next start: the report can then be made after the app got stuck and was reloaded
+  var prev = null, lastKept = '';
+  try { prev = JSON.parse(localStorage.getItem('notizblock.slowlog') || 'null'); } catch (e) {}
+  setInterval(function () {
+    var sig = L.longN + '|' + L.slow.length + '|' + (L.slow[0] ? L.slow[0][0] : 0) + '|' + L.err.length;
+    if (sig === lastKept || (!L.longN && !L.slow.length)) return;
+    lastKept = sig;
+    try { localStorage.setItem('notizblock.slowlog', JSON.stringify({ at: new Date().toISOString().slice(0, 19), ran: Math.round(performance.now() / 1000), longN: L.longN, longMs: Math.round(L.longMs), longTop: L.longTop, slow: L.slow })); } catch (e) {}
+  }, 5000);
+  function sup(prop, val) { try { return !!(window.CSS && CSS.supports && CSS.supports(prop, val)); } catch (e) { return false; } }
+  function yn(v) { return v ? 'yes' : 'NO'; }
+  function mb(n) { return n == null ? '?' : (Math.round(n / 104857.6) / 10) + ' MB'; }
+  function withTimeout(start, ms) {                 // a test that may never answer
+    return new Promise(function (res) {
+      var done = false, t = setTimeout(function () { if (!done) { done = true; res({ timeout: true }); } }, ms);
+      start(function (v) { if (!done) { done = true; clearTimeout(t); res({ value: v }); } }, function (er) { if (!done) { done = true; clearTimeout(t); res({ error: (er && (er.message || er.name)) || String(er) }); } });
+    });
+  }
+  function testIdb() {                              // the app's storage: open, count, write, read, delete (with times)
+    var t0 = performance.now(), out = {};
+    return withTimeout(function (ok, bad) {
+      try {
+        var r = indexedDB.open('notizblock', 1);
+        r.onupgradeneeded = function () { if (!r.result.objectStoreNames.contains('kv')) r.result.createObjectStore('kv'); };
+        r.onsuccess = function () { ok(r.result); }; r.onerror = function () { bad(r.error); }; r.onblocked = function () { bad(new Error('blocked')); };
+      } catch (e) { bad(e); }
+    }, 6000).then(function (o) {
+      if (!o.value) return 'open: ' + (o.timeout ? 'NO ANSWER after 6 s' : 'ERROR ' + o.error);
+      var db = o.value; out.open = Math.round(performance.now() - t0);
+      var t1 = performance.now();
+      return withTimeout(function (ok, bad) {
+        try { var q = db.transaction('kv').objectStore('kv').getAllKeys(); q.onsuccess = function () { ok(q.result); }; q.onerror = function () { bad(q.error); }; } catch (e) { bad(e); }
+      }, 6000).then(function (k) {
+        out.keys = k.value ? k.value.length : (k.timeout ? 'NO ANSWER' : 'ERROR ' + k.error);
+        if (k.value) {
+          var c = {}; k.value.forEach(function (x) { var p = String(x).split(':')[0]; c[p] = (c[p] || 0) + 1; });
+          out.kinds = Object.keys(c).map(function (p) { return p + ' ' + c[p]; }).join(', ');
+        }
+        out.list = Math.round(performance.now() - t1);
+        var t2 = performance.now(), big = new Array(200001).join('x');
+        return withTimeout(function (ok, bad) {
+          try {
+            var tx = db.transaction('kv', 'readwrite'), st = tx.objectStore('kv');
+            st.put({ s: big }, 'diagtest'); st.get('diagtest'); st.delete('diagtest');
+            tx.oncomplete = function () { ok(true); }; tx.onerror = tx.onabort = function () { bad(tx.error); };
+          } catch (e) { bad(e); }
+        }, 8000).then(function (w) {
+          out.write = w.value ? Math.round(performance.now() - t2) + ' ms' : (w.timeout ? 'NO ANSWER after 8 s' : 'ERROR ' + w.error);
+          try { db.close(); } catch (e) {}
+          return 'open ' + out.open + ' ms · ' + out.keys + ' entries listed in ' + out.list + ' ms' + (out.kinds ? ' (' + out.kinds + ')' : '') + ' · write+read 200 KB: ' + out.write;
+        });
+      });
+    });
+  }
+  function testFrames() {                           // how evenly the screen is redrawn for two seconds
+    return new Promise(function (res) {
+      var ts = [], t0 = performance.now(), last = t0;
+      function f(now) {
+        ts.push(now - last); last = now;
+        if (now - t0 < 2000) requestAnimationFrame(f);
+        else { ts.shift(); ts.sort(function (a, b) { return a - b; }); res(ts.length ? ts.length + ' frames in 2 s · typical ' + Math.round(ts[ts.length >> 1]) + ' ms · worst ' + Math.round(ts[ts.length - 1]) + ' ms' : 'no frames'); }
+      }
+      requestAnimationFrame(f);
+      setTimeout(function () { if (ts.length < 2) res('NO FRAMES in 4 s'); }, 4000);
+    });
+  }
+  function testTimer() {                            // how late a timer fires (a busy app answers late)
+    return new Promise(function (res) {
+      var n = 0, worst = 0, sum = 0;
+      (function go() { var t = performance.now(); setTimeout(function () { var d = performance.now() - t - 20; worst = Math.max(worst, d); sum += d; if (++n < 25) go(); else res('typical ' + Math.round(sum / n) + ' ms late · worst ' + Math.round(worst) + ' ms'); }, 20); })();
+    });
+  }
+
+  window.__rrDiag = function () {
+    if (document.getElementById('rrDiagBox')) return;
+    var box = document.createElement('div'); box.id = 'rrDiagBox';
+    box.setAttribute('style', 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483647;background:#fff;color:#111;font:14px/1.4 system-ui,sans-serif;padding:12px;overflow:auto;-webkit-user-select:text;user-select:text;touch-action:auto');
+    box.innerHTML = '<div style="max-width:760px;margin:0 auto">' +
+      '<h2 style="margin:0 0 4px;font-size:19px">RRnotes diagnostics</h2>' +
+      '<p style="margin:0 0 8px;color:#444">1. Wait until the tests are done. 2. Tap and draw in the grey box with finger and pen. 3. Tap “Copy report” and paste it into a message.</p>' +
+      '<div id="rrDiagPad" style="height:120px;border:2px dashed #888;border-radius:10px;background:#eee;display:flex;align-items:center;justify-content:center;color:#555;touch-action:none;margin-bottom:8px">Tap and draw here: finger, then pen</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">' +
+      '<button type="button" id="rrDiagCopy" style="font:600 15px system-ui;padding:10px 16px;border-radius:8px;border:0;background:#1f2a44;color:#fff">Copy report</button>' +
+      '<button type="button" id="rrDiagShare" style="font:15px system-ui;padding:10px 16px;border-radius:8px;border:1px solid #888;background:#fff;color:#111">Share…</button>' +
+      '<button type="button" id="rrDiagFresh" style="font:15px system-ui;padding:10px 16px;border-radius:8px;border:1px solid #888;background:#fff;color:#111">Reload the app fresh</button>' +
+      '<button type="button" id="rrDiagClose" style="font:15px system-ui;padding:10px 16px;border-radius:8px;border:1px solid #888;background:#fff;color:#111">Close</button>' +
+      '<span id="rrDiagMsg" style="align-self:center;color:#0a6b2d"></span></div>' +
+      '<textarea id="rrDiagOut" readonly style="width:100%;height:55vh;box-sizing:border-box;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;border:1px solid #bbb;border-radius:8px;padding:8px;white-space:pre;color:#111;background:#fafafa"></textarea></div>';
+    document.body.appendChild(box);
+    var $ = function (id) { return document.getElementById(id); }, out = $('rrDiagOut');
+    var R = { tests: {}, pad: [], padN: {} };
+    function line(k, v) { return (k + ':                      ').slice(0, 22) + v; }
+    function render() {
+      var a = [], n = navigator, st = [];
+      a.push('RRnotes diagnostics · ' + new Date().toISOString().slice(0, 19).replace('T', ' ') + ' UTC');
+      a.push(line('build', (window.__rrBuild || 'UNKNOWN: the app script did not start') + ' · started completely: ' + yn(window.__rrReady)));
+      a.push(line('browser', n.userAgent));
+      a.push(line('address', location.origin + location.pathname + ' · installed app: ' + yn(window.matchMedia && matchMedia('(display-mode: standalone)').matches)));
+      a.push(line('screen', screen.width + '×' + screen.height + ' @' + window.devicePixelRatio + ' · window ' + window.innerWidth + '×' + window.innerHeight));
+      a.push(line('device', 'memory ' + (n.deviceMemory || '?') + ' GB · cores ' + (n.hardwareConcurrency || '?') + ' · touch points ' + (n.maxTouchPoints || 0) + ' · online ' + yn(n.onLine)));
+      a.push(line('features', 'color-mix ' + yn(sup('color', 'color-mix(in srgb, red, blue)')) + ' · dvh ' + yn(sup('height', '1dvh')) + ' · pointer events ' + yn(window.PointerEvent) +
+        ' · coalesced ' + yn(window.PointerEvent && PointerEvent.prototype.getCoalescedEvents) + ' · gzip ' + yn(window.CompressionStream) + ' · save picker ' + yn(window.showSaveFilePicker) +
+        ' · storage ' + yn(window.indexedDB) + ' · offline worker ' + yn(n.serviceWorker)));
+      ['storage', 'app storage', 'settings', 'offline copy', 'frames', 'timers'].forEach(function (k) { a.push(line(k, R.tests[k] || 'testing…')); });
+      a.push('');
+      a.push('ERRORS (this start): ' + (L.err.length ? '' : 'none'));
+      L.err.forEach(function (e) { a.push('  ' + e); });
+      try { st = JSON.parse(localStorage.getItem('notizblock.errlog') || '[]'); } catch (e) {}
+      a.push('ERRORS (earlier, kept): ' + (st.length ? '' : 'none'));
+      st.slice(-12).forEach(function (e) { a.push('  ' + e); });
+      a.push('');
+      a.push('APP DID NOT REACT (long tasks): ' + L.longN + ' times, ' + Math.round(L.longMs) + ' ms in all, since the start ' + Math.round(performance.now() / 1000) + ' s ago');
+      if (L.longTop.length) a.push('  longest: ' + L.longTop.map(function (x) { return x[0] + ' ms at ' + x[1] + ' s'; }).join(', '));
+      a.push('SLOW ANSWERS TO INPUT (150 ms and more): ' + (L.slow.length ? '' : 'none'));
+      L.slow.forEach(function (x) { a.push('  ' + x[1] + ': ' + x[0] + ' ms (waited ' + x[2] + ' ms before the app got it) at ' + x[3] + ' s'); });
+      if (prev) {
+        a.push('');
+        a.push('THE START BEFORE (' + prev.at + ' UTC, ran ' + prev.ran + ' s): did not react ' + prev.longN + ' times, ' + prev.longMs + ' ms in all');
+        if (prev.longTop && prev.longTop.length) a.push('  longest: ' + prev.longTop.map(function (x) { return x[0] + ' ms at ' + x[1] + ' s'; }).join(', '));
+        (prev.slow || []).forEach(function (x) { a.push('  ' + x[1] + ': ' + x[0] + ' ms (waited ' + x[2] + ' ms) at ' + x[3] + ' s'); });
+      }
+      a.push('');
+      a.push('INPUT TEST (grey box): ' + (R.pad.length ? Object.keys(R.padN).map(function (k) { return k + ' ' + R.padN[k]; }).join(', ') : 'nothing yet'));
+      R.pad.slice(-14).forEach(function (p) { a.push('  ' + p); });
+      out.value = a.join('\n');
+    }
+    render();
+    // tests
+    try {
+      if (navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(function (e) {
+        var p = navigator.storage.persisted ? navigator.storage.persisted() : Promise.resolve(null);
+        return p.then(function (ps) { R.tests.storage = 'used ' + mb(e.usage) + ' of ' + mb(e.quota) + ' allowed · kept for good: ' + (ps == null ? '?' : yn(ps)); render(); });
+      }, function (er) { R.tests.storage = 'ERROR ' + er; render(); });
+      else R.tests.storage = 'not reported';
+    } catch (e) { R.tests.storage = 'ERROR ' + e; }
+    try {
+      var bytes = 0, keys = 0, nbs = '?';
+      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf('notizblock.') === 0) { keys++; bytes += k.length + (localStorage.getItem(k) || '').length; } }
+      try { var ix = JSON.parse(localStorage.getItem('notizblock.notebooks') || 'null'); if (ix && ix.loaded) nbs = ix.loaded.length; } catch (e) {}
+      R.tests.settings = keys + ' entries, ' + Math.round(bytes / 1024) + ' KB · notebooks open: ' + nbs;
+    } catch (e) { R.tests.settings = 'ERROR ' + e; }
+    try {
+      var sw = navigator.serviceWorker;
+      if (!sw) R.tests['offline copy'] = 'no offline worker in this browser';
+      else {
+        var c = sw.controller;
+        (window.caches ? caches.keys() : Promise.resolve([])).then(function (ks) { R.tests['offline copy'] = (c ? 'worker ' + c.state : 'no worker in charge') + ' · caches: ' + (ks.join(', ') || 'none'); render(); },
+          function (er) { R.tests['offline copy'] = 'ERROR ' + er; render(); });
+      }
+    } catch (e) { R.tests['offline copy'] = 'ERROR ' + e; }
+    testIdb().then(function (s) { R.tests['app storage'] = s; render(); return testFrames(); })
+      .then(function (s) { R.tests.frames = s; render(); return testTimer(); })
+      .then(function (s) { R.tests.timers = s; render(); $('rrDiagMsg').textContent = 'Tests done.'; });
+    // input test: what the device reports, and how late it arrives
+    var pad = $('rrDiagPad'), lastUp = 0, moves = 0;
+    function ev(e) {
+      var late = Math.round(performance.now() - e.timeStamp), n = e.type + ' ' + (e.pointerType || '');
+      if (e.type === 'pointermove') { moves++; R.padN['moves'] = moves; if (moves % 15 !== 1) return; }
+      else R.padN[n] = (R.padN[n] || 0) + 1;
+      if (e.type === 'pointerup') lastUp = performance.now();
+      R.pad.push(e.type + ' ' + (e.pointerType || '-') + (e.pointerType ? ' size ' + Math.round(e.width) + '×' + Math.round(e.height) + ' pressure ' + (Math.round(e.pressure * 100) / 100) + ' buttons ' + e.buttons : '') +
+        ' · arrived ' + late + ' ms late' + (e.type === 'click' && lastUp ? ' · ' + Math.round(performance.now() - lastUp) + ' ms after lifting' : ''));
+      if (R.pad.length > 60) R.pad.shift();
+      render();
+    }
+    ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'click'].forEach(function (t) { pad.addEventListener(t, ev); });
+    function msg(s) { $('rrDiagMsg').textContent = s; }
+    $('rrDiagCopy').addEventListener('click', function () {
+      render();
+      var done = function () { msg('Copied. Paste it into a message.'); };
+      var manual = function () { out.focus(); out.select(); try { if (document.execCommand('copy')) return done(); } catch (e) {} msg('Could not copy: select the text below by hand.'); };
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.value).then(done, manual); else manual(); } catch (e) { manual(); }
+    });
+    $('rrDiagShare').addEventListener('click', function () {
+      render();
+      try { if (navigator.share) navigator.share({ title: 'RRnotes diagnostics', text: out.value }).catch(function () {}); else msg('Sharing is not available here: use Copy report.'); } catch (e) { msg('Sharing is not available here: use Copy report.'); }
+    });
+    $('rrDiagFresh').addEventListener('click', function () {   // drops the offline copy of the app (not the notebooks) and loads it again
+      msg('Reloading…');
+      var go = function () { location.replace(location.pathname + '?fresh=' + Date.now()); };
+      var jobs = [];
+      try { if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); })); } catch (e) {}
+      try { if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); })); } catch (e) {}
+      Promise.all(jobs).then(go, go); setTimeout(go, 4000);
+    });
+    $('rrDiagClose').addEventListener('click', function () { box.parentNode && box.parentNode.removeChild(box); });
+  };
+  if (/[?&#]diag\b/.test(location.search + location.hash)) {
+    if (document.body) window.__rrDiag(); else document.addEventListener('DOMContentLoaded', function () { window.__rrDiag(); });
+  }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#dcdcd5">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2125,7 +2378,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     <span>Hold time<span class="sub" id="holdTestSub"></span></span>
     <div class="btntest holdtest" id="holdTest"><span class="hint">Rest a finger here, then lift it or move it</span></div>
   </div>
-  <div class="row"><button type="button" id="supportCopy">Copy report</button><button type="button" class="primary" id="supportDone">Close</button></div>
+  <div class="row"><button type="button" id="supportDiag">Diagnostics…</button><button type="button" id="supportCopy">Copy report</button><button type="button" class="primary" id="supportDone">Close</button></div>
 </dialog>
 
 <dialog class="dlg" id="confirmDlg" aria-labelledby="confirmTitle">
@@ -2195,9 +2448,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 <script>
 (() => {
-  const VERSION = 'RRnotes_216';   // internal build (counts every release; the update check compares it); storage keys keep the name 'notizblock'
-  const APP_VERSION = '0.3.93';     // the version people see: x.y.z (z counts up with every release)
+  const VERSION = 'RRnotes_217';   // internal build (counts every release; the update check compares it); storage keys keep the name 'notizblock'
+  const APP_VERSION = '0.3.94';     // the version people see: x.y.z (z counts up with every release)
   const VERSION_LABEL = `RRnotes ${APP_VERSION}`;
+  window.__rrBuild = `${VERSION_LABEL} (build ${VERSION.replace(/^RRnotes_/, '')})`;   // for the diagnostics
 
   // ---- Paper (all drawing coordinates are millimetres) ----
   let W = 210, H = 297;              // page size in mm (Page setup)
@@ -7334,6 +7588,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     hp.addEventListener('contextmenu', e => e.preventDefault());
     $('supportBtn').addEventListener('click', () => { closePops(); holdSub(); $('supportDlg').showModal(); });
     $('supportDone').addEventListener('click', () => $('supportDlg').close());
+    $('supportDiag').addEventListener('click', () => { $('supportDlg').close(); window.__rrDiag && window.__rrDiag(); });   // speed, storage, errors, input (see the top of the file)
     $('supportCopy').addEventListener('click', async () => {
       const r = [`${VERSION_LABEL} (build ${VERSION.replace(/^RRnotes_/, '')})`, navigator.userAgent, `screen ${screen.width}×${screen.height} @${devicePixelRatio}`, `hold time ${holdTime} (${PEEK_HOLD} ms, quick swipe ${QUICK_MS} ms)`,
         `save picker: ${'showSaveFilePicker' in window ? 'yes' : 'no'} · open picker: ${'showOpenFilePicker' in window ? 'yes' : 'no'} · share files: ${canShareFiles ? 'yes' : 'no'}`, '', ...all].join('\n');
@@ -12202,6 +12457,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   applyPaper();
   layout();
   loadBackup();
+  window.__rrReady = true;                          // the whole script ran (diagnostics)
 })();
 </script>
 </body>
