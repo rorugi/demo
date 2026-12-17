@@ -476,6 +476,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.56 Reference → Vocabulary: “▶ Learn” at a chapter now starts a session with these words right away (unfinished ones stay queued for the next session); “▶ Practise” when all of them are already being learned.
 0.8.55 Learn buttons for vocabulary: in Reference → Vocabulary each chapter (and its reading words) has “+ Learn”, which puts its unseen words (both directions) first into your next session — beyond the daily new-card limit and even if the chapter is not selected; afterwards they are normal FSRS cards. On each chapter page, “▶ Learn these words now” starts a session with only these words until done.
 0.8.54 Vocabulary: the option “Words from the readings” is a compact checkbox; its explanation opens with the small info icon next to it.
 0.8.53 Vocabulary page and PDF: words from the readings under their own subheading in each chapter instead of an R mark at every word.
@@ -3183,14 +3184,11 @@ const vqk=v=>(v.id||v.sa)+(v.root?'√':'')+(v.st?'-':'');
 function lqCards(){if(!Array.isArray(S.lq))return [];S.lq=S.lq.filter(id=>!S.cards[id]);return S.lq.map(id=>CARD[id]).filter(Boolean)}
 function vwIds(ch,rd){return VOC.filter(v=>v.ch==ch&&!v.pron&&(rd?v.rd:!v.rd)).flatMap(v=>['vs:'+vqk(v),'ve:'+vqk(v)]).filter(id=>CARD[id])}
 function vqState(ch,rd){const ids=vwIds(ch,rd),un=ids.filter(id=>!S.cards[id]);if(!ids.length)return null;if(!un.length)return 'seen';const q=new Set(S.lq||[]);return un.every(id=>q.has(id))?'queued':'open'}
-function vqBtn(ch,rd){const st=vqState(ch,rd);if(!st)return '';const lab=st=='seen'?'✓ Learning':st=='queued'?'✓ Queued':'+ Learn';return `<button type="button" class="vqb${st!='open'?' vqdone':''}" data-vq="${ch}"${rd?' data-vqrd="1"':''} aria-pressed="${st!='open'}" title="${st=='seen'?'All these words are already in your learning':st=='queued'?'Queued for your next session':'Add these words to your next learning session'}">${lab}</button>`}
+function vqBtn(ch,rd){const st=vqState(ch,rd);if(!st)return '';const lab=st=='seen'?'▶ Practise':'▶ Learn';return `<button type="button" class="vqb${st=='seen'?' vqdone':''}" data-vq="${ch}"${rd?' data-vqrd="1"':''} title="${st=='seen'?'All these words are already in your learning — practise them now':'Start a session with these words now; unfinished ones come first in your next session'}">${lab}</button>`}
 function vqAdd(ids){const q=new Set(S.lq||[]);let n=0;ids.forEach(id=>{if(!S.cards[id]&&!q.has(id)){q.add(id);n++}});S.lq=[...q];save();return n}
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-vq]');
- if(b){const ch=b.dataset.vq,rd=!!b.dataset.vqrd,st=vqState(ch,rd);
-  if(st=='seen'){toast('All these words are already in your learning.');return}
-  if(st=='queued'){const ids=new Set(vwIds(ch,rd));S.lq=(S.lq||[]).filter(id=>!ids.has(id));save();toast('Removed from the next session.');b.outerHTML=vqBtn(ch,rd);updNav();return}
-  const n=vqAdd(vwIds(ch,rd));toast(`${n/2|0} word${n==2?'':'s'} added to your next session.`,2500);b.outerHTML=vqBtn(ch,rd);updNav();return}
+ if(b){const ch=b.dataset.vq,rd=!!b.dataset.vqrd,ids=vwIds(ch,rd);if(!ids.length)return;vqAdd(ids);pendingStart={ids};location.hash='review';return}
  const g=e.target.closest('[data-vnow]');
  if(g){const ch=g.dataset.vnow,rd=!!g.dataset.vnowrd,ids=vwIds(ch,rd);if(!ids.length)return;vqAdd(ids);pendingStart={ids};location.hash='review'}});
 function renderReviewHome(keep){
@@ -3475,7 +3473,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.55';
+const VERSION='0.8.56';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
