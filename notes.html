@@ -2448,8 +2448,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 <script>
 (() => {
-  const VERSION = 'RRnotes_217';   // internal build (counts every release; the update check compares it); storage keys keep the name 'notizblock'
-  const APP_VERSION = '0.3.94';     // the version people see: x.y.z (z counts up with every release)
+  const VERSION = 'RRnotes_218';   // internal build (counts every release; the update check compares it); storage keys keep the name 'notizblock'
+  const APP_VERSION = '0.3.95';     // the version people see: x.y.z (z counts up with every release)
   const VERSION_LABEL = `RRnotes ${APP_VERSION}`;
   window.__rrBuild = `${VERSION_LABEL} (build ${VERSION.replace(/^RRnotes_/, '')})`;   // for the diagnostics
 
@@ -2990,7 +2990,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     if (forFile && s.k) extra += ` data-k="dark" data-c="${s.c}"`;
     if (isVar(s)) {                    // pens with a changing width: the filled outline; files also keep the centre line and widths
       const file = forFile ? ` data-t="${s.t}" data-cd="${s.d}" data-w="${s.w}" data-v="${s.v.join(' ')}"` : '';
-      return `<path d="${fountainD(s)}" fill="${col}" stroke="none"${s.o < 1 ? ` fill-opacity="${s.o}"` : ''}${extra}${file}/>`;
+      let fd = '';
+      try { fd = fountainD(s); } catch (_) {}      // one stroke must never stop the page from being drawn
+      if (fd) return `<path d="${fd}" fill="${col}" stroke="none"${s.o < 1 ? ` fill-opacity="${s.o}"` : ''}${extra}${file}/>`;
+      return `<path d="${s.d}" stroke="${col}" stroke-width="${s.w}"${s.o < 1 ? ` stroke-opacity="${s.o}"` : ''}${extra}${file}/>`;   // (its outline failed: the plain line)
     }
     if (forFile && s.t === 'p') extra += ' data-t="p"';
     return `<path d="${s.d}" stroke="${col}" stroke-width="${s.w}"${s.o < 1 ? ` stroke-opacity="${s.o}"` : ''}${extra}/>`;
@@ -3088,7 +3091,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       L.push([smp[i][0] - dy * r, smp[i][1] + dx * r]); R.push([smp[i][0] + dy * r, smp[i][1] - dx * r]);
     }
     // in a tight turn the inner edge folds back over itself; that little loop would show as a hole: cut it out
-    L = uncover(unfold(L, tan), L, smp, tan, 1); R = uncover(unfold(R, tan), R, smp, tan, -1);
+    const L0 = L, R0 = R;
+    try { L = uncover(unfold(L, tan), L, smp, tan, 1); R = uncover(unfold(R, tan), R, smp, tan, -1); } catch (_) { L = L0; R = R0; }
+    // a tiny curl (the dot on an i, a small loop): every point of a side can lie inside the ink, nothing is left of that
+    // side. Then it stays as it was: an empty side would leave the round ends without a point to start from.
+    if (!L.length) L = L0;
+    if (!R.length) R = R0.slice();
     const cap = (c, from, r, dir) => {        // a round end: half a circle around the end point
       const out = [], a0 = Math.atan2(from[1] - c[1], from[0] - c[0]);
       for (let k = 1; k < 12; k++) { const a = a0 + dir * Math.PI * k / 12; out.push([c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r]); }
