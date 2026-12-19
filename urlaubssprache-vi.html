@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vietnamesisch für den Urlaub</title>
+<meta name="description" content="Begleit-App zum Buch: alle Ausdrücke von Stufe 1 und 2 zum Anhören, mit Abfrage, Rollenspiel und Preisübung.">
+<meta name="theme-color" content="#0f5e57">
+<link rel="manifest" href="urlaubssprache-vi.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="urlaubssprache-vi-icon-32.png">
+<link rel="apple-touch-icon" href="urlaubssprache-vi-icon-180.png">
+<style>
+:root{
+  --bg:#f4f2ec; --fg:#1d2422; --muted:#5f6864; --line:#dcd8cd; --panel:#fffdf8;
+  --accent:#0f5e57; --accent-fg:#fff; --hi:#fde9b8; --ok:#2f7d4f; --bad:#b23a2e;
+  --f-ui:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#121615; --fg:#e4e9e6; --muted:#9aa5a0; --line:#2b3331; --panel:#1a201f;
+  --accent:#3fb3a6; --accent-fg:#0b1312; --hi:#4a3d17; --ok:#6cc08d; --bad:#f08a7e; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-ui)}
+button,input,select{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 0 0}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 0 6px}
+.bar h1{font-size:18px;margin:0;font-weight:650;flex:1;line-height:1.2}
+.bar h1 small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.jump{display:flex;gap:6px}
+.jump input{width:78px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-transform:uppercase}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--fg);border:1px solid var(--line);background:var(--panel);font-size:14.5px}
+nav.tabs a[aria-current="page"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+main{padding:14px 0 90px}
+section[hidden]{display:none}
+h2{font-size:21px;margin:22px 0 4px;line-height:1.25}
+h3{font-size:15px;margin:18px 0 8px;color:var(--muted);font-weight:600;text-transform:none}
+p{margin:6px 0 10px;max-width:62ch}
+.muted{color:var(--muted)}
+.banner{background:var(--hi);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.banner b{display:block;margin-bottom:2px}
+.list{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 10px 10px 8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.item.playing{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.item.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%{background:var(--hi)}100%{background:var(--panel)}}
+.num{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);text-align:center}
+.vi{font-size:20px;font-weight:600;line-height:1.3}
+.de{font-size:14.5px;color:var(--muted)}
+.um{font-size:14px;font-style:italic;color:var(--muted)}
+.btns{display:flex;gap:6px}
+.icon{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0}
+.icon svg{width:20px;height:20px}
+.icon.slow{font-size:12px;font-weight:650}
+.icon:active{transform:scale(.95)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.btn{padding:10px 16px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--panel);padding:8px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;text-align:center}
+.card .big{font-size:28px;font-weight:650;margin:8px 0}
+.card .q{font-size:20px}
+.scene{display:grid;gap:8px;margin-top:10px}
+.line{border-radius:14px;padding:10px 14px;max-width:88%;background:var(--panel);border:1px solid var(--line)}
+.line.du{justify-self:end;background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
+.line .who{font-size:12px;color:var(--muted)}
+.line.cur{outline:2px solid var(--accent)}
+.hide-text .line .t{filter:blur(6px)}
+.hide-text .line.du .t{filter:none;opacity:0}
+.hide-text .line.du::after{content:"Deine Zeile";color:var(--muted);font-size:14px}
+input.price{font-size:22px;width:9.5em;text-align:center;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+.res.ok{color:var(--ok);font-weight:600}.res.bad{color:var(--bad);font-weight:600}
+.chk{display:flex;flex-wrap:wrap;gap:6px}
+.chk label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--panel);font-size:14.5px}
+select{padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);max-width:100%}
+.help li{margin:6px 0}
+.foot{font-size:13px;color:var(--muted);margin-top:28px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <h1>Vietnamesisch für den Urlaub<small>Begleit-App zum Buch · Stufe 1 und 2</small></h1>
+      <form class="jump" id="jump" autocomplete="off">
+        <input id="jumpIn" inputmode="text" placeholder="Nr. A01" aria-label="Aufnahme-Nummer aus dem Buch, zum Beispiel A01">
+      </form>
+    </div>
+    <nav class="tabs" aria-label="Bereiche">
+      <a href="#stufe1">Stufe 1</a><a href="#stufe2">Stufe 2</a><a href="#szene">Szene</a><a href="#preise">Preise</a><a href="#abfrage">Abfrage</a><a href="#hilfe">Hilfe</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div id="voiceBanner" class="banner" hidden></div>
+  <div class="row">
+    <span class="muted">Tempo</span>
+    <span class="seg" role="group" aria-label="Tempo">
+      <button type="button" data-rate="normal" aria-pressed="true">Normal</button>
+      <button type="button" data-rate="slow" aria-pressed="false">Langsam</button>
+    </span>
+  </div>
+
+  <section id="v-stufe1"></section>
+  <section id="v-stufe2" hidden></section>
+
+  <section id="v-szene" hidden>
+    <div class="row" id="scenePick" role="group" aria-label="Szene wählen"></div>
+    <h2 id="sceneTitle"></h2>
+    <p class="muted" id="sceneIntro"></p>
+    <div class="row">
+      <button class="btn" id="sceneAll" type="button"></button>
+      <button class="btn ghost" id="sceneRole" type="button"></button>
+      <button class="btn" id="sceneNext" type="button" hidden>Weiter</button>
+      <label class="chk"><label><input type="checkbox" id="sceneHide"> Text abdecken</label></label>
+    </div>
+    <div class="scene" id="scene"></div>
+  </section>
+
+  <section id="v-preise" hidden>
+    <h2>Preise hören</h2>
+    <p class="muted">Buch: Stufe 2, Kapitel 5, Übung B35. Eine Stimme nennt zehn Preise in Marktsprache. Tipp den Preis in Dong ein, zum Beispiel 35000.</p>
+    <div class="card" id="priceCard">
+      <div class="muted" id="priceNo"></div>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="pricePlay" type="button">Anhören</button>
+        <button class="btn ghost" id="priceSlow" type="button">Langsam</button>
+      </div>
+      <form id="priceForm" class="row" style="justify-content:center" autocomplete="off">
+        <input class="price" id="priceIn" inputmode="numeric" placeholder="Dong" aria-label="Preis in Dong">
+        <button class="btn" type="submit">Prüfen</button>
+      </form>
+      <div class="res" id="priceRes" aria-live="polite"></div>
+      <div class="row" style="justify-content:center"><button class="btn ghost" id="priceNext" type="button">Nächster Preis</button></div>
+    </div>
+    <p class="muted" id="priceScore"></p>
+  </section>
+
+  <section id="v-abfrage" hidden>
+    <h2>Abfrage</h2>
+    <p class="muted">Du liest das Deutsche, sagst den Ausdruck laut und hörst dann die Lösung. Was nicht kam, markierst du; der nächste Durchgang nimmt nur die markierten.</p>
+    <h3>Welche Kapitel?</h3>
+    <div class="chk" id="qChapters"></div>
+    <div class="row">
+      <span class="seg" role="group" aria-label="Art der Abfrage">
+        <button type="button" data-qmode="cards" aria-pressed="true">Karten</button>
+        <button type="button" data-qmode="audio" aria-pressed="false">Zum Hören</button>
+      </span>
+      <label class="chk"><label><input type="checkbox" id="qMarkedOnly"> Nur markierte</label></label>
+    </div>
+    <div class="row"><button class="btn" id="qStart" type="button">Start</button><button class="btn ghost" id="qStop" type="button" hidden>Stopp</button></div>
+    <div class="card" id="qCard" hidden>
+      <div class="muted" id="qPos"></div>
+      <div class="q" id="qDe"></div>
+      <div id="qAns" hidden><div class="big" id="qVi"></div><div class="um" id="qUm"></div></div>
+      <div class="row" style="justify-content:center" id="qBtns">
+        <button class="btn" id="qShow" type="button">Lösung hören</button>
+        <button class="btn ghost" id="qBad" type="button" hidden>Kam nicht</button>
+        <button class="btn" id="qGood" type="button" hidden>Gewusst</button>
+      </div>
+    </div>
+    <p class="muted" id="qInfo"></p>
+  </section>
+
+  <section id="v-hilfe" hidden>
+    <h2>Hilfe</h2>
+    <div class="help">
+      <h3>Die Stimme</h3>
+      <p>Die App spricht mit der vietnamesischen Stimme deines Geräts. Es ist eine synthetische Stimme, keine Aufnahme eines Menschen. Sie trifft die Töne meistens gut, aber nicht immer.</p>
+      <ul>
+        <li><b>iPhone und iPad:</b> Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Vietnamesisch. Lade dort eine Stimme. Danach spricht sie auch ohne Netz.</li>
+        <li><b>Android:</b> Einstellungen → Sprachausgabe (Text-in-Sprache) → Einstellungen der Google-Sprachausgabe → Sprachdaten installieren → Vietnamesisch.</li>
+        <li><b>Computer:</b> Chrome und Edge bringen oft eine vietnamesische Stimme mit. Manche dieser Stimmen brauchen Netz.</li>
+      </ul>
+      <p><label for="voiceSel">Vietnamesische Stimme:</label><br><select id="voiceSel"></select></p>
+      <h3>Ohne Netz</h3>
+      <p>Öffne die App einmal mit Netz und lege sie auf den Startbildschirm (im Browser-Menü „Zum Home-Bildschirm“). Danach startet sie auch im Flugzeug. Ob die Stimme offline spricht, hängt vom Gerät ab; probier es vor dem Abflug im Flugmodus aus.</p>
+      <h3>Nummern</h3>
+      <p>Jede Nummer im Buch (A01, B23 …) findest du oben rechts im Feld „Nr.“. Die App springt hin und spielt den Ausdruck ab.</p>
+    </div>
+  </section>
+  <p class="foot">Begleit-App zu „Vietnamesisch für den Urlaub“ (Arbeitstitel). Fortschritt und Einstellungen bleiben nur auf diesem Gerät.</p>
+</main>
+
+<script>
+const D={"items": [{"id": "A01", "de": "Hallo. Guten Tag.", "vi": "Xin chào.", "um": "ssin tschau", "say": "Xin chào.", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 1: Höflich sein"}, {"id": "A02", "de": "Danke.", "vi": "Cảm ơn.", "um": "kam ön", "say": "Cảm ơn.", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 1: Höflich sein"}, {"id": "A03", "de": "Nein, danke.", "vi": "Không, cảm ơn.", "um": "chom, kam ön", "say": "Không, cảm ơn.", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 1: Höflich sein"}, {"id": "A04", "de": "Entschuldigung.", "vi": "Xin lỗi.", "um": "ssin loi", "say": "Xin lỗi.", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 1: Höflich sein"}, {"id": "A05", "de": "Auf Wiedersehen.", "vi": "Tạm biệt.", "um": "tam bi-et", "say": "Tạm biệt.", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 1: Höflich sein"}, {"id": "A06", "de": "Ja. (höflich, auch: verstanden)", "vi": "Dạ.", "um": "sa, im Süden ja", "say": "Dạ.", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 2: Ja, nein, verstanden"}, {"id": "A07", "de": "Nein. Nicht.", "vi": "Không.", "um": "chom", "say": "Không.", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 2: Ja, nein, verstanden"}, {"id": "A08", "de": "Ich verstehe nicht.", "vi": "Tôi không hiểu.", "um": "toi chom hi-eu", "say": "Tôi không hiểu.", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 2: Ja, nein, verstanden"}, {"id": "A09", "de": "Kein Problem. Macht nichts.", "vi": "Không sao.", "um": "chom ssau", "say": "Không sao.", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 2: Ja, nein, verstanden"}, {"id": "A10", "de": "Das hier.", "vi": "Cái này.", "um": "kai nai", "say": "Cái này.", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 2: Ja, nein, verstanden"}, {"id": "A11", "de": "Hallo! (eine jüngere Person rufen)", "vi": "Em ơi!", "um": "äm öi", "say": "Em ơi!", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 3: Bestellen"}, {"id": "A11", "de": "Hallo! (einen Mann rufen, älter als du)", "vi": "Anh ơi!", "um": "ain öi", "say": "Anh ơi!", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 3: Bestellen"}, {"id": "A11", "de": "Hallo! (eine Frau rufen, älter als du)", "vi": "Chị ơi!", "um": "tschi öi", "say": "Chị ơi!", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 3: Bestellen"}, {"id": "A12", "de": "Ich hätte gern das hier.", "vi": "Cho tôi cái này.", "um": "tscho toi kai nai", "say": "Cho tôi cái này.", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 3: Bestellen"}, {"id": "A13", "de": "Nicht scharf.", "vi": "Không cay.", "um": "chom kai", "say": "Không cay.", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 3: Bestellen"}, {"id": "A14", "de": "Ohne Eis.", "vi": "Không đá.", "um": "chom da", "say": "Không đá.", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 3: Bestellen"}, {"id": "A15", "de": "Ich esse vegetarisch.", "vi": "Tôi ăn chay.", "um": "toi an tschai", "say": "Tôi ăn chay.", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 3: Bestellen"}, {"id": "A16", "de": "Wie viel kostet das?", "vi": "Bao nhiêu tiền?", "um": "bau nji-eu ti-en", "say": "Bao nhiêu tiền?", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 4: Bezahlen und finden"}, {"id": "A17", "de": "Die Rechnung, bitte.", "vi": "Tính tiền.", "um": "ting ti-en", "say": "Tính tiền.", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 4: Bezahlen und finden"}, {"id": "A18", "de": "Sehr lecker!", "vi": "Ngon quá!", "um": "ngon kwa", "say": "Ngon quá!", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 4: Bezahlen und finden"}, {"id": "A19", "de": "Das ist zu teuer!", "vi": "Đắt quá!", "um": "dat kwa", "say": "Đắt quá!", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 4: Bezahlen und finden"}, {"id": "A20", "de": "Wo ist die Toilette?", "vi": "Nhà vệ sinh ở đâu?", "um": "nja we ssing ö döu", "say": "Nhà vệ sinh ở đâu?", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Gruppe 4: Bezahlen und finden"}, {"id": "A21", "de": "Prost! (wörtlich: eins, zwei, drei, rein!)", "vi": "Một, hai, ba, dô!", "um": "mot, hai, ba, so", "say": "Một, hai, ba, dô!", "chapter": "Stufe 1, Kapitel 1: Die zwanzig Ausdrücke", "section": "Eine Zugabe für den Abend"}, {"id": "A30", "de": "Hallo. (zu einer jüngeren Person)", "vi": "Chào em.", "um": "tschau äm", "say": "Chào em.", "chapter": "Stufe 1, Kapitel 3: Ein Abend an der Straßenküche", "section": "Was du in der Szene gehört hast"}, {"id": "A31", "de": "Was möchtest du essen?", "vi": "Ăn gì?", "um": "an si", "say": "Ăn gì?", "chapter": "Stufe 1, Kapitel 3: Ein Abend an der Straßenküche", "section": "Was du in der Szene gehört hast"}, {"id": "A32", "de": "Gut. In Ordnung.", "vi": "Rồi.", "um": "soi", "say": "Rồi.", "chapter": "Stufe 1, Kapitel 3: Ein Abend an der Straßenküche", "section": "Was du in der Szene gehört hast"}, {"id": "A33", "de": "Was trinkst du?", "vi": "Uống gì em?", "um": "u-öng si äm", "say": "Uống gì em?", "chapter": "Stufe 1, Kapitel 3: Ein Abend an der Straßenküche", "section": "Was du in der Szene gehört hast"}, {"id": "A34", "de": "Fünfzigtausend.", "vi": "Năm mươi nghìn.", "um": "nam mü-öi ngin", "say": "Năm mươi nghìn.", "chapter": "Stufe 1, Kapitel 3: Ein Abend an der Straßenküche", "section": "Was du in der Szene gehört hast"}, {"id": "B01", "de": "null", "vi": "không", "um": "chom", "say": "không.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Eins bis zehn"}, {"id": "B02", "de": "eins", "vi": "một", "um": "mot", "say": "một.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Eins bis zehn"}, {"id": "B03", "de": "zwei", "vi": "hai", "um": "hai", "say": "hai.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Eins bis zehn"}, {"id": "B04", "de": "drei", "vi": "ba", "um": "ba", "say": "ba.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Eins bis zehn"}, {"id": "B05", "de": "vier", "vi": "bốn", "um": "bon", "say": "bốn.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Eins bis zehn"}, {"id": "B06", "de": "fünf", "vi": "năm", "um": "nam", "say": "năm.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Eins bis zehn"}, {"id": "B07", "de": "sechs", "vi": "sáu", "um": "ssau", "say": "sáu.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Eins bis zehn"}, {"id": "B08", "de": "sieben", "vi": "bảy", "um": "bai", "say": "bảy.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Eins bis zehn"}, {"id": "B09", "de": "acht", "vi": "tám", "um": "tam", "say": "tám.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Eins bis zehn"}, {"id": "B10", "de": "neun", "vi": "chín", "um": "tschin", "say": "chín.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Eins bis zehn"}, {"id": "B11", "de": "zehn", "vi": "mười", "um": "mü-öi", "say": "mười.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Eins bis zehn"}, {"id": "B12", "de": "elf", "vi": "mười một", "um": "mü-öi mot", "say": "mười một.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Elf bis neunundneunzig"}, {"id": "B13", "de": "fünfzehn", "vi": "mười lăm", "um": "mü-öi lam", "say": "mười lăm.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Elf bis neunundneunzig"}, {"id": "B14", "de": "zwanzig", "vi": "hai mươi", "um": "hai mü-öi", "say": "hai mươi.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Elf bis neunundneunzig"}, {"id": "B15", "de": "einundzwanzig", "vi": "hai mươi mốt", "um": "hai mü-öi mot", "say": "hai mươi mốt.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Elf bis neunundneunzig"}, {"id": "B16", "de": "vierundzwanzig", "vi": "hai mươi tư", "um": "hai mü-öi tü", "say": "hai mươi tư.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Elf bis neunundneunzig"}, {"id": "B17", "de": "fünfundzwanzig", "vi": "hai mươi lăm", "um": "hai mü-öi lam", "say": "hai mươi lăm.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Elf bis neunundneunzig"}, {"id": "B18", "de": "neunundneunzig", "vi": "chín mươi chín", "um": "tschin mü-öi tschin", "say": "chín mươi chín.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Elf bis neunundneunzig"}, {"id": "B19", "de": "hundert", "vi": "một trăm", "um": "mot tscham", "say": "một trăm.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Hundert, tausend, Million"}, {"id": "B20", "de": "tausend", "vi": "một nghìn, im Süden một ngàn", "um": "mot ngin, mot ngan", "say": "một nghìn. một ngàn.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Hundert, tausend, Million"}, {"id": "B21", "de": "eine Million", "vi": "một triệu", "um": "mot tschi-eu", "say": "một triệu.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Hundert, tausend, Million"}, {"id": "B22", "de": "und ein halbes (Hundert, Tausend …)", "vi": "rưỡi", "um": "sü-öi", "say": "rưỡi.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Hundert, tausend, Million"}, {"id": "B23", "de": "30.000", "vi": "ba mươi", "um": "ba mü-öi", "say": "ba mươi.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Wie Preise wirklich klingen"}, {"id": "B24", "de": "35.000", "vi": "ba lăm, in Hanoi auch ba nhăm", "um": "ba lam, ba njam", "say": "ba lăm. ba nhăm.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Wie Preise wirklich klingen"}, {"id": "B25", "de": "25.000 im Süden", "vi": "hăm lăm", "um": "ham lam", "say": "hăm lăm.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Wie Preise wirklich klingen"}, {"id": "B26", "de": "50.000", "vi": "năm chục", "um": "nam tschuk", "say": "năm chục.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Wie Preise wirklich klingen"}, {"id": "B27", "de": "120.000", "vi": "một trăm hai", "um": "mot tscham hai", "say": "một trăm hai.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Wie Preise wirklich klingen"}, {"id": "B28", "de": "180.000", "vi": "một trăm tám", "um": "mot tscham tam", "say": "một trăm tám.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Wie Preise wirklich klingen"}, {"id": "B29", "de": "250.000", "vi": "hai trăm rưỡi", "um": "hai tscham sü-öi", "say": "hai trăm rưỡi.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Wie Preise wirklich klingen"}, {"id": "B30", "de": "1.200.000", "vi": "một triệu hai", "um": "mot tschi-eu hai", "say": "một triệu hai.", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Wie Preise wirklich klingen"}, {"id": "B31", "de": "Wie viel kostet das hier?", "vi": "Cái này bao nhiêu?", "um": "kai nai bau nji-eu", "say": "Cái này bao nhiêu?", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Nachfragen und bestätigen"}, {"id": "B32", "de": "Können Sie bitte langsamer sprechen?", "vi": "Chị nói chậm lại được không ạ?", "um": "tschi noi tschöm lai dü-ök chom a", "say": "Chị nói chậm lại được không ạ?", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Nachfragen und bestätigen"}, {"id": "B33", "de": "Fünfunddreißig, richtig?", "vi": "Ba lăm, phải không?", "um": "ba lam, fai chom", "say": "Ba lăm, phải không?", "chapter": "Stufe 2, Kapitel 5: Zahlen und Geld", "section": "Nachfragen und bestätigen"}, {"id": "B40", "de": "Nudelsuppe (flache Reisnudeln)", "vi": "phở", "um": "fö", "say": "phở.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Die Grundlage"}, {"id": "B41", "de": "runde Reisnudeln", "vi": "bún", "um": "bun", "say": "bún.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Die Grundlage"}, {"id": "B42", "de": "Reis (gekocht)", "vi": "cơm", "um": "köm", "say": "cơm.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Die Grundlage"}, {"id": "B43", "de": "Baguette, belegt", "vi": "bánh mì", "um": "bain mi", "say": "bánh mì.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Die Grundlage"}, {"id": "B44", "de": "Gemüse", "vi": "rau", "um": "sau", "say": "rau.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Die Grundlage"}, {"id": "B45", "de": "Ei", "vi": "trứng", "um": "tschüng", "say": "trứng.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Die Grundlage"}, {"id": "B46", "de": "Tofu", "vi": "đậu phụ, im Süden đậu hũ", "um": "döu fu, döu hu", "say": "đậu phụ. đậu hũ.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Die Grundlage"}, {"id": "B47", "de": "gegrilltes oder gepresstes Fleisch, meist Schwein", "vi": "chả", "um": "tschä", "say": "chả.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Die Grundlage"}, {"id": "B48", "de": "Huhn", "vi": "gà", "um": "ga", "say": "gà.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Was drin ist"}, {"id": "B49", "de": "Rind", "vi": "bò", "um": "bo", "say": "bò.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Was drin ist"}, {"id": "B50", "de": "Schwein", "vi": "lợn, im Süden heo", "um": "lön, häo", "say": "lợn. heo.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Was drin ist"}, {"id": "B51", "de": "Fisch", "vi": "cá", "um": "ka", "say": "cá.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Was drin ist"}, {"id": "B52", "de": "Garnelen", "vi": "tôm", "um": "tom", "say": "tôm.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Was drin ist"}, {"id": "B53", "de": "Meeresfrüchte", "vi": "hải sản", "um": "hai ssan", "say": "hải sản.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Was drin ist"}, {"id": "B54", "de": "Fleisch", "vi": "thịt", "um": "thit", "say": "thịt.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Was drin ist"}, {"id": "B55", "de": "Fischsauce", "vi": "nước mắm", "um": "nü-ök mam", "say": "nước mắm.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Was drin ist"}, {"id": "B56", "de": "Wasser in Flaschen", "vi": "nước lọc, nước khoáng (Süden: nước suối)", "um": "nü-ök lok, nü-ök chwang (nü-ök ssu-öi)", "say": "nước lọc, nước khoáng.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Trinken"}, {"id": "B57", "de": "kalter grüner Tee mit Eis, ungesüßt", "vi": "trà đá", "um": "tscha da", "say": "trà đá.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Trinken"}, {"id": "B58", "de": "heißer Tee", "vi": "trà nóng", "um": "tscha nom", "say": "trà nóng.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Trinken"}, {"id": "B59", "de": "Kaffee", "vi": "cà phê", "um": "ka fe", "say": "cà phê.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Trinken"}, {"id": "B60", "de": "Eiskaffee mit Milch", "vi": "nâu đá (Süden: cà phê sữa đá)", "um": "nöu da (ka fe ssü-ö da)", "say": "nâu đá.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Trinken"}, {"id": "B61", "de": "schwarzer Kaffee mit Eis", "vi": "đen đá", "um": "dän da", "say": "đen đá.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Trinken"}, {"id": "B62", "de": "Bier", "vi": "bia", "um": "bi-e", "say": "bia.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Trinken"}, {"id": "B63", "de": "Kokoswasser", "vi": "nước dừa", "um": "nü-ök sü-ö", "say": "nước dừa.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Trinken"}, {"id": "B64", "de": "noch ein …, bitte", "vi": "thêm một …", "um": "them mot", "say": "thêm một.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Trinken"}, {"id": "B65", "de": "wenig scharf", "vi": "ít cay", "um": "it kai", "say": "ít cay.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Wünsche"}, {"id": "B66", "de": "ohne Zucker · wenig Zucker", "vi": "không đường · ít đường", "um": "chom dü-öng · it dü-öng", "say": "không đường. ít đường.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Wünsche"}, {"id": "B67", "de": "ohne Frühlingszwiebeln", "vi": "không hành", "um": "chom hain", "say": "không hành.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Wünsche"}, {"id": "B68", "de": "ohne Koriander", "vi": "không rau mùi (Süden: không ngò)", "um": "chom sau mui (chom ngo)", "say": "không rau mùi.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Wünsche"}, {"id": "B69", "de": "ohne Fleisch", "vi": "không thịt", "um": "chom thit", "say": "không thịt.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Wünsche"}, {"id": "B70", "de": "ohne Fischsauce", "vi": "không nước mắm", "um": "chom nü-ök mam", "say": "không nước mắm.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Wünsche"}, {"id": "B71", "de": "zum Mitnehmen", "vi": "mang về (auch: mang đi)", "um": "mang we (mang di)", "say": "mang về.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Wünsche"}, {"id": "B72", "de": "zum Hieressen", "vi": "ăn ở đây", "um": "an ö döi", "say": "ăn ở đây.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Wünsche"}, {"id": "B73", "de": "Ich bin allergisch gegen …", "vi": "Tôi bị dị ứng …", "um": "toi bi si üng", "say": "Tôi bị dị ứng.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Vegetarisch und Allergien"}, {"id": "B74", "de": "Erdnüsse", "vi": "lạc, im Süden đậu phộng", "um": "lak, döu fom", "say": "lạc. đậu phộng.", "chapter": "Stufe 2, Kapitel 6: Essen und Trinken", "section": "Vegetarisch und Allergien"}, {"id": "B80", "de": "Bitte zu dieser Adresse.", "vi": "Anh ơi, cho tôi đến địa chỉ này.", "um": "ain öi, tscho toi den di-e tschi nai", "say": "Anh ơi, cho tôi đến địa chỉ này.", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Im Taxi und auf dem Moped"}, {"id": "B81", "de": "Geradeaus.", "vi": "Đi thẳng.", "um": "di thang", "say": "Đi thẳng.", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Im Taxi und auf dem Moped"}, {"id": "B82", "de": "Links abbiegen.", "vi": "Rẽ trái. (Süden: Quẹo trái.)", "um": "sä tschai (wäo tschai)", "say": "Rẽ trái.", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Im Taxi und auf dem Moped"}, {"id": "B83", "de": "Rechts abbiegen.", "vi": "Rẽ phải. (Süden: Quẹo phải.)", "um": "sä fai (wäo fai)", "say": "Rẽ phải.", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Im Taxi und auf dem Moped"}, {"id": "B84", "de": "Hier anhalten, bitte. · Lassen Sie mich hier raus.", "vi": "Dừng ở đây. · Cho tôi xuống đây.", "um": "süng ö döi · tscho toi ssu-öng döi", "say": "Dừng ở đây. Cho tôi xuống đây.", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Im Taxi und auf dem Moped"}, {"id": "B85", "de": "Langsam, bitte.", "vi": "Anh ơi, đi chậm thôi.", "um": "ain öi, di tschöm thoi", "say": "Anh ơi, đi chậm thôi.", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Im Taxi und auf dem Moped"}, {"id": "B86", "de": "Was kostet es bis hierher?", "vi": "Đến đây bao nhiêu tiền?", "um": "den döi bau nji-eu ti-en", "say": "Đến đây bao nhiêu tiền?", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Im Taxi und auf dem Moped"}, {"id": "B87", "de": "Wo ist das Hotel …?", "vi": "Khách sạn … ở đâu?", "um": "chaik ssan … ö döu", "say": "Khách sạn ở đâu?", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Nach dem Weg fragen"}, {"id": "B88", "de": "Markt", "vi": "chợ", "um": "tschö", "say": "chợ.", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Nach dem Weg fragen"}, {"id": "B89", "de": "Bahnhof", "vi": "ga tàu", "um": "ga tau", "say": "ga tàu.", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Nach dem Weg fragen"}, {"id": "B90", "de": "Flughafen", "vi": "sân bay", "um": "ssön bai", "say": "sân bay.", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Nach dem Weg fragen"}, {"id": "B91", "de": "Busbahnhof", "vi": "bến xe", "um": "ben ssä", "say": "bến xe.", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Nach dem Weg fragen"}, {"id": "B92", "de": "Apotheke", "vi": "nhà thuốc", "um": "nja thu-ök", "say": "nhà thuốc.", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Nach dem Weg fragen"}, {"id": "B93", "de": "Geldautomat", "vi": "cây ATM", "um": "köi a te mö", "say": "cây ATM.", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Nach dem Weg fragen"}, {"id": "B94", "de": "links · rechts", "vi": "bên trái · bên phải", "um": "ben tschai · ben fai", "say": "bên trái. bên phải.", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Die Antworten"}, {"id": "B95", "de": "hier · dort drüben", "vi": "ở đây · đằng kia", "um": "ö döi · dang ki-e", "say": "ở đây. đằng kia.", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Die Antworten"}, {"id": "B96", "de": "Kreuzung", "vi": "ngã tư", "um": "nga tü", "say": "ngã tư.", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Die Antworten"}, {"id": "B97", "de": "nah · weit", "vi": "gần · xa", "um": "gön · ssa", "say": "gần. xa.", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Die Antworten"}, {"id": "B98", "de": "Ist es weit?", "vi": "Có xa không?", "um": "ko ssa chom", "say": "Có xa không?", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Die Antworten"}, {"id": "B99", "de": "Eine Fahrkarte nach …, bitte.", "vi": "Cho tôi một vé đi …", "um": "tscho toi mot wä di", "say": "Cho tôi một vé đi.", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Bus und Zug"}, {"id": "B100", "de": "Wann fährt der Bus · der Zug ab?", "vi": "Mấy giờ xe chạy? · Mấy giờ tàu chạy?", "um": "möi sö ssä tschai · möi sö tau tschai", "say": "Mấy giờ xe chạy?. Mấy giờ tàu chạy?", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "section": "Bus und Zug"}, {"id": "B110", "de": "Ich habe ein Zimmer reserviert.", "vi": "Tôi đã đặt phòng.", "um": "toi da dat fom", "say": "Tôi đã đặt phòng.", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "section": "Im Hotel"}, {"id": "B111", "de": "Mein Name ist …", "vi": "Tên tôi là …", "um": "ten toi la", "say": "Tên tôi là.", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "section": "Im Hotel"}, {"id": "B112", "de": "Haben Sie ein freies Zimmer?", "vi": "Có phòng trống không?", "um": "ko fom tschom chom", "say": "Có phòng trống không?", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "section": "Im Hotel"}, {"id": "B113", "de": "Gibt es warmes Wasser?", "vi": "Có nước nóng không?", "um": "ko nü-ök nom chom", "say": "Có nước nóng không?", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "section": "Im Hotel"}, {"id": "B114", "de": "Wie ist das WLAN-Passwort?", "vi": "Mật khẩu wifi là gì?", "um": "möt chöu wai fai la si", "say": "Mật khẩu wifi là gì?", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "section": "Im Hotel"}, {"id": "B115", "de": "Die Klimaanlage ist kaputt.", "vi": "Điều hòa bị hỏng. (Süden: Máy lạnh bị hư.)", "um": "di-eu hwa bi hom (mai lain bi hü)", "say": "Điều hòa bị hỏng.", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "section": "Im Hotel"}, {"id": "B116", "de": "Ich möchte auschecken.", "vi": "Tôi muốn trả phòng.", "um": "toi mu-ön tscha fom", "say": "Tôi muốn trả phòng.", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "section": "Im Hotel"}, {"id": "B117", "de": "Ich schaue nur.", "vi": "Tôi chỉ xem thôi.", "um": "toi tschi ssäm thoi", "say": "Tôi chỉ xem thôi.", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "section": "Auf dem Markt"}, {"id": "B118", "de": "Wie viel kostet das hier?", "vi": "Chị ơi, cái này bao nhiêu?", "um": "tschi öi, kai nai bau nji-eu", "say": "Chị ơi, cái này bao nhiêu?", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "section": "Auf dem Markt"}, {"id": "B119", "de": "Geht es etwas günstiger?", "vi": "Bớt cho tôi một chút được không?", "um": "böt tscho toi mot tschut dü-ök chom", "say": "Bớt cho tôi một chút được không?", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "section": "Auf dem Markt"}, {"id": "B120", "de": "Geht fünfzigtausend?", "vi": "Năm chục được không?", "um": "nam tschuk dü-ök chom", "say": "Năm chục được không?", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "section": "Auf dem Markt"}, {"id": "B121", "de": "Ich nehme das hier.", "vi": "Lấy cái này.", "um": "löi kai nai", "say": "Lấy cái này.", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "section": "Auf dem Markt"}, {"id": "B122", "de": "zwei Stück", "vi": "hai cái", "um": "hai kai", "say": "hai cái.", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "section": "Auf dem Markt"}, {"id": "B123", "de": "ein Kilo · ein Pfund", "vi": "một cân · nửa cân (Süden: một ký)", "um": "mot kön · nü-ö kön (mot ki)", "say": "một cân. nửa cân.", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "section": "Auf dem Markt"}, {"id": "B124", "de": "Gut, einverstanden.", "vi": "Được.", "um": "dü-ök", "say": "Được.", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "section": "Auf dem Markt"}, {"id": "B125", "de": "Nein, lieber nicht, danke.", "vi": "Thôi, cảm ơn chị.", "um": "thoi, kam ön tschi", "say": "Thôi, cảm ơn chị.", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "section": "Auf dem Markt"}, {"id": "B126", "de": "Billiger geht nicht.", "vi": "Không bớt được.", "um": "chom böt dü-ök", "say": "Không bớt được.", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "section": "Auf dem Markt"}, {"id": "B140", "de": "jünger als du, auch Kinder (jüngeres Geschwister)", "vi": "em", "um": "äm", "say": "em.", "chapter": "Stufe 2, Kapitel 9: Wer ist em, wer ist anh?", "section": "Die Anreden"}, {"id": "B141", "de": "Mann, älter als du (älterer Bruder)", "vi": "anh", "um": "ain", "say": "anh.", "chapter": "Stufe 2, Kapitel 9: Wer ist em, wer ist anh?", "section": "Die Anreden"}, {"id": "B142", "de": "Frau, älter als du (ältere Schwester)", "vi": "chị", "um": "tschi", "say": "chị.", "chapter": "Stufe 2, Kapitel 9: Wer ist em, wer ist anh?", "section": "Die Anreden"}, {"id": "B143", "de": "Frau etwa im Alter deiner Eltern (Tante)", "vi": "cô", "um": "ko", "say": "cô.", "chapter": "Stufe 2, Kapitel 9: Wer ist em, wer ist anh?", "section": "Die Anreden"}, {"id": "B144", "de": "Mann etwa im Alter deiner Eltern (Onkel)", "vi": "chú", "um": "tschu", "say": "chú.", "chapter": "Stufe 2, Kapitel 9: Wer ist em, wer ist anh?", "section": "Die Anreden"}, {"id": "B145", "de": "älter als deine Eltern (älterer Onkel, ältere Tante)", "vi": "bác", "um": "bak", "say": "bác.", "chapter": "Stufe 2, Kapitel 9: Wer ist em, wer ist anh?", "section": "Die Anreden"}, {"id": "B146", "de": "Mann im Alter deiner Großeltern (Großvater)", "vi": "ông", "um": "om", "say": "ông.", "chapter": "Stufe 2, Kapitel 9: Wer ist em, wer ist anh?", "section": "Die Anreden"}, {"id": "B147", "de": "Frau im Alter deiner Großeltern (Großmutter)", "vi": "bà", "um": "ba", "say": "bà.", "chapter": "Stufe 2, Kapitel 9: Wer ist em, wer ist anh?", "section": "Die Anreden"}, {"id": "B148", "de": "Gleichaltrige, locker, auch in Apps (Freund, Freundin)", "vi": "bạn", "um": "ban", "say": "bạn.", "chapter": "Stufe 2, Kapitel 9: Wer ist em, wer ist anh?", "section": "Die Anreden"}, {"id": "B149", "de": "so nennen ältere Leute junge Menschen (Enkel, Neffe, Nichte)", "vi": "cháu", "um": "tschau", "say": "cháu.", "chapter": "Stufe 2, Kapitel 9: Wer ist em, wer ist anh?", "section": "Die Anreden"}, {"id": "B150", "de": "Danke (sehr höflich, zu einer älteren Person)", "vi": "Cảm ơn bác ạ.", "um": "kam ön bak a", "say": "Cảm ơn bác ạ.", "chapter": "Stufe 2, Kapitel 9: Wer ist em, wer ist anh?", "section": "Das Höflichkeitswort ạ"}, {"id": "B151", "de": "Guten Tag (sehr höflich)", "vi": "Chào cô ạ.", "um": "tschau ko a", "say": "Chào cô ạ.", "chapter": "Stufe 2, Kapitel 9: Wer ist em, wer ist anh?", "section": "Das Höflichkeitswort ạ"}], "scenes": [{"title": "Ein Abend an der Straßenküche", "whole": "A35", "role": "A36", "partner": "Köchin", "chapter": "Stufe 1, Kapitel 3: Ein Abend an der Straßenküche", "lines": [{"who": "Du", "vi": "Xin chào.", "de": "Hallo.", "say": "Xin chào."}, {"who": "Köchin", "vi": "Chào em. Ăn gì?", "de": "Hallo. Was möchtest du essen?", "say": "Chào em. Ăn gì?"}, {"who": "Du", "vi": "Cho tôi cái này. Không cay.", "de": "Ich hätte gern das hier. Nicht scharf.", "say": "Cho tôi cái này. Không cay."}, {"who": "Köchin", "vi": "Rồi. Uống gì em?", "de": "Gut. Was trinkst du?", "say": "Rồi. Uống gì em?"}, {"who": "Du", "vi": "Dạ?", "de": "Wie bitte?", "say": "Dạ?"}, {"who": "Köchin", "vi": "Uống gì?", "de": "Was trinkst du?", "say": "Uống gì?"}, {"who": "Du", "vi": "Cái này. Không đá.", "de": "Das hier. Ohne Eis.", "say": "Cái này. Không đá."}, {"who": "Du", "vi": "Ngon quá!", "de": "Sehr lecker!", "say": "Ngon quá!"}, {"who": "Köchin", "vi": "", "de": "lacht", "say": ""}, {"who": "Du", "vi": "Chị ơi! Tính tiền.", "de": "Hallo! Die Rechnung, bitte.", "say": "Chị ơi! Tính tiền."}, {"who": "Köchin", "vi": "Năm mươi nghìn.", "de": "Fünfzigtausend.", "say": "Năm mươi nghìn."}, {"who": "Du", "vi": "Xin lỗi, tôi không hiểu. Bao nhiêu tiền?", "de": "Entschuldigung, ich verstehe nicht. Wie viel kostet es?", "say": "Xin lỗi, tôi không hiểu. Bao nhiêu tiền?"}, {"who": "Du", "vi": "Cảm ơn chị. Chào chị!", "de": "Danke. Tschüss.", "say": "Cảm ơn chị. Chào chị!"}, {"who": "Köchin", "vi": "Ừ, chào em.", "de": "Ja, tschüss.", "say": "Ừ, chào em."}]}, {"title": "Eine Fahrt", "whole": "B101", "role": "B102", "partner": "Fahrer", "chapter": "Stufe 2, Kapitel 7: Unterwegs", "lines": [{"who": "Du", "vi": "Anh ơi, cho tôi đến địa chỉ này.", "de": "Bitte zu dieser Adresse.", "say": "Anh ơi, cho tôi đến địa chỉ này."}, {"who": "Fahrer", "vi": "Được.", "de": "Geht klar.", "say": "Được."}, {"who": "Du", "vi": "Anh ơi, rẽ phải.", "de": "Rechts abbiegen, bitte.", "say": "Anh ơi, rẽ phải."}, {"who": "Fahrer", "vi": "Rẽ phải à?", "de": "Rechts?", "say": "Rẽ phải à?"}, {"who": "Du", "vi": "Dạ. Đi thẳng … Dừng ở đây.", "de": "Ja. Geradeaus … Hier anhalten.", "say": "Dạ. Đi thẳng … Dừng ở đây."}, {"who": "Fahrer", "vi": "Bảy mươi nghìn.", "de": "Siebzigtausend.", "say": "Bảy mươi nghìn."}, {"who": "Du", "vi": "Bảy mươi, phải không?", "de": "Siebzig, richtig?", "say": "Bảy mươi, phải không?"}, {"who": "Fahrer", "vi": "Đúng rồi.", "de": "Genau.", "say": "Đúng rồi."}, {"who": "Du", "vi": "Cảm ơn anh.", "de": "Danke.", "say": "Cảm ơn anh."}]}, {"title": "Auf dem Markt", "whole": "B128", "role": "B129", "partner": "Verkäuferin", "chapter": "Stufe 2, Kapitel 8: Hotel und Markt", "lines": [{"who": "Du", "vi": "Chị ơi, cái này bao nhiêu?", "de": "Wie viel kostet das hier?", "say": "Chị ơi, cái này bao nhiêu?"}, {"who": "Verkäuferin", "vi": "Tám chục.", "de": "Achtzigtausend.", "say": "Tám chục."}, {"who": "Du", "vi": "Đắt quá! Năm chục được không?", "de": "Zu teuer! Geht fünfzigtausend?", "say": "Đắt quá! Năm chục được không?"}, {"who": "Verkäuferin", "vi": "Không được. Bảy chục.", "de": "Nein. Siebzigtausend.", "say": "Không được. Bảy chục."}, {"who": "Du", "vi": "Sáu chục được không?", "de": "Geht sechzigtausend?", "say": "Sáu chục được không?"}, {"who": "Verkäuferin", "vi": "Thôi, sáu lăm.", "de": "Na gut, fünfundsechzig.", "say": "Thôi, sáu lăm."}, {"who": "Du", "vi": "Được. Lấy cái này. Cảm ơn chị.", "de": "Einverstanden. Ich nehme es. Danke.", "say": "Được. Lấy cái này. Cảm ơn chị."}, {"who": "Verkäuferin", "vi": "Cảm ơn em.", "de": "Danke dir.", "say": "Cảm ơn em."}]}], "prices": [{"say": "ba mươi nghìn", "value": 30000}, {"say": "ba lăm", "value": 35000}, {"say": "năm chục", "value": 50000}, {"say": "một trăm hai", "value": 120000}, {"say": "hai mươi lăm nghìn", "value": 25000}, {"say": "một trăm rưỡi", "value": 150000}, {"say": "bốn nhăm", "value": 45000}, {"say": "hai trăm rưỡi", "value": 250000}, {"say": "mười lăm nghìn", "value": 15000}, {"say": "một trăm tám", "value": 180000}]};
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('usvi-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('usvi-'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Sprache ---------- */
+const synth=window.speechSynthesis||null;
+let viVoice=null,deVoice=null,rate=store.get('rate','normal');
+function loadVoices(){
+  if(!synth)return;
+  const all=synth.getVoices();
+  const vis=all.filter(v=>/^vi([-_]|$)/i.test(v.lang));
+  const want=store.get('voice','');
+  viVoice=vis.find(v=>v.voiceURI===want)||vis.find(v=>v.localService)||vis[0]||null;
+  deVoice=all.find(v=>/^de([-_]|$)/i.test(v.lang)&&v.localService)||all.find(v=>/^de([-_]|$)/i.test(v.lang))||null;
+  const sel=$('voiceSel');
+  sel.innerHTML=vis.length?vis.map(v=>`<option value="${esc(v.voiceURI)}"${v===viVoice?' selected':''}>${esc(v.name)}${v.localService?'':' (braucht Netz)'}</option>`).join(''):'<option>Keine vietnamesische Stimme gefunden</option>';
+  sel.disabled=!vis.length;
+  const b=$('voiceBanner');
+  if(!synth){b.hidden=false;b.innerHTML='<b>Keine Sprachausgabe</b>Dieser Browser kann nicht vorlesen. Öffne die App in Safari, Chrome oder Edge.';}
+  else if(!vis.length){b.hidden=false;b.innerHTML='<b>Keine vietnamesische Stimme</b>Dein Gerät hat noch keine vietnamesische Stimme. Unter <a href="#hilfe">Hilfe</a> steht, wie du sie in zwei Minuten installierst.';}
+  else b.hidden=true;
+}
+if(synth){loadVoices();synth.addEventListener?synth.addEventListener('voiceschanged',loadVoices):(synth.onvoiceschanged=loadVoices);}
+$('voiceSel').addEventListener('change',e=>{store.set('voice',e.target.value);loadVoices();});
+function speak(text,{slow=false,lang='vi',pitch=1}={}){
+  return new Promise(res=>{
+    if(!synth||!text){res();return;}
+    const u=new SpeechSynthesisUtterance(text);
+    if(lang==='vi'){u.lang='vi-VN';if(viVoice)u.voice=viVoice;u.rate=(slow||rate==='slow')?0.55:0.85;}
+    else{u.lang='de-DE';if(deVoice)u.voice=deVoice;u.rate=1;}
+    u.pitch=pitch;
+    let done=false;const fin=()=>{if(!done){done=true;res();}};
+    u.onend=fin;u.onerror=fin;
+    setTimeout(fin,Math.max(4000,text.length*260));
+    synth.speak(u);
+  });
+}
+function stopAll(){if(synth)synth.cancel();document.querySelectorAll('.playing').forEach(e=>e.classList.remove('playing'));}
+document.querySelectorAll('[data-rate]').forEach(b=>{
+  b.setAttribute('aria-pressed',b.dataset.rate===rate);
+  b.onclick=()=>{rate=b.dataset.rate;store.set('rate',rate);document.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',x===b));};
+});
+
+/* ---------- Listen ---------- */
+const playSvg='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+function stageOf(it){return it.id[0]==='A'?1:2}
+function renderLists(){
+  for(const st of [1,2]){
+    const el=$('v-stufe'+st);let html='',ch='',sec='';
+    D.items.filter(it=>stageOf(it)===st).forEach((it,i)=>{
+      if(it.chapter!==ch){ch=it.chapter;sec='';html+=(html?'</div>':'')+`<h2>${esc(ch.replace(/^Stufe \d, /,''))}</h2><div class="list">`;}
+      if(it.section!==sec){sec=it.section;html+=`</div><h3>${esc(sec)}</h3><div class="list">`;}
+      html+=`<div class="item" tabindex="0" role="button" data-i="${D.items.indexOf(it)}" id="it-${esc(it.id)}-${i}" aria-label="${esc(it.id+': '+it.de)}">
+        <div class="num">${esc(it.id)}</div>
+        <div><div class="vi" lang="vi">${esc(it.vi)}</div><div class="um">${esc(it.um)}</div><div class="de">${esc(it.de)}</div></div>
+        <div class="btns"><button class="icon" type="button" data-play aria-label="Anhören">${playSvg}</button><button class="icon slow" type="button" data-slow aria-label="Langsam anhören">½</button></div></div>`;
+    });
+    el.innerHTML=(st===1?'<p class="muted">Tipp auf einen Ausdruck, um ihn zu hören. „½“ spielt ihn langsam.</p>':'')+html.replace(/<div class="list"><\/div>/g,'')+'</div>';
+  }
+}
+async function playItem(el,slow){
+  stopAll();el.classList.add('playing');
+  await speak(D.items[+el.dataset.i].say,{slow});
+  el.classList.remove('playing');
+}
+document.addEventListener('click',e=>{
+  const it=e.target.closest('.item');if(!it)return;
+  playItem(it,!!e.target.closest('[data-slow]'));
+});
+document.addEventListener('keydown',e=>{const it=e.target.closest&&e.target.closest('.item');if(it&&(e.key==='Enter'||e.key===' ')){e.preventDefault();playItem(it,false);}});
+
+/* ---------- Nummern ---------- */
+function jumpTo(id){
+  id=id.trim().toUpperCase().replace(/^([AB])(\d)$/,'$10$2');
+  const si=D.scenes.findIndex(s=>s.whole===id||s.role===id);
+  if(si>=0){go('szene');pickScene(si);setTimeout(()=>$(D.scenes[si].whole===id?'sceneAll':'sceneRole').focus(),50);return true;}
+  if(id==='B35'){go('preise');return true;}
+  const idx=D.items.findIndex(x=>x.id===id);if(idx<0)return false;
+  go('stufe'+stageOf(D.items[idx]));
+  const el=document.querySelector(`.item[data-i="${idx}"]`);
+  el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+  playItem(el,false);return true;
+}
+$('jump').addEventListener('submit',e=>{e.preventDefault();const v=$('jumpIn').value;if(!jumpTo(v)){$('jumpIn').setCustomValidity('Diese Nummer gibt es nicht');$('jumpIn').reportValidity();}else{$('jumpIn').value='';$('jumpIn').blur();}});
+$('jumpIn').addEventListener('input',()=>$('jumpIn').setCustomValidity(''));
+
+/* ---------- Ansichten ---------- */
+const views=['stufe1','stufe2','szene','preise','abfrage','hilfe'];
+function go(v){location.hash=v;show(v);}
+function show(v){
+  if(!views.includes(v))v='stufe1';
+  stopAll();sceneStop();qStop();
+  views.forEach(x=>$('v-'+x).hidden=x!==v);
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(/^[ab]\d+$/i.test(h))jumpTo(h);else show(h);});
+
+/* ---------- Szene ---------- */
+let sceneRun=0,sc=0;
+function S(){return D.scenes[sc]}
+function pickScene(i){
+  sc=i;sceneStop();const s=S();
+  $('scenePick').innerHTML=D.scenes.map((x,j)=>`<button type="button" class="btn ${j===sc?'':'ghost'}" data-scene="${j}">${esc(x.title)}</button>`).join('');
+  $('sceneTitle').textContent=s.title;
+  $('sceneIntro').textContent=`Buch: ${s.chapter}. Erst die ganze Szene anhören (${s.whole}), dann das Rollenspiel (${s.role}): ${s.partner==='Köchin'?'Die Köchin':s.partner==='Fahrer'?'Der Fahrer':'Die Verkäuferin'} spricht, du antwortest, und mit „Weiter“ geht es zur nächsten Zeile.`;
+  $('sceneAll').textContent=s.whole+' · Ganze Szene';$('sceneRole').textContent=s.role+' · Rollenspiel';
+  renderScene();
+}
+$('scenePick').addEventListener('click',e=>{const b=e.target.closest('[data-scene]');if(b)pickScene(+b.dataset.scene);});
+function renderScene(cur=-1){
+  $('scene').innerHTML=S().lines.map((l,i)=>`<div class="line ${l.who==='Du'?'du':''} ${i===cur?'cur':''}"><div class="who">${l.who}</div><div class="t">${l.vi?`<span lang="vi"><b>${esc(l.vi)}</b></span><br>`:''}<span class="muted">${esc(l.de)}</span></div></div>`).join('');
+}
+function sceneStop(){sceneRun++;$('sceneNext').hidden=true;if(D&&D.scenes.length)renderScene();}
+$('sceneHide').onchange=e=>$('scene').classList.toggle('hide-text',e.target.checked);
+$('sceneAll').onclick=async()=>{stopAll();const run=++sceneRun;$('sceneNext').hidden=true;
+  const L=S().lines;for(let i=0;i<L.length;i++){if(run!==sceneRun)return;renderScene(i);const l=L[i];
+    if(l.say)await speak(l.say,{pitch:l.who==='Du'?1.15:0.9});else await new Promise(r=>setTimeout(r,900));
+    await new Promise(r=>setTimeout(r,450));}
+  if(run===sceneRun)renderScene();};
+$('sceneRole').onclick=async()=>{stopAll();const run=++sceneRun;
+  const L=S().lines;for(let i=0;i<L.length;i++){if(run!==sceneRun)return;renderScene(i);const l=L[i];
+    if(l.who!=='Du'){if(l.say)await speak(l.say,{pitch:0.9});else await new Promise(r=>setTimeout(r,700));}
+    else{$('sceneNext').hidden=false;$('sceneNext').focus();await new Promise(r=>{$('sceneNext').onclick=r;});$('sceneNext').hidden=true;}}
+  if(run===sceneRun)renderScene();};
+
+/* ---------- Preise ---------- */
+let pIdx=0,pScore=store.get('priceScore',null),pTried=false;
+function fmt(n){return n.toLocaleString('de-DE')}
+function pRender(){$('priceNo').textContent=`Preis ${pIdx+1} von ${D.prices.length}`;$('priceIn').value='';$('priceRes').textContent='';$('priceRes').className='res';pTried=false;}
+$('pricePlay').onclick=()=>{stopAll();speak(D.prices[pIdx].say);};
+$('priceSlow').onclick=()=>{stopAll();speak(D.prices[pIdx].say,{slow:true});};
+$('priceForm').onsubmit=e=>{e.preventDefault();
+  const raw=$('priceIn').value.replace(/[^\d]/g,'');if(!raw)return;let n=+raw;if(n<1000)n*=1000;
+  const p=D.prices[pIdx],ok=n===p.value;
+  $('priceRes').className='res '+(ok?'ok':'bad');
+  $('priceRes').innerHTML=(ok?'Richtig: ':'Nicht ganz. Richtig ist ')+fmt(p.value)+' Dong <span class="muted">(<span lang="vi">'+esc(p.say)+'</span>)</span>';
+  if(!pTried){pTried=true;pScore=pScore||{ok:0,n:0};pScore.n++;if(ok)pScore.ok++;store.set('priceScore',pScore);pInfo();}
+};
+$('priceNext').onclick=()=>{pIdx=(pIdx+1)%D.prices.length;pRender();stopAll();speak(D.prices[pIdx].say);};
+function pInfo(){$('priceScore').textContent=pScore?`Bisher ${pScore.ok} von ${pScore.n} Preisen richtig. Ziel aus dem Buch: acht von zehn.`:'';}
+
+/* ---------- Abfrage ---------- */
+let qMode='cards',qList=[],qPos=0,qRun=0,marked=new Set(store.get('marked',[]));
+const chapters=[...new Set(D.items.map(x=>x.chapter))];
+$('qChapters').innerHTML=chapters.map((c,i)=>`<label><input type="checkbox" value="${i}"${i===0?' checked':''}> ${esc(c.replace(/^Stufe (\d), Kapitel (\d+): /,'$1.$2 '))}</label>`).join('');
+document.querySelectorAll('[data-qmode]').forEach(b=>b.onclick=()=>{qMode=b.dataset.qmode;document.querySelectorAll('[data-qmode]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+function qKey(it){return it.id+'|'+it.vi}
+function qInfo(){$('qInfo').textContent=marked.size?`${marked.size} Ausdrücke markiert.`:'';}
+function qStop(){qRun++;$('qStop').hidden=true;$('qStart').hidden=false;$('qCard').hidden=true;}
+$('qStop').onclick=()=>{stopAll();qStop();};
+$('qStart').onclick=()=>{
+  const sel=[...document.querySelectorAll('#qChapters input:checked')].map(x=>chapters[+x.value]);
+  qList=D.items.filter(x=>sel.includes(x.chapter)&&x.say.length>1);
+  if($('qMarkedOnly').checked)qList=qList.filter(x=>marked.has(qKey(x)));
+  if(!qList.length){$('qInfo').textContent='Keine Ausdrücke ausgewählt.';return;}
+  qPos=0;$('qStart').hidden=true;$('qStop').hidden=false;$('qCard').hidden=false;
+  qMode==='cards'?qShowCard():qAudio();
+};
+function qFill(){const it=qList[qPos];$('qPos').textContent=`${qPos+1} von ${qList.length} · ${it.id}`;$('qDe').textContent=it.de;$('qVi').textContent=it.vi;$('qUm').textContent=it.um;}
+function qShowCard(){
+  if(qPos>=qList.length){qStop();$('qInfo').textContent=`Durchgang fertig. ${marked.size?marked.size+' markiert; nimm sie in ein paar Stunden noch einmal mit „Nur markierte“.':'Alles gewusst.'}`;return;}
+  qFill();$('qAns').hidden=true;$('qShow').hidden=false;$('qBad').hidden=$('qGood').hidden=true;
+}
+$('qShow').onclick=()=>{$('qAns').hidden=false;$('qShow').hidden=true;$('qBad').hidden=$('qGood').hidden=false;stopAll();speak(qList[qPos].say);};
+$('qBad').onclick=()=>{marked.add(qKey(qList[qPos]));store.set('marked',[...marked]);qPos++;qShowCard();qInfo();};
+$('qGood').onclick=()=>{marked.delete(qKey(qList[qPos]));store.set('marked',[...marked]);qPos++;qShowCard();qInfo();};
+async function qAudio(){
+  const run=++qRun;$('qBtns').hidden=true;
+  for(;qPos<qList.length;qPos++){
+    if(run!==qRun)break;qFill();$('qAns').hidden=true;
+    await speak(qList[qPos].de.replace(/\(.*?\)/g,''),{lang:'de'});if(run!==qRun)break;
+    await new Promise(r=>setTimeout(r,3500));if(run!==qRun)break;
+    $('qAns').hidden=false;await speak(qList[qPos].say);
+    await new Promise(r=>setTimeout(r,1500));
+  }
+  $('qBtns').hidden=false;if(run===qRun)qStop();
+}
+
+/* ---------- Start ---------- */
+renderLists();pickScene(0);pRender();pInfo();qInfo();
+{const h=location.hash.slice(1);if(/^[ab]\d+$/i.test(h))setTimeout(()=>jumpTo(h),100);else show(h||'stufe1');}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('urlaubssprache-vi-sw.js',{scope:'./urlaubssprache-vi'}).catch(()=>{});
+</script>
+</body>
+</html>

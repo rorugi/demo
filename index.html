@@ -33,6 +33,11 @@ p{margin:0;color:var(--muted);max-width:60ch}
 .thumb.es{background:var(--es);color:#fff}
 .card.es:hover{border-color:var(--es)}
 .card.es .go{color:var(--es-text)}
+/* Vietnamesisch: grüne Kachel */
+.thumb.vi{background:#0f5e57;color:#fffaeb;font-family:var(--f-ui);font-weight:600}
+.card.vi:hover{border-color:#0f5e57}
+.card.vi .go{color:#0f7a70}
+@media (prefers-color-scheme: dark){.card.vi .go{color:#3fb3a6}}
 .card h2{margin:0 0 4px;font-size:19px;font-weight:600}
 .card p{font-size:15px}
 .go{display:inline-block;margin-top:8px;color:var(--accent);font-weight:600;font-size:14px}
@@ -107,6 +112,14 @@ p{margin:0;color:var(--muted);max-width:60ch}
     <div>
       <h2>Read Aloud</h2>
       <p>Text einfügen, Sprache und Stimme wählen und vorlesen lassen. Der gerade gesprochene Satz und das aktuelle Wort werden dabei hervorgehoben.</p>
+      <span class="go">Öffnen →</span>
+    </div>
+  </a>
+  <a class="card vi" href="urlaubssprache-vi.html">
+    <div class="thumb vi" aria-hidden="true" style="font-size:44px">ơi</div>
+    <div>
+      <h2>Vietnamesisch für den Urlaub</h2>
+      <p>Begleit-App zum Buch: alle Ausdrücke aus Stufe 1 und 2 zum Anhören mit der vietnamesischen Stimme des Geräts, Nummern wie im Buch, eine Abfrage, drei Szenen als Rollenspiel und eine Übung zum Preise-Hören. Läuft auch offline.</p>
       <span class="go">Öffnen →</span>
     </div>
   </a>
