@@ -24,7 +24,7 @@
 --bg:light-dark(#ffffff,#141010);--ink:light-dark(#1d1613,#f2ebe5);--mut:light-dark(#6a5d56,#b3a69e);
 --sur:light-dark(#f5f1ed,#201a18);--sur2:light-dark(#ebe4de,#2b2320);--line:light-dark(#e2d8d0,#3b312d);
 --red:light-dark(#c2460a,#d98839);--onred:light-dark(#ffffff,#1d1613);--band:light-dark(#c2460a,#5e130b);--onband:#fff7f2;
---yel:light-dark(#e9a300,#ffc94a);--ok:light-dark(#17724a,#5fd39a);--bad:light-dark(#b8261a,#e8956a);
+--sel:light-dark(#1d1613,#4d403a);--onsel:light-dark(#ffffff,#f7efe9);--selok:light-dark(#17724a,#24543f);--onselok:light-dark(#ffffff,#c4f2da);--yel:light-dark(#e9a300,#ffc94a);--ok:light-dark(#17724a,#5fd39a);--bad:light-dark(#b8261a,#e8956a);
 --dv:'Tiro Devanagari Sanskrit','Noto Serif Devanagari','Noto Sans Devanagari',serif;
 --sans:'Noto Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -88,8 +88,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 button:disabled{opacity:.45;cursor:default}
 .chip{padding:7px 12px;min-height:40px;min-width:40px;font-size:14px;border-radius:20px;text-align:center;justify-content:center}
 .chip .cn{display:inline-block;min-width:18px;margin-left:5px;padding:0 5px;border-radius:9px;background:var(--yel);color:#1d1613;font-size:11px;font-weight:800;line-height:18px;text-align:center;vertical-align:1px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip.cdone{border-color:var(--ok);color:var(--ok);font-weight:700}.chip.cdone[aria-pressed=true]{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.chip[aria-pressed=true]{background:var(--sel);color:var(--onsel);border-color:var(--sel)}
+.chip.cdone{border-color:var(--ok);color:var(--ok);font-weight:700}.chip.cdone[aria-pressed=true]{background:var(--selok);color:var(--onselok);border-color:var(--selok)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 input[type=text],select,textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 /* chapter rows */
@@ -123,7 +123,7 @@ input[type=text],select,textarea{font:inherit;font-size:16px;padding:10px 12px;b
 .qi{border-bottom:1px solid var(--line)}.qa .qi>details{border-bottom:0}
 .mctl .mstat{-webkit-appearance:none;appearance:none;width:26px;height:26px;min-height:26px;padding:0;margin:0;border-radius:50%;color:transparent;background:transparent;border:2px dashed #d6ccc3;cursor:pointer;font-size:13px;flex:none}.mctl .mstat[data-c]{color:transparent}.mctl .mstat[data-c]:not([data-c='']){border:2px solid rgba(0,0,0,.15)}.mctl .mstat:hover,.mctl .mdur:hover{border-color:#8f8a86}
 h2>.mctl,h3>.mctl{margin-left:10px;vertical-align:middle;position:relative;top:-2px}
-.mctl .mdur{-webkit-appearance:none;appearance:none;width:26px;height:26px;min-height:26px;padding:0;margin:0;border-radius:50%;color:var(--mut);font-size:13px;cursor:pointer;flex:none;border:2px solid var(--line);background:var(--bg);display:inline-flex;align-items:center;justify-content:center}.mctl .mdur[hidden]{display:none}.mctl .mdur svg{width:16px;height:16px;display:block}.mctl .mdur.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.mctl .mdur{-webkit-appearance:none;appearance:none;width:26px;height:26px;min-height:26px;padding:0;margin:0;border-radius:50%;color:var(--mut);font-size:13px;cursor:pointer;flex:none;border:2px solid var(--line);background:var(--bg);display:inline-flex;align-items:center;justify-content:center}.mctl .mdur[hidden]{display:none}.mctl .mdur svg{width:16px;height:16px;display:block}.mctl .mdur.on{border-color:var(--sel);background:var(--sel);color:var(--onsel)}
 .mstat{font-size:13px;font-weight:600;min-height:32px;padding:3px 8px;margin-left:8px;vertical-align:middle;border-radius:16px;color:var(--ink);font-family:var(--sans)}
 .mstat[data-c=green]{background:#2e9e5b;color:#fff}.mstat[data-c=yellow]{background:#e9b500;color:#1d1613}.mstat[data-c=orange]{background:#d98839;color:#1d1613}.mstat[data-c=red]{background:#d93a2b;color:#fff}.mstat[data-c=blue]{background:#2f6fdb;color:#fff}.mstat[data-c=gray]{background:#8f8a86;color:#fff}
 .selcm{position:absolute;z-index:45;transform:translateX(-50%);background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:8px 14px;min-height:40px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)}
@@ -181,7 +181,7 @@ ul.al{margin:6px 0 0;padding-left:22px}ul.al li{margin:3px 0}.ca p{margin:0 0 4p
 .opts .dv{font-size:1.35em}
 .syl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
 .syl button{font-size:20px;min-width:56px}
-.syl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.syl button[aria-pressed=true]{background:var(--sel);color:var(--onsel)}
 .syl button.right{outline:3px solid var(--ok)}.syl button.wrong{outline:3px solid var(--bad)}
 .progress{height:6px;background:var(--sur2);border-radius:4px;margin-bottom:14px;overflow:hidden}.progress i{display:block;height:100%;background:var(--yel)}
 .done{text-align:center;padding:30px 10px}
@@ -239,7 +239,7 @@ footer .wrap{padding:22px max(5vw,16px);font-size:14px;color:var(--mut)}
 textarea{width:100%;min-height:90px}
 .exnav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px}
 .exnav button{min-width:40px;min-height:36px;padding:2px 6px;font-size:13px}
-.exnav button.ans{background:var(--ink);color:var(--bg)}
+.exnav button.ans{background:var(--sel);color:var(--onsel)}
 .exnav button.cur{outline:3px solid var(--yel)}
 .exhist{display:grid;gap:6px}.exrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) 46px 70px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.exrow .meter{margin:0}
 @media(max-width:600px){.exrow{grid-template-columns:minmax(0,1fr) 46px 70px}.exrow>span:nth-child(2),.exrow .meter{display:none}}
@@ -476,6 +476,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.57 Dark mode: selected chapter chips and other selected buttons are a muted dark tone instead of bright white.
 0.8.56 Reference → Vocabulary: “▶ Learn” at a chapter now starts a session with these words right away (unfinished ones stay queued for the next session); “▶ Practise” when all of them are already being learned.
 0.8.55 Learn buttons for vocabulary: in Reference → Vocabulary each chapter (and its reading words) has “+ Learn”, which puts its unseen words (both directions) first into your next session — beyond the daily new-card limit and even if the chapter is not selected; afterwards they are normal FSRS cards. On each chapter page, “▶ Learn these words now” starts a session with only these words until done.
 0.8.54 Vocabulary: the option “Words from the readings” is a compact checkbox; its explanation opens with the small info icon next to it.
@@ -3473,7 +3474,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.56';
+const VERSION='0.8.57';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
