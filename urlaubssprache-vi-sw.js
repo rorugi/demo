@@ -1,7 +1,7 @@
 // Vietnamesisch für den Urlaub: Service Worker. Hält eine Kopie der App bereit, damit sie auch offline startet.
 // Online kommt die Seite vom Server (so kommen Neuerungen von selbst an), offline aus der Kopie.
 // Der Lernfortschritt liegt im Speicher des Browsers und wird hier nie berührt.
-const CACHE = 'usvi-v1';
+const CACHE = 'usvi-v2';
 const PAGE = './urlaubssprache-vi.html';
 const CORE = [PAGE, './urlaubssprache-vi.webmanifest', './urlaubssprache-vi-icon-32.png', './urlaubssprache-vi-icon-180.png', './urlaubssprache-vi-icon-192.png', './urlaubssprache-vi-icon-512.png', './urlaubssprache-vi-icon-maskable-512.png'];
 
