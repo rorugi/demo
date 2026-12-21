@@ -173,6 +173,8 @@ ul.al{margin:6px 0 0;padding-left:22px}ul.al li{margin:3px 0}.ca p{margin:0 0 4p
 .grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
 .grades button small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
 .grades button.pri small,.pri .mut,.pri small{color:inherit}.hheart{width:.42em;height:.42em;margin-left:.1em;vertical-align:baseline;fill:#e0162b}.grades .g0{border-color:var(--bad)}.grades .g2{border-color:var(--ok)}
+.rob{display:block;margin:12px auto 0;font-size:13.5px;font-weight:600;color:var(--mut);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px}.rob[aria-pressed=true]{color:var(--ok);border-color:var(--ok)}
+.rfl{font-size:18px;margin:0 0 4px}.rfa{margin:0 0 8px;font-size:17px}
 .opts{display:grid;gap:8px}
 .opts button{text-align:left;font-weight:400;padding:12px 14px}
 .opts button.right{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
@@ -368,7 +370,10 @@ span.dv{font-size:1.4em;line-height:1}
 <section class="view band" id="v-settings"><div class="wrap"><div class="stage" style="max-width:760px">
  <h1>Settings</h1>
  <h2>Learning</h2>
-    <p class="row" style="margin-top:10px"><label for="npd">New cards per day</label> <select id="npd"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option><option>50</option></select></p>
+    <p class="row" style="margin-top:10px"><label for="npd">New cards per day</label> <select id="npd"><option value="0">0 · only reviews</option><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option><option>50</option></select></p>
+    <p class="row" style="margin-top:6px"><label><input type="checkbox" id="rosel"> <b>Reading only</b>: understand Sanskrit, don’t produce it</label></p>
+    <p class="small mut" style="margin-top:2px">On: English → Sanskrit and writing letters are paused, and grammar cards are turned round: you see the form and say which form it is and what it means. Nothing is deleted; switch it off and the paused cards continue where they were. Drills and mock exams stay the same.</p>
+    <p class="small" id="roinfo" hidden></p>
     <p class="row" style="margin-top:6px"><label for="ret">Target recall (FSRS desired retention)</label> <select id="ret"><option value="0.85">85% · fewer reviews</option><option value="0.9">90% · recommended</option><option value="0.95">95% · before an exam</option></select></p>
     <p class="row" style="margin-top:6px"><label><input type="checkbox" id="lrep"> After “Good” on a new card, show it once more in the same session</label></p>
     <p class="small mut" style="margin-top:2px">Off: a new card answered “Good” or “Easy” comes back in a few days; only “Again” and “Hard” bring it back today.</p>
@@ -476,6 +481,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.59 Reading only: new setting that pauses English → Sanskrit and letter writing and turns grammar form cards round (see the form, name it and its meaning; progress of the original cards is taken over); per word a button on vocabulary cards does the same for that word. New cards per day can be 0; Settings always shows the stored values.
 0.8.58 Class X / causative example: meaning “wash” added for √kṣal.
 0.8.57 Dark mode: selected chapter chips and other selected buttons are a muted dark tone instead of bright white.
 0.8.56 Reference → Vocabulary: “▶ Learn” at a chapter now starts a session with these words right away (unfinished ones stay queued for the next session); “▶ Practise” when all of them are already being learned.
@@ -2150,13 +2156,43 @@ ATH3.forEach(([r,c,s3,p3,en])=>CARDS.push({id:'a3:'+r,ch:['dviṣ','bhī','śak'
  [['go','go','f',[[0,0],[2,0],[3,0],[5,0],[0,2],[2,2],[5,2]]],['dyo','dyo','f',[[0,0],[2,0],[2,2]]],['path','path','m',[[0,0],[2,0],[3,0],[0,2],[2,2],[3,2]]],['puṃs','puṃs','m',[[0,0],[2,0],[3,0],[3,2],[7,2]]]].forEach(([s,k,g,L])=>L.forEach(([c,n])=>T('d40:'+s+c+n,'40','Irregular nouns',`${DT(s+'-')}<br><b>${CASES[c]} ${NUMF[n]}</b>`,declX(s,k,g,c,n))));
 }
 
+/* ---- reading only: form cards turned round (see the form → say which form and what it means) ---- */
+const RFOF={};
+{const NO=new Set(['r','m','c','d','ve','gr','cs','vs13','vw']);
+ const NK={deva:'a m',vana:'a n',mitra:'a n',nara:'a m',putra:'a m','grāma':'a m','kṣetra':'a n','senā':'ā f','nadī':'ī f','dhī':'rī f','camū':'ū f','bhū':'rū f',marut:'c m','vāc':'c f',jagat:'c n','āpad':'c f','diś':'c f',manas:'as n',sumanas:'as m','cakṣus':'us n','guṇavat':'vant m',mahat:'mahat m',agni:'i m',mati:'i f','vāri':'i n',guru:'u m','pitṛ':'ṛ m','netṛ':'ṛs m','mātṛ':'ṛ f','rājan':'an m','ātman':'an m','nāman':'an n',balin:'in m',vidvas:'vas m','śreyas':'yas m',go:'go f',dyo:'dyo f',path:'path m','puṃs':'puṃs m'};
+ const NEN={'dhī':'thought','camū':'army','bhū':'earth',marut:'wind',sumanas:'benevolent',go:'cow',dyo:'sky',path:'path','puṃs':'man','āpad':'misfortune','netṛ':'leader',deva:'god','yaḥ':'who, which (relative)','kaḥ':'who? which?','eṣaḥ':'this','sarvaḥ':'all, every','anyaḥ':'other','asau / adas':'that (over there)',ena:'him, her, it, this','√paś':'to see','√ṛc':'to praise','√ṛc / arc':'to praise','pātayati':'he/she makes fall','bhārayati':'he/she makes carry'};
+ const HINT_C=['subject: “the …” does it','address: “o …!”','object: “the …” is seen, reached','“by, with …”','“to, for …”','“from, because of …”','“of …”','“in, on, at …”'];
+ const pl=t=>t.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+ const glo=l=>{l=l.replace(/-$/,'');if(NEN[l])return NEN[l];if(l.includes('√')){const full=l.replace('√',''),base=l.split('√')[1];const e=VOC.find(v=>v.root&&v.sa==full);if(e)return e.en;const b=VOC.find(v=>v.root&&v.sa==base);return b?(full==base?b.en:'√'+base+': '+b.en):''}
+  const e=VOC.find(v=>!v.root&&(v.sa.replace(/-$/,'')==l||v.sa.replace(/(aḥ|am)$/,'a')==l))||VOC.find(v=>v.root&&v.f&&(v.f==l||v.f.replace(/t[ie]$/,'')==l));return e?e.en:''};
+ const G=new Map();
+ for(const c of CARDS.slice()){const pre=c.id.split(':')[0];if(c.kind!='type'||NO.has(pre))continue;
+  const bk=c.back(),m=bk.match(/^<div class="a">([\s\S]*?)<\/div>([\s\S]*)$/);if(!m)continue;
+  const i=m[1].match(/<i class="tr">([^<]*)<\/i>/),txt=i?i[1]:pl(m[1]),k=pre=='sw'?'sw '+txt:txt;
+  let g=G.get(k);if(!g)G.set(k,g={c,pre,txt,deva:!!i,o:[]});g.o.push({c,pre,rest:m[2]})}
+ const line=o=>{const c=o.c;let h=c.front.replace(/^<div class="prompt big">|<\/div>$/g,'').replace(/\?$/,'');
+  const nm=h.match(/<i class="tr">([^<]*)-<\/i>[\s\S]*<b>(Nom|Voc|Acc|Ins|Dat|Abl|Gen|Loc)/);const st=nm&&NK[nm[1]]&&!/^(pr|p\d+)$/.test(o.pre)?nm[1]:'';
+  if(st){const [k,g]=NK[st].split(' '),f=o.txt,by=[[],[],[]];for(let n=0;n<3;n++)for(let x=0;x<8;x++)if(String(declX(st,k,g,x,n)).split(/ \/ |\//).includes(f))by[n].push(x);
+   if(by.some(b=>b.length)){const en=(h.match(/“([^”]*)”/)||[])[1]||glo(st);
+    return `<div class="rfl">${DT(st+'-')} (${g}.)${en?` “${esc(en)}”`:''}</div>`+by.map((b,n)=>b.length?`<div class="rfa"><b>${b.map(x=>CASES[x]).join(' / ')} ${NUMF[n]}</b>${b.map(x=>`<div class="small mut">${CASES[x]}: ${HINT_C[x]}</div>`).join('')}</div>`:'').join('')}}
+  if(/^(pr|p22|p36|p39)$/.test(o.pre)&&/m\d\d$/.test(c.id)&&+c.id.slice(-2,-1)>=2)h=h.replace('masc.','masc./neut.').replace('(m.)','(m./n.)');
+  h=h.replace(/^Apply sandhi: /,'').replace(/:?<br>/g,' · ').replace(/ \(stem\)|<span class="mut">\(stem\)<\/span>/g,'').replace(/ · $/,'');
+  const lem=[...h.matchAll(/<i class="tr">([^<]*)<\/i>/g)].map(x=>x[1]);let en='';if(o.pre!='sw'&&!h.includes('“')&&lem.length){en=glo(lem[0])}
+  return `<div class="rfa">${h}${en?` <span class="mut">“${esc(en)}”</span>`:''}</div>${o.pre=='s'?o.rest.replace(/<div class="small"[\s\S]*$/,''):o.rest}`};
+ for(const g of G.values()){const c=g.c,id='rf:'+c.id;g.o.forEach(o=>{o.txt=g.txt;RFOF[o.c.id]=id;o.c.po=1});
+  const end=g.pre=='e'||g.pre=='pea'||g.pre=='pem'||g.pre=='zg',big=g.deva?`<div class="word"${g.txt.length>14?' style="font-size:38px"':''}>${DV(g.txt)}</div><p style="text-align:center;margin-top:-6px"><i class="tr">${esc(g.txt)}</i></p>`:`<div class="word" style="font-family:var(--sans)">${esc(g.txt)}</div>`;
+  CARDS.push({id,ch:c.ch,deck:c.deck+' · recognise',kind:'self',rf:1,rfo:g.o.map(o=>o.c.id),front:big,...(c.say?{say:c.say}:{}),
+   back:()=>{const L=uniq(g.o.map(line));return L.join('')},
+   q:g.pre=='sw'?'Which two words? Undo the sandhi':g.pre=='zg'?'Zero grade: of which root?':end?'Which ending?':g.pre=='s'?'Present stem: of which root? Meaning?':'Which form is it, and what does it mean?'})}
+ CARDS.forEach(c=>{if(/^(ve|w):/.test(c.id))c.po=1})}
+
 const CH_ORDER=Object.fromEntries(CHIDS.map((c,i)=>[c,i]));
 CARDS.sort((a,b)=>CH_ORDER[a.ch]-CH_ORDER[b.ch]);
 const CARD=Object.fromEntries(CARDS.map(c=>[c.id,c]));
 
 /* ================= STATE ================= */
 const KEY='ruppel15-v1';
-const blank=()=>({v:1,cards:{},log:{},exams:[],drill:{},marks:{},comments:{},settings:{newPerDay:15,chs:CHIDS.slice()},updated:0});
+const blank=()=>({v:1,cards:{},log:{},exams:[],drill:{},marks:{},comments:{},rdo:{},settings:{newPerDay:15,chs:CHIDS.slice()},updated:0});
 let S=(()=>{try{const x=JSON.parse(localStorage.getItem(KEY));return x?Object.assign(blank(),x):blank()}catch(e){return blank()}})();
 function migrate(){let ch=false;for(const [id,c] of Object.entries(S.cards)){if(c&&c.S==null){ch=true;if(!c.reps){c.st='relearn';c.S=.4;c.D=6}else{c.st='review';c.S=Math.max(1,c.ivl||1);c.D=clampD(5+(2.5-(c.ease||2.5))*4)}delete c.ease}}if(!S.settings.ret)S.settings.ret=0.9;const c=S.settings.chs||[];if(!S.settings.v2){if(c.length>=6&&!c.includes('6'))S.settings.chs=CHIDS.slice();S.settings.v2=1}if(!S.settings.v3){const N=['11','12','13','14','15','16','17','18','19','20'];const cs=S.settings.chs||[];if(cs.includes('10')||cs.length>=10)S.settings.chs=uniq(cs.concat(N));if(S.settings.exch&&S.settings.exch.includes('10'))S.settings.exch=uniq(S.settings.exch.concat(N));S.settings.v3=1}if(!S.settings.v4){const cs=S.settings.chs||[];if(cs.includes('20'))S.settings.chs=uniq(cs.concat(['W']));S.settings.v4=1}if(!S.settings.v5){const cs=S.settings.chs||[];if(cs.includes('W'))S.settings.chs=uniq(cs.concat(['Y']));S.settings.v5=1;ch=true}if(!S.settings.v6){const cs=S.settings.chs||[];if(cs.includes('Y'))S.settings.chs=uniq(cs.concat(['Y2','Y3']));S.settings.v6=1;ch=true}if(!S.settings.v7){const cs=S.settings.chs||[];if(cs.includes('W')||cs.includes('Y'))S.settings.chs=uniq(cs.concat(['V']));S.settings.v7=1;ch=true}if(ch){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}
 let dbRef=null,exRef=null,examsDirty=false,writing=false,again=false,wt=null;
@@ -2178,10 +2214,17 @@ async function initSync(){
 const dayKey=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const todayLog=()=>S.log[dayKey()]||(S.log[dayKey()]={r:0,n:0,ok:0,d:0});
 const MASTD=()=>7*(+((S.settings||{}).mastW)||2);const mastery=id=>{const c=S.cards[id];return c&&c.st=='review'?Math.min(1,(c.S||0)/MASTD()):0};
-function chMastery(ch){const cs=CARDS.filter(c=>c.ch==ch);return cs.reduce((s,c)=>s+mastery(c.id),0)/cs.length}
-function chSeen(ch){const cs=CARDS.filter(c=>c.ch==ch);return [cs.filter(c=>S.cards[c.id]).length,cs.length]}
-function dueList(chs){const now=Date.now();return CARDS.filter(c=>chs.includes(c.ch)&&S.cards[c.id]&&S.cards[c.id].due<=now)}
-function newLeft(){return Math.max(0,(+S.settings.newPerDay||15)-(todayLog().n||0))}
+function chMastery(ch){const cs=LCARDS().filter(c=>c.ch==ch);return cs.reduce((s,c)=>s+mastery(c.id),0)/cs.length}
+function chSeen(ch){const cs=LCARDS().filter(c=>c.ch==ch);return [cs.filter(c=>S.cards[c.id]).length,cs.length]}
+/* reading only: which cards are in use right now */
+const roOn=()=>!!(S.settings||{}).ro;
+const rdoOn=k=>{const r=(S.rdo||{})[k];return !!(r&&r.on)};
+const live=c=>{if(!c)return false;if(roOn())return !c.po;if(c.rf)return false;return !(c.id.startsWith('ve:')&&rdoOn(c.id.slice(3)))};
+const LCARDS=()=>CARDS.filter(live);
+const liveIds=ids=>uniq(ids.map(id=>live(CARD[id])?id:(roOn()&&RFOF[id])||null).filter(Boolean));
+function roSeed(){if(!roOn())return;CARDS.forEach(c=>{if(!c.rf||S.cards[c.id])return;const o=c.rfo.map(id=>S.cards[id]).filter(Boolean).sort((a,b)=>a.due-b.due)[0];if(o)S.cards[c.id]=Object.assign({},o)})}
+function dueList(chs){const now=Date.now();return LCARDS().filter(c=>chs.includes(c.ch)&&S.cards[c.id]&&S.cards[c.id].due<=now)}
+function newLeft(){return Math.max(0,(S.settings.newPerDay==null?15:+S.settings.newPerDay||0)-(todayLog().n||0))}
 function streak(){let s=0,t=Date.now();if(!(S.log[dayKey(t)]||{}).r)t-=864e5;while((S.log[dayKey(t)]||{}).r){s++;t-=864e5}return s}
 /* FSRS-5 (Free Spaced Repetition Scheduler, open-spaced-repetition) — default parameters */
 const FW=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
@@ -2514,7 +2557,7 @@ document.addEventListener('keydown',e=>{
 
 /* ================= TODAY ================= */
 function renderToday(){
- const _lq=lqCards(),_lqs=new Set(_lq.map(c=>c.id)),due=dueList(CHIDS).length,nl=_lq.length+Math.min(newLeft(),CARDS.filter(c=>!S.cards[c.id]&&!_lqs.has(c.id)).length);
+ const _lq=lqCards(),_lqs=new Set(_lq.map(c=>c.id)),due=dueList(CHIDS).length,nl=_lq.length+Math.min(newLeft(),LCARDS().filter(c=>!S.cards[c.id]&&!_lqs.has(c.id)).length);
  $('#todaybox').innerHTML=`<div><div class="k">${due}</div><div class="l">reviews due</div></div><div><div class="k">${nl}</div><div class="l">new cards today</div></div><div><div class="k">${streak()}</div><div class="l">day streak</div></div><div class="act"><a class="btn pri" href="#review" style="text-decoration:none">${due+nl?'Start today’s session':'Done for today — keep learning'}</a><a class="btn" href="#drill" style="text-decoration:none">Drill</a><a class="btn" href="#exam" style="text-decoration:none">Mock exam</a><a class="btn" href="#overview" style="text-decoration:none">Overview</a></div>`;
  $('#aks').innerHTML=LETTERS.map(l=>{const m=(mastery('r:'+l)+mastery('w:'+l))/2;const seen=S.cards['r:'+l]||S.cards['w:'+l];return `<button type="button" data-l="${l}" style="opacity:${seen?(.5+.5*m).toFixed(2):.34}" aria-label="${l}">${dev(sylOf(l))}</button>`}).join('');
  $('#chs').innerHTML=CHAPS.map(c=>{const m=Math.round(chMastery(c.id)*100);const [s,t]=chSeen(c.id);return `<div class="chrow"><div class="num">${c.id}</div><div><b>${esc(c.t)}</b><div class="small mut">${esc(c.s)} · ${s}/${t} cards started</div><div class="meter" title="${m}% mastered"><i style="width:${m}%"></i></div></div><div class="row"><a class="btn chip" href="#learn-${c.id.toLowerCase()}" style="text-decoration:none">Notes</a><button class="chip" data-revch="${c.id}">Review</button><button class="chip" data-drillch="${c.id}">Drill</button></div></div>`}).join('');
@@ -2522,11 +2565,14 @@ function renderToday(){
  $('#week').innerHTML=days.map(t=>{const L=S.log[dayKey(t)]||{};return `<div><b class="${L.r||L.d?'on':''}" title="${(L.r||0)} reviews, ${(L.d||0)} drill answers"></b>${new Date(t).toLocaleDateString(undefined,{weekday:'short'})}</div>`}).join('');
  const last=S.exams[S.exams.length-1];
  $('#readiness').innerHTML=last?`<p><b>Last mock exam:</b> ${last.score}% <span class="mut small">(${new Date(last.t).toLocaleDateString()})</span></p>`:`<p class="mut">No mock exam yet. Take one once you have started every chapter — it shows where to focus.</p>`;
- $('#npd').value=String(S.settings.newPerDay);$('#ret').value=String(S.settings.ret||0.9);$('#lrep').checked=!!S.settings.learnRepeat;
+ $('#npd').value=String(S.settings.newPerDay);$('#ret').value=String(S.settings.ret||0.9);$('#lrep').checked=!!S.settings.learnRepeat;roInfo();
 }
 document.addEventListener('click',e=>{const a=e.target.closest('#aks [data-l]');if(a){const l=a.dataset.l;const y=sylOf(l);say(dev(y));$('#akcap').innerHTML=`<b class="dv" style="font-size:22px">${dev(y)}</b> ${esc(y)} — ${esc(HINT[l]||'')}${OTHERL[l]?' · '+OTHERL[l]:''}`}
  const r=e.target.closest('[data-revch]');if(r){S.settings.chs=[r.dataset.revch];save();location.hash='review'}
  const d=e.target.closest('[data-drillch]');if(d){drillSel=new Set(TOPICS.filter(t=>topicChs(t).includes(d.dataset.drillch)));location.hash='drill';renderDrill(true)}});
+function roInfo(){const x=$('#rosel');if(!x)return;x.checked=roOn();$('#npd').value=String(S.settings.newPerDay==null?15:S.settings.newPerDay);$('#ret').value=String(S.settings.ret||0.9);$('#lrep').checked=!!S.settings.learnRepeat;const n=Object.values(S.rdo||{}).filter(r=>r&&r.on).length,p=$('#roinfo');p.hidden=!n;p.innerHTML=n?`${n} word${n>1?'s':''} set to reading only on the cards. <button type="button" id="roclr">Ask both directions again for all</button>`:''}
+$('#rosel').onchange=e=>{S.settings.ro=e.target.checked;roSeed();sess=null;save();updNav();renderToday();toast(e.target.checked?'Reading only is on':'Both directions are asked again',2500)};
+document.addEventListener('click',e=>{if(!e.target.closest('#roclr'))return;const t=Date.now();for(const k in S.rdo)if(S.rdo[k]&&S.rdo[k].on)S.rdo[k]={on:0,t};save();updNav();roInfo()});
 $('#lrep').onchange=e=>{S.settings.learnRepeat=e.target.checked;save();toast(e.target.checked?'New cards rated Good come back once more today':'New cards rated Good go straight to the review schedule')};
 $('#ret').onchange=e=>{S.settings.ret=+e.target.value;save();toast('New intervals use '+Math.round(S.settings.ret*100)+'% target recall')};
 $('#npd').onchange=e=>{S.settings.newPerDay=+e.target.value;save();renderToday();updNav()};
@@ -2550,10 +2596,10 @@ function mergeProgress(x,quiet){if(!x||typeof x!='object'||typeof x.cards!='obje
  for(const [d,l] of Object.entries(x.log||{})){const m=S.log[d]||(S.log[d]={});for(const k of ['r','n','ok','d'])m[k]=Math.max(m[k]||0,+l[k]||0)}
  for(const e of (x.exams||[])){if(!e||!e.t)continue;const m=S.exams.find(y=>y.t==e.t);if(!m)S.exams.push(e);else if(!m.items&&e.items)m.items=e.items}pruneExams();examsDirty=true;
  if(Array.isArray(x.recent)){const M=new Map();for(const r of [...x.recent,...(S.recent||[])]){if(!r||typeof r.q!='string'||!r.q.trim()||r.q.length>60)continue;const k=rkey(r.q),m=M.get(k);if(!m||(+r.t||0)>(+m.t||0))M.set(k,{q:r.q,t:+r.t||0,...(r.pin?{pin:true}:{})})}S.recent=[...M.values()].sort((a,b)=>b.t-a.t);pruneRecent()}
- for(const k of ['marks','comments'])for(const [id,v] of Object.entries(x[k]||{})){if(!v||typeof v!='object')continue;const m=S[k][id];if(!m||(v.t||0)>(m.t||0))S[k][id]=v}
+ S.rdo=S.rdo||{};for(const k of ['marks','comments','rdo'])for(const [id,v] of Object.entries(x[k]||{})){if(!v||typeof v!='object')continue;const m=S[k][id];if(!m||(v.t||0)>(m.t||0))S[k][id]=v}
  for(const [t,d] of Object.entries(x.drill||{})){if(!S.drill[t]||(d.t||0)>(S.drill[t].t||0))S.drill[t]=d}
  if(x.time&&x.time.d){S.time=S.time||{d:{}};for(const [k,v] of Object.entries(x.time.d)){const m=S.time.d[k]||(S.time.d[k]=[0,0]);if(Array.isArray(v)){m[0]=Math.max(m[0],+v[0]||0);m[1]=Math.max(m[1],+v[1]||0)}}}
- migrate();if(!quiet)save();else{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}return {added,updated}}
+ migrate();roSeed();if(!quiet)save();else{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}return {added,updated}}
 $('#loadfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const x=JSON.parse(await f.text());const r=mergeProgress(x);route();progMsg(`Loaded ${f.name}: ${r.added} new and ${r.updated} newer cards taken over.`)}catch(err){progMsg('That file is not a progress file from this site.')}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-prog]');if(!b)return;if(b.dataset.prog=='save')saveProgress();else $('#loadfile').click()});
 $('#exp').onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);$('#datamsg').textContent='Progress copied — paste it somewhere safe.'}catch(e){$('#imp').value=t;$('#datamsg').textContent='Copy the text in the box above.'}};
@@ -3176,15 +3222,15 @@ setTopH();window.addEventListener('resize',setTopH);if(window.ResizeObserver){co
 
 /* ================= REVIEW ================= */
 let sess=null;
-function contBlock(chs){const fresh=CARDS.filter(c=>chs.includes(c.ch)&&!S.cards[c.id]).length;const now=Date.now();const learned=CARDS.filter(c=>chs.includes(c.ch)&&S.cards[c.id]&&S.cards[c.id].due>now).length;
+function contBlock(chs){const fresh=LCARDS().filter(c=>chs.includes(c.ch)&&!S.cards[c.id]).length;const now=Date.now();const learned=LCARDS().filter(c=>chs.includes(c.ch)&&S.cards[c.id]&&S.cards[c.id].due>now).length;
  const lab=chs.length==CHIDS.length?'all chapters':(chs.length==1?'chapter ':'chapters ')+chs.join(', ');
  if(!fresh&&!learned)return `<div class="cont"><p class="mut">Nothing studied yet in ${lab}. Pick other chapters above.</p></div>`;
  return `<div class="cont"><p><b>Keep going with ${esc(lab)}</b> <span class="mut small">(pick chapters above)</span></p><div class="row">${fresh?`<button class="pri" data-more="new">Learn 10 more new cards</button>`:''}${learned?`<button data-more="practice">Practise learned cards (${Math.min(20,learned)})</button>`:''}</div><p class="small mut">New cards go into your normal schedule. Practice doesn’t move any card’s next review unless you get it wrong (“Again”).</p></div>`}
-function chDone(ids){return !dueList(ids).length&&CARDS.some(c=>ids.includes(c.ch)&&S.cards[c.id])}
+function chDone(ids){return !dueList(ids).length&&LCARDS().some(c=>ids.includes(c.ch)&&S.cards[c.id])}
 
 const vqk=v=>(v.id||v.sa)+(v.root?'√':'')+(v.st?'-':'');
-function lqCards(){if(!Array.isArray(S.lq))return [];S.lq=S.lq.filter(id=>!S.cards[id]);return S.lq.map(id=>CARD[id]).filter(Boolean)}
-function vwIds(ch,rd){return VOC.filter(v=>v.ch==ch&&!v.pron&&(rd?v.rd:!v.rd)).flatMap(v=>['vs:'+vqk(v),'ve:'+vqk(v)]).filter(id=>CARD[id])}
+function lqCards(){if(!Array.isArray(S.lq))return [];S.lq=S.lq.filter(id=>!S.cards[id]);return S.lq.map(id=>CARD[id]).filter(live)}
+function vwIds(ch,rd){return VOC.filter(v=>v.ch==ch&&!v.pron&&(rd?v.rd:!v.rd)).flatMap(v=>['vs:'+vqk(v),'ve:'+vqk(v)]).filter(id=>live(CARD[id]))}
 function vqState(ch,rd){const ids=vwIds(ch,rd),un=ids.filter(id=>!S.cards[id]);if(!ids.length)return null;if(!un.length)return 'seen';const q=new Set(S.lq||[]);return un.every(id=>q.has(id))?'queued':'open'}
 function vqBtn(ch,rd){const st=vqState(ch,rd);if(!st)return '';const lab=st=='seen'?'▶ Practise':'▶ Learn';return `<button type="button" class="vqb${st=='seen'?' vqdone':''}" data-vq="${ch}"${rd?' data-vqrd="1"':''} title="${st=='seen'?'All these words are already in your learning — practise them now':'Start a session with these words now; unfinished ones come first in your next session'}">${lab}</button>`}
 function vqAdd(ids){const q=new Set(S.lq||[]);let n=0;ids.forEach(id=>{if(!S.cards[id]&&!q.has(id)){q.add(id);n++}});S.lq=[...q];save();return n}
@@ -3196,7 +3242,7 @@ document.addEventListener('click',e=>{
 function renderReviewHome(keep){
  const chs=Array.isArray(S.settings.chs)?S.settings.chs:CHIDS;
  $('#revch').innerHTML=`<span class="small mut">Chapters:</span>`+CHAPS.map(c=>{const d=dueList([c.id]).length;const ok=!d&&chDone([c.id]);return `<button class="chip${ok?' cdone':''}" aria-pressed="${chs.includes(c.id)}" data-rc="${c.id}"${d?` aria-label="Chapter ${c.id}, ${d} due" title="${d} due"`:(ok?` aria-label="Chapter ${c.id}, all done" title="Nothing due"`:'')}>${c.id}${d?`<span class="cn">${d}</span>`:''}</button>`}).join('')+(()=>{const d=dueList(CHIDS).length;const all=chs.length==CHIDS.length,ok=!d&&chDone(CHIDS);return `<button class="chip${ok?' cdone':''}" data-rc="all" aria-pressed="${all}" title="${all?'Deselect all chapters':'Select all chapters'}">All${d?`<span class="cn">${d}</span>`:''}</button>`})();
- const lqc=lqCards(),lqs=new Set(lqc.map(c=>c.id)),due=dueList(chs).length,fresh=CARDS.filter(c=>chs.includes(c.ch)&&!S.cards[c.id]&&!lqs.has(c.id)).length;const nl=lqc.length+Math.min(newLeft(),fresh);
+ const lqc=lqCards(),lqs=new Set(lqc.map(c=>c.id)),due=dueList(chs).length,fresh=LCARDS().filter(c=>chs.includes(c.ch)&&!S.cards[c.id]&&!lqs.has(c.id)).length;const nl=lqc.length+Math.min(newLeft(),fresh);
  const oth=dueList(CHIDS).filter(c=>!chs.includes(c.ch));const othCh=CHIDS.filter(c=>oth.some(x=>x.ch==c));
  $('#revinfo').innerHTML=`${due} due · ${nl} new available today (${fresh} unseen in the selected chapters${lqc.length?`; ${lqc.length} cards queued from the vocabulary`:''}).`+(oth.length?` <b style="color:var(--red)">${oth.length} more due in chapter${othCh.length>1?'s':''} ${othCh.join(', ')}.</b>`:'');
  const othBtn=oth.length?`<div class="cont" style="border-top:0;margin-top:0;padding-top:0"><button class="pri" data-othdue="1">Review the ${oth.length} card${oth.length>1?'s':''} due in chapter${othCh.length>1?'s':''} ${othCh.join(', ')}</button></div>`:'';
@@ -3207,10 +3253,10 @@ $('#revstage').addEventListener('click',e=>{const o=e.target.closest('[data-othd
 $('#revch').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;let chs=new Set(Array.isArray(S.settings.chs)?S.settings.chs:CHIDS);const id=b.dataset.rc;if(id=='all')chs=chs.size==CHIDS.length?new Set():new Set(CHIDS);else{chs.has(id)?chs.delete(id):chs.add(id)}S.settings.chs=CHIDS.filter(c=>chs.has(c));save();sess=null;renderReviewHome()});
 function startSess(chs,mode,ids){
  const now=Date.now();let q;
- if(mode=='nug'){const cs=ids.map(id=>CARD[id]);q=cs.filter(c=>!S.cards[c.id]||S.cards[c.id].due<=now);if(!q.length){q=shuffle(cs);mode='practice'}}
- else if(mode=='practice'){q=CARDS.filter(c=>chs.includes(c.ch)&&S.cards[c.id]&&S.cards[c.id].due>now).sort((a,b)=>(S.cards[a.id].ivl-S.cards[b.id].ivl)||(S.cards[a.id].due-S.cards[b.id].due)).slice(0,20);q=shuffle(q)}
+ if(mode=='nug'){const cs=liveIds(ids).map(id=>CARD[id]);q=cs.filter(c=>!S.cards[c.id]||S.cards[c.id].due<=now);if(!q.length){q=shuffle(cs);mode='practice'}}
+ else if(mode=='practice'){q=LCARDS().filter(c=>chs.includes(c.ch)&&S.cards[c.id]&&S.cards[c.id].due>now).sort((a,b)=>(S.cards[a.id].ivl-S.cards[b.id].ivl)||(S.cards[a.id].due-S.cards[b.id].due)).slice(0,20);q=shuffle(q)}
  else{const due=mode=='new'?[]:dueList(chs).sort((a,b)=>S.cards[a.id].due-S.cards[b.id].due);
-  const LQ=(mode=='new'||!mode)?lqCards():[],lqs=new Set(LQ.map(c=>c.id));const fresh=LQ.concat(CARDS.filter(c=>chs.includes(c.ch)&&!S.cards[c.id]&&!lqs.has(c.id)).slice(0,mode=='new'?Math.max(0,10-LQ.length):newLeft()));
+  const LQ=(mode=='new'||!mode)?lqCards():[],lqs=new Set(LQ.map(c=>c.id));const fresh=LQ.concat(LCARDS().filter(c=>chs.includes(c.ch)&&!S.cards[c.id]&&!lqs.has(c.id)).slice(0,mode=='new'?Math.max(0,10-LQ.length):newLeft()));
   q=[];let i=0,j=0;while(i<due.length||j<fresh.length){for(let k=0;k<3&&i<due.length;k++)q.push(due[i++]);if(j<fresh.length)q.push(fresh[j++])}}
  sess={q:q.slice(0,120).map(c=>c.id),done:0,ok:0,mode:mode=='nug'?'':(mode||''),chs};
  showCard()}
@@ -3229,10 +3275,15 @@ function showCard(){
  f.onsubmit=e=>{e.preventDefault();if(shown)return;shown=true;let sug=null,fb='';
   if(card.kind=='type'){const ok=same(inp.value,card.ans);inp.disabled=true;sug=ok?2:0;fb=`<div class="fb ${ok?'ok':'no'}">${ok?'Correct':'Not quite'}${!ok&&inp.value?` <span class="small mut">you typed “${esc(norm(inp.value))}”</span>`:''}</div>`}
   f.querySelector('button[type=submit]')?.setAttribute('disabled','');
-  $('#cans').innerHTML=`<div class="answer">${fb}${card.back()}</div><div class="grades">${['Again','Hard','Good','Easy'].map((g,i)=>`<button type="button" class="g${i}${sug===i?' pri':''}" data-gr="${i}">${i+1} · ${g}<small>${sess.mode=='practice'&&i>0?'no change':preview(card,i)}</small></button>`).join('')}</div>`;
+  $('#cans').innerHTML=`<div class="answer">${fb}${card.back()}</div><div class="grades">${['Again','Hard','Good','Easy'].map((g,i)=>`<button type="button" class="g${i}${sug===i?' pri':''}" data-gr="${i}">${i+1} · ${g}<small>${sess.mode=='practice'&&i>0?'no change':preview(card,i)}</small></button>`).join('')}</div>${robBtn(card)}`;
   if(card.say&&card.kind=='type'&&card.ch=='1')say(card.say,true);
   ($('#cans').querySelector('.pri')||$('#cans').querySelector('[data-gr="2"]')).focus()};
- $('#revstage').onclick=e=>{const b=e.target.closest('[data-gr]');if(!b)return;doGrade(+b.dataset.gr)}}
+ $('#revstage').onclick=e=>{const ro=e.target.closest('[data-rob]');if(ro){robTap(card,ro);return}const b=e.target.closest('[data-gr]');if(!b)return;doGrade(+b.dataset.gr)}}
+function robBtn(c){if(roOn()||!/^v[se]:/.test(c.id)||!CARD['ve:'+c.id.slice(3)])return '';const on=rdoOn(c.id.slice(3));return `<button type="button" class="rob" data-rob aria-pressed="${on}">${on?'✓ Reading only · tap to undo':'Reading only for this word'}</button>`}
+function robTap(c,b){const k=c.id.slice(3),on=!rdoOn(k);S.rdo=S.rdo||{};S.rdo[k]={on:on?1:0,t:Date.now()};
+ if(on){const v='ve:'+k;if(sess){const cur=sess.q[0]===v;sess.q=sess.q.filter(x=>x!==v);if(sess.later)sess.later=sess.later.filter(x=>x!==v);save();updNav();toast('Paused: you’ll only be asked what this word means.',2600);if(cur){showCard();return}}}
+ else{save();updNav();toast('Both directions are asked again for this word.',2600)}
+ b.outerHTML=robBtn(c)}
 function doGrade(g){const id=sess.q.shift();sess.last=id;const card=CARD[id];const first=!sess.seen?.has(id);sess.seen=sess.seen||new Set();
  const keepPlan=sess.mode=='practice'&&g>0;if(keepPlan){const L=todayLog();L.r++;L.ok++;S.cards[id].last=Date.now();save()}else grade(card,g);if(first){sess.done++;if(g>0)sess.ok++}sess.seen.add(id);
  {const st=S.cards[id]&&S.cards[id].st;if(!keepPlan&&(st=='learn'||st=='relearn')){(sess.later=sess.later||[]).push(id)}}
@@ -3475,7 +3526,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.58';
+const VERSION='0.8.59';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
@@ -3511,7 +3562,7 @@ const fmtDur=s=>{s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s%36
 function renderStats(){window.__timeTick&&window.__timeTick();if(!S.time||!S.time.d)S.time={d:{}};const D=S.time.d,keys=Object.keys(D).sort();const sum=(ks,i)=>ks.reduce((a,k)=>a+((D[k]||[0,0])[i]||0),0);
  const today=dayKey(),days=[];for(let i=13;i>=0;i--)days.push(dayKey(Date.now()-i*864e5));const wk=days.slice(-7);
  const active=keys.filter(k=>D[k][0]>=60);let streak=0;for(let i=0;;i++){const k=dayKey(Date.now()-i*864e5);if(D[k]&&D[k][0]>=60)streak++;else if(i>0)break;else continue;if(i>3650)break}
- const L=S.log||{},rev=Object.values(L).reduce((a,l)=>a+(+l.r||0),0),revT=(L[today]&&+L[today].r)||0;const seen=Object.keys(S.cards).length;
+ const L=S.log||{},rev=Object.values(L).reduce((a,l)=>a+(+l.r||0),0),revT=(L[today]&&+L[today].r)||0;const LC=LCARDS(),seen=LC.filter(c=>S.cards[c.id]).length;
  const nl=NUGS.filter(n=>{const st=nugState(n);return st=='done'||st=='master'}).length;
  const max=Math.max(60,...days.map(k=>(D[k]||[0])[0]));
  $('#statbody').innerHTML=`<div class="stgrid">
@@ -3520,7 +3571,7 @@ function renderStats(){window.__timeTick&&window.__timeTick();if(!S.time||!S.tim
   <div><b>${fmtDur(sum(keys,0))}</b><span>learning in total</span></div><div><b>${fmtDur(sum(keys,1))}</b><span>flashcards in total</span></div>
   <div><b>${active.length}</b><span>days you learned</span></div><div><b>${streak}</b><span>day streak</span></div>
   <div><b>${revT}</b><span>cards reviewed today</span></div><div><b>${rev}</b><span>reviews in total</span></div>
-  <div><b>${seen}</b><span>of ${CARDS.length} cards started</span></div><div><b>${nl}</b><span>of ${NUGS.length} nuggets learned</span></div></div>
+  <div><b>${seen}</b><span>of ${LC.length} cards started</span></div><div><b>${nl}</b><span>of ${NUGS.filter(n=>nugState(n)!='off').length} nuggets learned</span></div></div>
   <h3 style="margin:0">Last 14 days</h3><div class="stkey"><span><i></i>learning</span><span><i class="c"></i>of which flashcards</span></div>
   <div class="stbars" role="img" aria-label="Minutes per day, last 14 days">${(()=>{const ref=[60,120,300,600,900,1200,1800,2700,3600,5400,7200,10800,14400,21600].reduce((a,b)=>Math.abs(b-max/2)<Math.abs(a-max/2)?b:a);return `<span class="stref" style="bottom:${ref/max*100}%"><em>${ref>=3600?ref/3600+' h':ref/60+' min'}</em></span>`})()}${days.map(k=>{const [l,c]=D[k]||[0,0];return `<div title="${k}: ${fmtDur(l)} learning, ${fmtDur(c)} flashcards"><i class="c" style="height:${c/max*100}%"></i><i style="height:${Math.max(0,l-c)/max*100}%"></i></div>`}).join('')}</div>
   <div class="stlab">${days.map(k=>`<span>${+k.slice(-2)}</span>`).join('')}</div>`}
@@ -3538,7 +3589,7 @@ const NUGS=[];
  const DECLN={dm:'deva-',df:'senā-'};
  for(const ch of CHIDS){
   const groups=new Map();
-  for(const c of CARDS){if(c.ch!=ch||used.has(c.id)||c.id.startsWith('vs:')||c.id.startsWith('ve:'))continue;
+  for(const c of CARDS){if(c.ch!=ch||c.rf||used.has(c.id)||c.id.startsWith('vs:')||c.id.startsWith('ve:'))continue;
    let key=c.deck;const pre=c.id.split(':')[0];if(DECLN[pre])key='decl:'+pre+':'+c.id.slice(-1);else if(pre=='dn')key='decl:dn';
    if(!groups.has(key))groups.set(key,[]);groups.get(key).push(c.id)}
   for(const [key,ids] of groups){
@@ -3547,29 +3598,29 @@ const NUGS=[];
    const k=SIZE[key]||6,tot=Math.ceil(ids.length/k);for(let i=0;i<tot;i++)add(ch,tot>1?`${key} ${i+1}/${tot}`:key,ids.slice(i*k,i*k+k))}
   const vs=VOC.filter(v=>v.ch==ch&&!v.pron&&!v.rd);for(let i=0;i<vs.length;i+=10){const part=vs.slice(i,i+10);add(ch,`Vocabulary ${i+1}–${i+part.length}: ${part.map(v=>vshow(v)).join(', ')}`,part.flatMap(v=>['vs:'+vkey(v),'ve:'+vkey(v)]))}
   const rv=VOC.filter(v=>v.ch==ch&&v.rd);for(let i=0;i<rv.length;i+=10){const part=rv.slice(i,i+10);add(ch,`Reading words ${i+1}–${i+part.length}: ${part.map(v=>vshow(v)).join(', ')}`,part.flatMap(v=>['vs:'+vkey(v),'ve:'+vkey(v)]))}}}
-function nugState(n){const cs=n.ids.map(id=>S.cards[id]);const seen=cs.filter(Boolean);if(!seen.length)return 'todo';
+function nugState(n){const ids=liveIds(n.ids);if(!ids.length)return 'off';const cs=ids.map(id=>S.cards[id]);const seen=cs.filter(Boolean);if(!seen.length)return 'todo';
  if(seen.length<cs.length||seen.some(c=>c.st!='review'))return 'part';
  return seen.every(c=>(c.S||0)>=MASTD())?'master':'done'}
 let ovSel=null,pendingStart=null;
 function renderOverview(){
  {const m=$('#mastw');if(m){m.value=String(+((S.settings||{}).mastW)||2);if(!m.dataset.on){m.dataset.on=1;m.onchange=()=>{S.settings.mastW=+m.value;save();renderOverview()}}}}
- const st=NUGS.map(nugState);const tot=NUGS.length;const done=st.filter(x=>x=='done'||x=='master').length,mast=st.filter(x=>x=='master').length,part=st.filter(x=>x=='part').length;
+ const st=NUGS.map(nugState);const tot=st.filter(x=>x!='off').length;const done=st.filter(x=>x=='done'||x=='master').length,mast=st.filter(x=>x=='master').length,part=st.filter(x=>x=='part').length;
  const hereIdx=st.findIndex(x=>x=='todo'||x=='part');
  $('#ovsum').innerHTML=`<div><div class="k">${done}<span class="mut" style="font-size:.5em"> / ${tot}</span></div><div class="l">nuggets learned</div></div><div><div class="k">${part}</div><div class="l">in progress</div></div><div><div class="k">${mast}</div><div class="l">mastered</div></div><div><div class="k">${hereIdx<0?'—':'Ch '+NUGS[hereIdx].ch}</div><div class="l">${hereIdx<0?'all learned':'you are here'}</div></div><div class="bar"><div class="meter" title="${Math.round(done/tot*100)}% learned"><i style="width:${(done/tot*100).toFixed(1)}%"></i></div></div>`;
- $('#ovlist').innerHTML=CHAPS.map(c=>{const idx=NUGS.map((n,i)=>i).filter(i=>NUGS[i].ch==c.id);const d=idx.filter(i=>st[i]=='done'||st[i]=='master').length;
+ $('#ovlist').innerHTML=CHAPS.map(c=>{const idx=NUGS.map((n,i)=>i).filter(i=>NUGS[i].ch==c.id&&st[i]!='off');const d=idx.filter(i=>st[i]=='done'||st[i]=='master').length;
   return `<div class="ovch" id="ov-${c.id.toLowerCase()}"><h3>${c.id} · ${esc(c.t)} <span class="mut">${d}/${idx.length} learned</span>${NUGS[hereIdx]&&NUGS[hereIdx].ch==c.id?'<span class="here-lab">you are here</span>':''}</h3><div class="nugs">${idx.map(i=>`<button type="button" class="nug s-${st[i]}${i==hereIdx?' here':''}${/^Vocabulary /.test(NUGS[i].name)?' voc':''}" data-nug="${i}" aria-pressed="${i===ovSel}" title="${esc(plain(NUGS[i].name))}" aria-label="${esc(plain(NUGS[i].name))}: ${({todo:'not started',part:'in progress',done:'learned',master:'mastered'})[st[i]]}"></button>`).join('')}</div><div class="nugd" id="nugd-${c.id.toLowerCase()}"></div></div>`}).join('');
  if(ovSel!==null)showNug(ovSel)}
 function showNug(i){ovSel=i;const n=NUGS[i];const st=nugState(n);const now=Date.now();
  document.querySelectorAll('#ovlist [data-nug]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.nug===i));
  document.querySelectorAll('.nugd').forEach(d=>d.innerHTML='');
- const cs=n.ids.map(id=>S.cards[id]);const seen=cs.filter(Boolean).length,due=cs.filter(c=>c&&c.due<=now).length;
+ const nids=liveIds(n.ids);if(!nids.length){ovSel=null;return}const cs=nids.map(id=>S.cards[id]);const seen=cs.filter(Boolean).length,due=cs.filter(c=>c&&c.due<=now).length;
  const next=cs.filter(c=>c&&c.due>now).map(c=>c.due).sort((a,b)=>a-b)[0];
- const el=$('#nugd-'+n.ch.toLowerCase());el.innerHTML=`<div class="box"><b>${esc(plain(n.name))}</b><p class="small mut" style="margin:4px 0 10px">${n.ids.length} card${n.ids.length>1?'s':''} · ${seen} started${due?` · ${due} due now`:''}${next&&!due?` · next review in ${ivlText((next-now)/DAY)}`:''} · ${({todo:'not started',part:'in progress',done:'learned',master:'mastered'})[st]}</p><div class="row"><button class="pri" data-nugstudy="${i}">${seen<n.ids.length||due?'Study this nugget':'Practise this nugget'}</button><a class="btn chip" style="text-decoration:none" href="#learn-${n.ch.toLowerCase()}">Chapter ${n.ch} notes</a></div></div>`}
+ const el=$('#nugd-'+n.ch.toLowerCase());el.innerHTML=`<div class="box"><b>${esc(plain(n.name))}</b><p class="small mut" style="margin:4px 0 10px">${nids.length} card${nids.length>1?'s':''} · ${seen} started${due?` · ${due} due now`:''}${next&&!due?` · next review in ${ivlText((next-now)/DAY)}`:''} · ${({todo:'not started',part:'in progress',done:'learned',master:'mastered'})[st]}</p><div class="row"><button class="pri" data-nugstudy="${i}">${seen<nids.length||due?'Study this nugget':'Practise this nugget'}</button><a class="btn chip" style="text-decoration:none" href="#learn-${n.ch.toLowerCase()}">Chapter ${n.ch} notes</a></div></div>`}
 $('#ovlist').addEventListener('click',e=>{const b=e.target.closest('[data-nug]');if(b){const i=+b.dataset.nug;if(ovSel===i){ovSel=null;b.setAttribute('aria-pressed','false');$('#nugd-'+NUGS[i].ch.toLowerCase()).innerHTML=''}else showNug(i);return}
  const s=e.target.closest('[data-nugstudy]');if(s){pendingStart=NUGS[+s.dataset.nugstudy];location.hash='review'}});
 
 /* ================= ROUTER ================= */
-function updNav(){const _lq=lqCards(),_lqs=new Set(_lq.map(c=>c.id)),d=dueList(CHIDS).length,nw=_lq.length+Math.min(newLeft(),CARDS.filter(c=>!S.cards[c.id]&&!_lqs.has(c.id)).length),n=d+nw;const el=$('#navdue');el.textContent=n;el.style.display=n?'':'none';el.title=`${d} due, ${nw} new today — all chapters`}
+function updNav(){const _lq=lqCards(),_lqs=new Set(_lq.map(c=>c.id)),d=dueList(CHIDS).length,nw=_lq.length+Math.min(newLeft(),LCARDS().filter(c=>!S.cards[c.id]&&!_lqs.has(c.id)).length),n=d+nw;const el=$('#navdue');el.textContent=n;el.style.display=n?'':'none';el.title=`${d} due, ${nw} new today — all chapters`}
 /* ================= SEARCH ================= */
 const DVC={'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ṅ','च':'c','छ':'ch','ज':'j','झ':'jh','ञ':'ñ','ट':'ṭ','ठ':'ṭh','ड':'ḍ','ढ':'ḍh','ण':'ṇ','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'ś','ष':'ṣ','स':'s','ह':'h','ळ':'ḷ'};
 const DVV={'अ':'a','आ':'ā','इ':'i','ई':'ī','उ':'u','ऊ':'ū','ऋ':'ṛ','ॠ':'ṝ','ऌ':'ḷ','ॡ':'ḹ','ए':'e','ऐ':'ai','ओ':'o','औ':'au'};
@@ -3843,7 +3894,7 @@ function route(){const h=(location.hash||'#today').slice(1).toLowerCase();let v=
  if(v=='learn'){const sub=h.split('-')[1],go=()=>renderLearn(sub?CHIDS.find(c=>c.toLowerCase()==sub)||(sub=='0'?'0':null):null);if(!learnBuilt){$('#lnote').innerHTML='<p class="lload mut" role="status"><span class="lspin" aria-hidden="true"></span> Loading the chapters…</p>';setTimeout(go,40)}else go()}
  hideSel();
  if(v=='overview')renderOverview();
- if(v=='comments')renderComments();
+ if(v=='comments')renderComments();if(v=='settings')roInfo();
  if(v=='review'){sess=null;renderReviewHome();if(pendingStart){const n=pendingStart;pendingStart=null;startSess(CHIDS,'nug',n.ids)}}
  if(v=='drill')renderDrill(false);
  if(v=='exam'&&!ex)renderExamHome();
@@ -3854,6 +3905,7 @@ window.addEventListener('hashchange',route);
 // make Velthuis keypad work in converter (no .card/form ancestor)
 document.addEventListener('click',e=>{const b=e.target.closest('.conv [data-k]');if(!b)return;e.stopImmediatePropagation();const inp=$('#cv');const s=document.activeElement===inp?(inp.selectionStart??inp.value.length):inp.value.length;inp.value=inp.value.slice(0,s)+b.dataset.k+inp.value.slice(document.activeElement===inp?(inp.selectionEnd??s):s);inp.focus();inp.setSelectionRange(s+1,s+1);inp.dispatchEvent(new Event('input',{bubbles:true}))},true);
 migrate();
+roSeed();
 route();
 if(svOn())setTimeout(svSync,300);
 try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}
