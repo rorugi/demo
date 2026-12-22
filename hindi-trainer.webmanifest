@@ -1,0 +1,18 @@
+{
+  "id": "./hindi-trainer.html",
+  "name": "Hindi in zwölf Schritten",
+  "short_name": "Hindi",
+  "description": "Hindi lernen mit Sprachausgabe: Schrift, Wörter, Sätze und Gespräche, mit Wiederholung nach FSRS.",
+  "lang": "de",
+  "start_url": "./hindi-trainer.html",
+  "scope": "./hindi-trainer",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf6f8",
+  "theme_color": "#a5134f",
+  "icons": [
+    { "src": "hindi-trainer-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "hindi-trainer-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "hindi-trainer-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
