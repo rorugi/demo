@@ -1,9 +1,10 @@
 // Indologie-Prüfungsvorbereitung: Service Worker. Hält eine Kopie der Seite bereit, damit sie auch offline startet.
 // Online kommt die Seite vom Server (so kommen Neuerungen von selbst an), offline aus der Kopie.
 // Lernstand und Folienbilder werden hier nie berührt: sie liegen im Speicher des Browsers.
-const CACHE = 'indo-v1';
+const CACHE = 'indo-v2';
 const PAGE = './indologie-pruefungsvorbereitung.html';
-const CORE = [PAGE, './indologie-pruefungsvorbereitung.webmanifest', './indologie-icon-192.png', './indologie-icon-512.png', './indologie-icon-maskable-512.png', './indologie-icon-180.png', './indologie-icon-32.png'];
+const CORE = [PAGE, './indologie-pruefungsvorbereitung.webmanifest', './indologie-icon-192.png', './indologie-icon-512.png', './indologie-icon-maskable-512.png', './indologie-icon-180.png', './indologie-icon-32.png',
+  './pdfjs/pdf.min.js', './pdfjs/pdf.worker.min.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

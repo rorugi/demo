@@ -2036,18 +2036,26 @@ R.karten = (m) => {
 
 /* ───────── Folien-Ansicht: Bilder kommen aus dem Ordner „folien“ (lokale Datei) oder aus dem einmal geladenen Folienpaket ───────── */
 const LOCAL = location.protocol === 'file:', HOME_URL = 'https://rorugi.github.io/demo/indologie-pruefungsvorbereitung.html';
-const APPV = '2.0 · Einheiten 1–9';
-const DECKN = { '01': 64, '02': 63, '03': 63, '04': 71, '05': 53, '06': 39, '07': 38, '08': 65, '09': 59 }, SLIDES = Object.values(DECKN).reduce((a, b) => a + b, 0);
+const APPV = '2.1 · Einheiten 1–9';
+const DECKN = { '01': 64, '02': 63, '03': 63, '04': 71, '05': 53, '06': 39, '07': 38, '08': 65, '09': 59 };
 const p3 = n => String(n).padStart(3, '0');
 const expand = s => s.split(',').flatMap(x => { const [a, b] = x.trim().split('–').map(Number); return b ? Array.from({ length: b - a + 1 }, (_, i) => a + i) : [a]; });
 let dbP = null;
 const idb = () => dbP || (dbP = new Promise((ok, no) => { const r = indexedDB.open('indologie_folien', 1); r.onupgradeneeded = () => r.result.createObjectStore('img'); r.onsuccess = () => ok(r.result); r.onerror = () => { dbP = null; no(r.error); }; }));
 const idbReq = async (mode, fn) => { const db = await idb(); return new Promise((ok, no) => { const t = db.transaction('img', mode), r = fn(t.objectStore('img')); t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error); }); };
-const slideCount = () => idbReq('readonly', s => s.count()).catch(() => 0);
+const BASEN = Object.assign({}, DECKN);
+async function deckStats() { // gespeicherte Folien je Foliensatz; später geladene Sätze (z. B. 10) werden hier bekannt gemacht
+  const c = {}, max = {}; let keys = []; try { keys = await idbReq('readonly', s => s.getAllKeys()); } catch (e) {}
+  keys.forEach(k => { const d = k.slice(0, 2), p = +k.slice(3); c[d] = (c[d] || 0) + 1; max[d] = Math.max(max[d] || 0, p); });
+  Object.keys(DECKN).forEach(d => { if (!BASEN[d]) delete DECKN[d]; else DECKN[d] = BASEN[d]; });
+  Object.keys(max).forEach(d => { DECKN[d] = Math.max(BASEN[d] || 0, max[d]); });
+  return c;
+}
+deckStats();
 async function slideSrc(d, p) {
   const k = d + '/' + p3(p);
+  try { const b = await idbReq('readonly', s => s.get(k)); if (b) return URL.createObjectURL(new Blob([b], { type: new Uint8Array(b, 0, 1)[0] === 0xff ? 'image/jpeg' : 'image/webp' })); } catch (e) {}
   if (LOCAL) { const u = 'folien/' + k + '.webp'; if (await new Promise(ok => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = u; })) return u; }
-  try { const b = await idbReq('readonly', s => s.get(k)); if (b) return URL.createObjectURL(new Blob([b], { type: 'image/webp' })); } catch (e) {}
   return null;
 }
 async function importSlides(file, onProg) { // ZIP lesen: Zentralverzeichnis am Dateiende, dann jede Folie einzeln übernehmen
@@ -2074,7 +2082,50 @@ async function importSlides(file, onProg) { // ZIP lesen: Zentralverzeichnis am 
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   return list.length;
 }
-const slidePicker = (done) => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.zip,application/zip'; i.onchange = () => { if (i.files[0]) done(i.files[0]); }; i.click(); };
+let pdfP = null;
+const pdfLib = () => pdfP || (pdfP = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'pdfjs/pdf.min.js'; sc.onload = () => { const l = window.pdfjsLib; l.GlobalWorkerOptions.workerSrc = 'pdfjs/pdf.worker.min.js'; ok(l); }; sc.onerror = () => { pdfP = null; sc.remove(); no(new Error(LOCAL ? 'Neben dieser Datei fehlt der Ordner „pdfjs“.' : 'Der PDF-Leser konnte nicht geladen werden. Bitte einmal mit Internet öffnen.')); }; document.head.append(sc); }));
+const toImage = (cv) => new Promise((ok, no) => cv.toBlob(b => { if (b && b.type === 'image/webp') ok(b); else cv.toBlob(j => j ? ok(j) : no(new Error('Die Seite konnte nicht gespeichert werden.')), 'image/jpeg', .82); }, 'image/webp', .8));
+async function importPdf(file, onProg) { // Foliensatz erkennen, jede Seite auf dem Gerät als Bild ablegen
+  const lib = await pdfLib(); let task, doc;
+  try { task = lib.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false, verbosity: 0 }); doc = await task.promise; }
+  catch (e) { if (task) task.destroy(); throw new Error(e && e.name === 'PasswordException' ? 'ist mit einem Passwort geschützt.' : 'lässt sich nicht als PDF lesen.'); }
+  try {
+    const first = await doc.getPage(1), v1 = first.getViewport({ scale: 1 }), text = (await first.getTextContent()).items.map(i => i.str).join(' ').replace(/\s+/g, ' '), name = file.name.normalize('NFC');
+    let m = /Einheit (\d{1,2}) ?:/.exec(text), d = m && +m[1];
+    if (!d && /Sprachen und Schriften des vormodernen Südasiens/.test(text.normalize('NFC'))) d = 2;
+    if (!d) { m = /Indologie_(\d{1,2})_/i.exec(name) || /^(\d{1,2})_StEOP/i.exec(name); d = m && +m[1]; }
+    if (!d || d > 20 || v1.width <= v1.height) throw new Error('ist kein Foliensatz dieser Vorlesung.');
+    const deck = String(d).padStart(2, '0'), n = doc.numPages, cv = document.createElement('canvas'), cx = cv.getContext('2d', { alpha: false });
+    for (let p = 1; p <= n; p++) {
+      onProg(deck, p, n);
+      const pg = await doc.getPage(p), vp = pg.getViewport({ scale: 1200 / pg.getViewport({ scale: 1 }).width });
+      cv.width = Math.round(vp.width); cv.height = Math.round(vp.height); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
+      await pg.render({ canvasContext: cx, viewport: vp, intent: 'print' }).promise; pg.cleanup();
+      const buf = await (await toImage(cv)).arrayBuffer(); await idbReq('readwrite', st => { st.put(buf, deck + '/' + p3(p)); });
+    }
+    cv.width = cv.height = 0;
+    await idbReq('readwrite', st => { st.delete(IDBKeyRange.bound(deck + '/' + p3(n + 1), deck + '/999')); });
+    return { deck, n, warn: BASEN[deck] && BASEN[deck] !== n ? `Achtung: ${n} statt ${BASEN[deck]} Seiten, die Folienverweise können verschoben sein.` : '' };
+  } finally { task.destroy(); }
+}
+let slideBusy = false;
+async function loadSlides(files, say) { // PDFs und ZIP gemischt; ein Fehler hält die übrigen Dateien nicht auf
+  if (slideBusy) return []; slideBusy = true; const out = []; let lock = null;
+  try { if (navigator.wakeLock) lock = await navigator.wakeLock.request('screen'); } catch (e) {}
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i], pre = files.length > 1 ? `Datei ${i + 1} von ${files.length} · ` : '';
+    try {
+      say(pre + 'wird geöffnet …');
+      const h = new Uint8Array(await f.slice(0, 1024).arrayBuffer()), zip = h[0] === 0x50 && h[1] === 0x4b;
+      if (zip) { const n = await importSlides(f, (a, t) => say(`${pre}${a} von ${t} Folien …`)); out.push({ ok: true, t: `${n} Folien aus dem Folienpaket geladen.` }); }
+      else { const r = await importPdf(f, (d, p, n) => say(`${pre}Foliensatz ${d}: Seite ${p} von ${n} …`)); out.push({ ok: true, deck: r.deck, t: `Foliensatz ${r.deck}: ${r.n} Folien geladen. ${r.warn}`.trim() }); }
+    } catch (e) { out.push({ ok: false, t: /quota/i.test((e && e.name) || '') ? `„${f.name}“: Zu wenig Speicherplatz auf diesem Gerät.` : /^(ist|lässt) /.test(e.message || '') ? `„${f.name}“ ${e.message}` : `„${f.name}“: ${(e && e.message) || 'Laden fehlgeschlagen.'}` }); }
+  }
+  if (lock) lock.release().catch(() => {}); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  await deckStats(); slideBusy = false; return out;
+}
+const resHtml = out => out.map(r => { const d = document.createElement('i'); d.textContent = r.t; return `<li style="color:var(--${r.ok ? 'ok' : 'bad'})">${d.innerHTML}</li>`; }).join('');
+const slidePicker = (done) => { const i = document.createElement('input'); i.type = 'file'; i.multiple = true; i.accept = '.pdf,.zip,application/pdf,application/zip'; i.onchange = () => { if (i.files.length) done([...i.files]); }; i.click(); };
 let SV = null;
 function openSlides(d, pages, at) {
   closeSlides(); const from = document.activeElement;
@@ -2092,8 +2143,8 @@ function openSlides(d, pages, at) {
     if (url) URL.revokeObjectURL(url); url = src && src.startsWith('blob:') ? src : null;
     const m = $('#svm', box); m.classList.remove('zoom');
     if (src) { m.innerHTML = `<img alt="Folie ${p} aus Foliensatz ${d}" title="Antippen zum Vergrößern">`; $('img', m).src = src; $('img', m).onclick = () => m.classList.toggle('zoom'); }
-    else { m.innerHTML = `<div class="card done" style="max-width:460px"><h3>Folienbild noch nicht geladen</h3><p>${LOCAL ? 'Neben dieser Datei fehlt der Ordner „folien“. Du kannst stattdessen das Folienpaket laden.' : 'Lade einmal das Folienpaket. Danach sind alle Folien auf diesem Gerät gespeichert, auch offline.'}</p><p><button class="btn pri" id="svl">Folienpaket wählen (ZIP)</button></p><small>Datei „Folienpaket_Indologie.zip“ im OneDrive-Ordner 2026W_Indologie/claude.</small></div>`;
-      $('#svl', m).onclick = () => slidePicker(async f => { const b = $('#svl', m); b.disabled = true; try { await importSlides(f, (a, n) => b.textContent = `${a} von ${n} Folien …`); show(); } catch (e) { b.disabled = false; b.textContent = 'Folienpaket wählen (ZIP)'; $('small', m).textContent = e.message; } }); }
+    else { m.innerHTML = `<div class="card done" style="max-width:480px"><h3>Foliensatz ${d} ist noch nicht geladen</h3><p>Wähle die PDF-Datei von Einheit ${+d} – oder gleich mehrere PDFs bzw. das Folienpaket (ZIP). Danach sind die Folien auf diesem Gerät gespeichert, auch offline.</p><p><button class="btn pri" id="svl">Folien laden (PDF oder ZIP)</button></p><p id="svs" role="status"></p><ul id="svr" style="text-align:left"></ul></div>`;
+      $('#svl', m).onclick = () => slidePicker(async fs => { const b = $('#svl', m); b.disabled = true; const out = await loadSlides(fs, t => $('#svs', m).textContent = t); if (SV && document.body.contains(m) && await slideSrc(d, p)) { show(); return; } b.disabled = false; $('#svs', m).textContent = out.some(r => r.ok) ? `Foliensatz ${d} war nicht dabei.` : ''; $('#svr', m).innerHTML = resHtml(out); }); }
   };
   const step = k => { const j = i + k; if (j >= 0 && j < list.length) { i = j; show(); } };
   $('#svp', box).onclick = () => step(-1); $('#svnx', box).onclick = () => step(1); $('#svx', box).onclick = closeSlides;
@@ -2133,14 +2184,17 @@ R.app = (m) => {
     : instEvt ? '<p>Die App bekommt ein eigenes Symbol und startet auch ohne Internet.</p><p><button class="btn pri" id="inst">App installieren</button></p>'
     : ios ? '<p>In Safari: <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong>. Danach startet die App wie jede andere, auch offline.</p>'
     : '<p>Im Browser-Menü (Chrome, Edge): <strong>App installieren</strong> bzw. <strong>Zum Startbildschirm hinzufügen</strong>, am Computer auch über das Symbol in der Adressleiste.</p>';
-  m.append(el(`<div><p class="kicker">Version ${APPV}</p><h1>App und Offline</h1><p class="lead">In drei Schritten auf das Handy: App installieren, Folienpaket laden, Lernstand übertragen.</p>
+  m.append(el(`<div><p class="kicker">Version ${APPV}</p><h1>App und Offline</h1><p class="lead">In drei Schritten auf das Handy: App installieren, Folien laden, Lernstand übertragen.</p>
   <div class="grid g2 sect"><div class="card"><h3>1 · Installieren</h3>${inst}</div>
-  <div class="card"><h3>2 · Vorlesungsfolien</h3><p id="fst">…</p><p class="row"${LOCAL ? ' hidden' : ''}><button class="btn pri" id="fl">Folienpaket laden (ZIP)</button><button class="btn" id="fd" hidden>Folien entfernen</button></p><small>Datei „Folienpaket_Indologie.zip“ (ca. 23 MB) im OneDrive-Ordner 2026W_Indologie/claude. Die Folien werden nur auf diesem Gerät gespeichert und nicht ins Netz gestellt.</small></div>
+  <div class="card"><h3>2 · Vorlesungsfolien</h3><p id="fst" role="status">…</p><div class="row" id="fdk" style="gap:.35rem;margin:.5rem 0 .8rem"></div><ul id="frs"></ul><p class="row"><button class="btn pri" id="fl">Folien laden (PDF oder ZIP)</button><button class="btn" id="fd" hidden>Folien entfernen</button></p><small>Wähle eine oder mehrere Folien-PDFs der Vorlesung; die App erkennt die Einheit selbst. Schneller geht es mit „Folienpaket_Indologie.zip“ (alle Einheiten, 23 MB) aus dem OneDrive-Ordner 2026W_Indologie/claude. Die Folien bleiben auf diesem Gerät und werden nicht ins Netz gestellt.</small></div>
   <div class="card"><h3>3 · Lernstand übertragen</h3><p>Datei auf dem einen Gerät sichern, auf dem anderen laden. Beim Laden wird zusammengeführt, nichts gelöscht.</p><p class="row"><button class="btn" id="ls">Lernstand sichern</button><button class="btn" id="ll">Lernstand laden</button></p><p id="lm" role="status"></p><small>Der Lernstand liegt nur in diesem Browser; die lokale Datei und die installierte App haben getrennte Stände.</small></div></div></div>`));
-  const st = async () => { const n = await slideCount(); if (!document.body.contains(m)) return; $('#fst', m).textContent = n >= SLIDES ? `Alle ${n} Folien sind auf diesem Gerät gespeichert.` : n ? `${n} von ${SLIDES} Folien gespeichert.` : LOCAL ? 'Die Folien kommen aus dem Ordner „folien“ neben dieser Datei – hier ist nichts zu laden.' : `Noch keine Folien geladen (${SLIDES} Bilder aus 9 Foliensätzen).`; $('#fd', m).hidden = !n; };
+  const probe = d => new Promise(ok => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = `folien/${d}/001.webp`; });
+  const st = async () => { const c = await deckStats(), dir = {}; if (LOCAL) await Promise.all(Object.keys(BASEN).map(async d => { dir[d] = await probe(d); })); if (!document.body.contains(m)) return; const n = Object.values(c).reduce((a, b) => a + b, 0), full = d => dir[d] || (c[d] || 0) >= (BASEN[d] || c[d] || 1), ds = Object.keys(DECKN).sort(), k = ds.filter(full).length;
+    $('#fst', m).textContent = slideBusy ? 'Folien werden gerade geladen …' : Object.values(dir).some(Boolean) ? `${k} von ${ds.length} Foliensätzen vorhanden (Ordner „folien“ neben dieser Datei${n ? ' und selbst geladene' : ''}). Neue Foliensätze kannst du hier als PDF ergänzen.` : k === ds.length ? `Alle ${n} Folien sind auf diesem Gerät gespeichert.` : n ? `${k} von ${ds.length} Foliensätzen vollständig gespeichert.` : 'Noch keine Folien geladen.';
+    $('#fdk', m).innerHTML = ds.map(d => `<button class="pill ${full(d) ? 'on' : ''}" data-sl="${d}:*" title="Foliensatz ${d} ansehen${full(d) ? '' : ` – ${c[d] || 0} von ${DECKN[d]} gespeichert`}">${d}${full(d) ? ' ✓' : ''}</button>`).join(''); $('#fd', m).hidden = !n; };
   st();
   if ($('#inst', m)) $('#inst', m).onclick = async () => { const e = instEvt; instEvt = null; e.prompt(); await e.userChoice; go('app'); };
-  $('#fl', m).onclick = () => slidePicker(async f => { const b = $('#fl', m); b.disabled = true; try { await importSlides(f, (a, n) => $('#fst', m).textContent = `${a} von ${n} Folien …`); await st(); } catch (e) { $('#fst', m).textContent = /quota/i.test(e.name || '') ? 'Zu wenig Speicherplatz auf diesem Gerät.' : e.message || 'Laden fehlgeschlagen.'; } b.disabled = false; });
+  $('#fl', m).onclick = () => slidePicker(async fs => { const b = $('#fl', m); b.disabled = true; $('#frs', m).innerHTML = ''; const out = await loadSlides(fs, t => $('#fst', m).textContent = t); $('#frs', m).innerHTML = resHtml(out); b.disabled = false; st(); });
   $('#fd', m).onclick = async () => { await idbReq('readwrite', s => { s.clear(); }); st(); };
   $('#ls', m).onclick = async () => { const d = new Date(), nm = `Indologie_Lernstand_${dayKey(d.getTime())}.json`, data = JSON.stringify(Object.assign({ app: 'indologie-steop' }, S)), f = new File([data], nm, { type: 'application/json' });
     if (navigator.maxTouchPoints > 0 && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: nm }); $('#lm', m).textContent = 'Lernstand weitergegeben.'; return; } catch (e) { if (e.name === 'AbortError') return; } }
