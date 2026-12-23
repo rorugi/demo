@@ -1,0 +1,18 @@
+{
+  "id": "./indologie-pruefungsvorbereitung.html",
+  "name": "Einführung in die Indologie – Prüfungsvorbereitung",
+  "short_name": "Indologie",
+  "description": "Lernseite zur StEOP-Vorlesung: Fragenkatalog mit Musterantworten, Lernstoff, Karteikarten, Quiz und Prüfungssimulation.",
+  "lang": "de",
+  "start_url": "./indologie-pruefungsvorbereitung.html#start",
+  "scope": "./indologie-pruefungsvorbereitung",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f0e6",
+  "theme_color": "#c2460a",
+  "icons": [
+    { "src": "indologie-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "indologie-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "indologie-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c2460a">
+<script>if(location.protocol!=='file:')document.write('<link rel="manifest" href="indologie-pruefungsvorbereitung.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="indologie-icon-32.png"><link rel="apple-touch-icon" href="indologie-icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Indologie">')</script>
 <title>Einführung in die Indologie – Prüfungsvorbereitung</title>
 <style>
 :root{
@@ -110,7 +112,19 @@ td.sub{padding-left:1.6rem;color:var(--mute)}
 .qa textarea,.sim textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:.94rem;padding:.5rem .6rem;resize:vertical}
 .ans{background:var(--panel2);border-radius:8px;padding:.6rem .9rem;margin:.6rem 0}
 .ans h5:first-child{margin-top:.2em}
-.ref{font:500 .78rem var(--sans);color:var(--acc2);border:1px solid var(--line);border-radius:4px;padding:.08rem .45rem;white-space:nowrap;cursor:help}
+.ref{font:500 .8rem var(--sans);color:var(--acc2);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:.2rem .5rem;text-align:left}
+.ref:hover{border-color:var(--acc2)}
+.lnk{border:0;background:none;padding:0;color:var(--acc2);text-decoration:underline;text-underline-offset:2px;text-align:left}
+.sv{position:fixed;inset:0;z-index:100;background:#14110e;color:#f2ebe5;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.sv .btn{background:#2b2520;border-color:#4a4037;color:#f2ebe5}.sv .btn:disabled{opacity:.35}.sv .btn.pri{background:var(--acc)}
+.svt,.svb{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.55rem .8rem}
+.svm{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center}
+.svm img{max-width:100%;max-height:100%;display:block;cursor:zoom-in;background:#fff}
+.svm.zoom{display:block}.svm.zoom img{max-width:none;max-height:none;width:max(200%,1200px);cursor:zoom-out}
+.svm .card{margin:1rem;background:var(--panel);color:var(--ink)}
+.svn{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:thin;flex:0 1 auto}
+.svn button{border:0;background:none;color:#cfc4b8;min-width:2.3rem;height:2.3rem;border-radius:6px;font-variant-numeric:tabular-nums;flex:none}
+.svn button.on{background:var(--acc);color:#fff}
 .src{font-size:.86rem;color:var(--mute);border-top:1px solid var(--line);margin-top:.7rem;padding-top:.45rem}
 .rate{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
 .rate button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:.3rem .65rem;font-size:.88rem}
@@ -160,7 +174,7 @@ footer{max-width:1080px;margin:0 auto;padding:0 1rem 2rem;color:var(--mute);font
    <div class="menu" id="menu" hidden><div id="mnav"></div><button id="theme">◐ Hell / Dunkel umschalten</button></div></div>
 </div></header>
 <main id="main"></main>
-<footer>Erstellt aus den Vorlesungsfolien 01–05, den Fragenkatalogen, den Prüfungsmodalitäten und den Tutoriumsunterlagen (WS 2026). Musterantworten sind Lernhilfen in Stichworten, keine offiziellen Lösungen – im Zweifel gelten Folien und Vorlesung. Lernstand wird nur lokal in diesem Browser gespeichert.</footer>
+<footer>Erstellt aus den Vorlesungsfolien 01–09, den Fragenkatalogen, den Prüfungsmodalitäten und den Tutoriumsunterlagen (WS 2026). Musterantworten sind Lernhilfen in Stichworten, keine offiziellen Lösungen – im Zweifel gelten Folien und Vorlesung. Lernstand wird nur lokal in diesem Browser gespeichert.</footer>
 
 <script>
 // Fragenkatalog: u = Einheit, t = C (offene Arbeitsaufgabe), B (Wissens-/Verständnisfrage), A (kurze Detailfrage)
@@ -754,6 +768,275 @@ q(5, 'A', `Nennen Sie fünf zentrale Themen, die in der Manusmṛti behandelt we
 - weiters: Gruppen außerhalb der vier varṇas; karma und Wiedergeburt; Reinheit; Vorschriften für Frauen`);
 q(5, 'B', `Was versteht man unter Sūtra-Literatur? Geben Sie zwei Beispiele.`, `**Knapp formulierte Lehrtexte in kurzen Merksätzen** (aphoristische Prosa), die das immer komplexere Wissen systematisch zusammenfassen; spätvedisch. Beispiele: **Śrautasūtras** (feierliche Opfer), **Gṛhyasūtras** (häusliche Rituale), **Dharmasūtras** (z. B. Āpastamba), **Pāṇinis Aṣṭādhyāyī** (Grammatik, ca. 4. Jh. v. Chr.).`);
 
+/* ───────────── EINHEITEN 6–9 (Fragebogen „Einheit 6–10, Teil 1“) ─────────────
+   r = Folienverweis direkt bei der Frage */
+const qr = (u, t, r, f, a) => Q.push({ u, t, f, a, ref: r });
+
+/* ── Einheit 6 ── */
+qr(6, 'C', '06: 4–7, 16–17, 32–39 · 05: 4–5, 44–51', `Stellen Sie die politischen Verhältnisse und die gesellschaftlichen Normen dar, die zur Zeit der Abfassung der Bhagavadgītā (BhG) Südasien dominiert haben.`, `
+## Verortung
+- BhG: Teil des Mahābhārata (Buch 6, Bhīṣmaparvan), aufgenommen zwischen dem **2. Jh. v. und dem 1. Jh. n. Chr.** – also in der **zweiten der drei politischen Fokusperioden**.
+- Michaels: Beginn des klassischen Hinduismus (vorklassisch, ab 200 v. Chr.).
+## Politische Verhältnisse
+- Erstes Großreich: **Mauryas** (4.–2. Jh. v. Chr.) → **Zeit der Kleinkönigreiche** („dark period“, 2. Jh. v.–4. Jh. n. Chr.: Indo-Griechen, Shakas, Kushanas, Shatavahanas) → zweites Großreich: **Guptas** (4.–5. Jh.).
+- Kleinkönigreiche geraten unter den Einfluss großer Machtzentren und wollen sich diesem entziehen oder müssen sich beugen. Genau das spiegelt die **Rahmenhandlung**: verwandte Fürstenhäuser im Kampf um die Herrschaft.
+- Erstes Zielpublikum: der **Adel** (*kṣatriya*) mit Erwartungen an ein Heldenepos (Preis kriegerischer Taten).
+## Gesellschaftliche Normen (um 200 v. / 200 n. Chr.)
+- **varṇa:** Ideal der vier Stände – schon im Puruṣasūkta (RV 10.90, um 1000 v. Chr.), systematisch in der **Manusmṛti** (1. Jh. v. / 2. Jh. n. Chr.).
+- **āśrama:** vier Lebensstufen (Schüler, Haushalter, Waldeinsiedler, Entsagender).
+- **dharma:** die sich daraus ergebenden, der Weltordnung entsprechenden Pflichten → Sammelbegriff **varṇāśramadharma**; zugeordnet die vier Lebensziele (*puruṣārtha*).
+## Erklärung
+- Die BhG verhandelt diese Normen: Arjuna ist als *kṣatriya* zum Kampf verpflichtet, zugleich gegenüber seiner Familie; daneben steht das asketische Ideal der Entsagung. Kṛṣṇas Lehre stützt die Standespflicht und verbindet sie mit dem Erlösungsstreben.
+- Quellenkritik: Manusmṛti und BhG formulieren **Idealvorstellungen**, keine Beschreibung der Wirklichkeit.`);
+
+qr(6, 'A', '06: 31', `Welchen textlichen Umfang hat die BhG?`, `**18 Kapitel mit ca. 700 Strophen** (Teil des Mahābhārata, Buch 6).`);
+qr(6, 'A', '06: 31', `Wann wird die BhG datiert?`, `Aufnahme in das Mahābhārata zwischen dem **2. Jh. v. Chr. und dem 1. Jh. n. Chr.** <small>(Auf Folie 07, S. 25 wird der Rahmen weiter gefasst: 3. Jh. v.–2. Jh. n. Chr.)</small>`);
+qr(6, 'B', '06: 16, 30–33', `Skizzieren Sie die Rahmenhandlung der BhG in wenigen Stichworten.`, `
+- Zwei verwandte Gruppen stehen einander gegenüber: die fünf **Pāṇḍavas** und die 100 **Kauravas** (Söhne der Brüder Pāṇḍu und Dhṛtarāṣṭra) – unmittelbar vor der Schlacht auf dem **Kurukṣetra**.
+- **Arjuna** (Pāṇḍava) sieht Verwandte, Lehrer und Freunde im gegnerischen Heer und zweifelt am Sinn des Kampfes und an seinem Recht dazu.
+- Dialog mit seinem Wagenlenker **Kṛṣṇa**: Es sei seine Pflicht (*dharma*) zu kämpfen.
+- Kṛṣṇa offenbart sich als Manifestation (*avatāra*) **Viṣṇus**, des höchsten Gottes.
+- Arjuna lässt sich überzeugen und nimmt den Kampf auf.`);
+qr(6, 'A', '06: 36', `Welche zwei zentralen Themen der indischen Geistesgeschichte erfahren laut A. Malinar in der BhG eine Vermittlung?`, `**1.** Soziale Pflichterfüllung und Ausführung ritueller Handlungen (*dharma*; Schlagwort „Veda“). **2.** Streben nach Befreiung durch asketische Praktiken und erlösendes Wissen (Schlagwort „Askese“).`);
+qr(6, 'A', '06: 34', `Wovon wird ganz zu Anfang der BhG (1.1–12) berichtet?`, `Von der **Heerschau**: Der blinde Dhṛtarāṣṭra fragt Saṃjaya, was auf dem Schlachtfeld (*Kurukṣetra*) geschah; Saṃjaya berichtet, wie Duryodhana seinem Lehrer die Heere und ihre großen Kämpfer auf beiden Seiten aufzählt. Am Ende bläst Bhīṣma sein Muschelhorn.`);
+qr(6, 'B', '06: 33 · 07: 15, 18–20', `Warum soll der Belehrung Kṛṣṇas in der BhG die höchstmögliche Autorität zukommen?`, `
+- Der Wagenlenker entpuppt sich als **Manifestation (*avatāra*) Viṣṇus, des höchsten Gottes**, und zeigt Arjuna seine universale göttliche Gestalt.
+- Als Ursprung von allem (*paramapuruṣa*) überblickt er die ganze kosmische Ordnung und kann Arjuna seine Rolle im Weltganzen erklären.
+- Funktion: Die Pflicht des Kriegers zu kämpfen wird vor dem Hintergrund dieser Ordnung einsichtig gemacht (vgl. BhG 4.7: Er kommt immer dann in die Welt, wenn der *dharma* verfällt).`);
+qr(6, 'A', '06: 38–39 · 05: 50', `Wie lautet der Sanskritbegriff für die „Pflicht“, die sich aus Stand und Lebensstufe ergibt?`, `***dharma*** – genauer ***varṇāśramadharma*** (die je eigene Pflicht: *svadharma*).`);
+qr(6, 'A', '06: 38–39', `Übersetzen Sie das Kompositum varṇa-āśrama-dharma.`, `Die sich aus **Stand** (*varṇa*) und **Lebensstufe** (*āśrama*) ergebenden **Pflichten** (*dharma*).`);
+qr(6, 'A', '05: 50–51 · 06: 39', `Von welchen vier Lebenszielen (puruṣārtha) spricht die MS?`, `***dharma*** (Pflicht, Ordnung), ***artha*** (Wohlstand, Macht), ***kāma*** (Genuss, Liebe), ***mokṣa*** (Befreiung). <small>MS = Manusmṛti</small>`);
+qr(6, 'A', '05: 51 · 06: 39', `Welches der vier Lebensziele könnte erst durch den Kontakt mit asketischen Traditionen in das varṇāśramadharma-Modell aufgenommen worden sein?`, `***mokṣa*** (Befreiung) – ursprünglich gab es nur drei Ziele (*trivarga*: dharma, artha, kāma).`);
+qr(6, 'B', '06: 15, 20–23 · 09: 38', `Unterscheiden Sie orale und schriftliche Fassungen des MBh.`, `
+## Oral: „Bhārata“ (nach Fitzgerald 2020)
+- bis 400 v. Chr.: frühere Erzählstränge werden zu einem Werk zusammengefasst
+- 345–188 v. Chr.: Umarbeitung – neue Ideologie des Königtums, loyal zu einer brahmanischen Weltsicht
+- vorgetragen von Barden vor Publikum, je nach Reaktion veränderlich
+## Schriftlich: „Mahābhārata“
+- 50 v.–50 n. Chr.: Verschriftlichung und Vereinheitlichung in einem monumentalen Sanskrittext
+- bis 400 n. Chr.: Redaktionen in der Kushana- und Gupta-Zeit
+- 20. Jh.: **kritische Edition** (Pune) – Rekonstruktion des Gupta-Textes
+## Einordnung
+- Es gibt nicht „das eine“ MBh: nördliche und südliche Rezensionen; daneben Tanz, Theater, Wayang (Indonesien), Kūṭiyāṭṭam. Für Fitzgerald ist das MBh eine **kulturelle Institution**, das Epos ein Ort der Kommunikation.`);
+qr(6, 'B', '06: 37–39 · 05: 46–51', `Was bedeutet der Begriff dharma im Zusammenhang mit den die gesellschaftlichen Stände (varṇa) und die biographischen Lebensabschnitte (āśrama) betreffenden Normen des Brahmanismus?`, `
+- *dharma* = die **der Weltordnung entsprechenden Rechte und Pflichten**, die sich je nach Standeszugehörigkeit (*varṇa*) und Lebensstufe (*āśrama*) unterscheiden.
+- Er ist also **nicht für alle gleich**: Der Krieger soll kämpfen, der Schüler den Veda studieren, der Haushalter Rituale vollziehen (*svadharma*).
+- Zugleich kosmische Ordnung: Erfüllt jeder seinen *dharma*, bleibt die Ordnung erhalten.
+- Quelle: Manusmṛti (Mānava-**dharma**-śāstra) – normatives Ideal, keine Beschreibung der Realität.`);
+
+/* ── Einheit 7 ── */
+qr(7, 'C', '06: 36 · 07: 8–19', `In der BhG sind drei zentrale Themen der indischen Geistesgeschichte integriert. Erläutern Sie dies anhand der in der BhG vertretenen Lehre vom begierdelosen Handeln und den drei Formen erlösungsrelevanter Praxis, nämlich der Praxis der Erkenntnis, des Handelns und der Teilhabe am höchsten Wesen.`, `
+## Verortung
+- BhG, 2. Jh. v.–1. Jh. n. Chr., Teil des Mahābhārata; vorklassischer Hinduismus. Malinar: Vermittlung zwischen sozialer/ritueller Pflicht und Streben nach Befreiung.
+## Ausgangspunkt
+- Arjunas Dilemma (Pflicht gegenüber der Familie ↔ Kriegerpflicht). Kṛṣṇa **verlagert** es auf die Interessen der vergänglichen Existenz und des zeitlosen Selbst.
+## Lehre vom begierdelosen Handeln (*niṣkāmakarman*, BhG 2.47–49)
+- Befreiung ist möglich, wenn man seine Verpflichtungen erfüllt, **ohne die Früchte des Tuns zu begehren** (Gleichmut bei Erfolg und Misserfolg).
+- Unterscheidung von Handlung (*karman*) und Resultat (*phala*).
+## Die drei Praktiken (*yoga*) und was sie integrieren
+- ***karmayoga* – Praxis des Handelns:** nimmt den vedischen **Opferkult/Ritualismus** und die **Askese** (Jinismus) auf; nicht Verzicht auf Handeln, sondern auf dessen Früchte.
+- ***buddhiyoga* – Praxis der Erkenntnis:** nimmt die Aufhebung des Nichtwissens (**Buddhismus**) und die Erkenntnis des Selbst (**Upaniṣaden**) auf. Ohne sie ist die Unterscheidung von Tun und Frucht nicht möglich → beide bilden eine **Einheit** (BhG 3.1–5).
+- ***bhaktiyoga* – Praxis der Teilhabe/Hingabe:** Die Früchte allen Tuns werden **Kṛṣṇa** übergeben (BhG 9.25–29). *bhakti* (√*bhaj* „zuteilen, teilhaben“) ist aktiv und passiv: hingeben und teilhaben. Knüpft an Brahman = Ātman an: Man erkennt, dass man immer schon Teil von ihm war.
+## Erklärung
+- Damit verbindet die BhG **Veda** (Pflicht, Ritual), **Askese/Erkenntnis** (Befreiung vom saṃsāra) und **Theismus** (höchster Gott). Der Weg steht auch dem offen, der in der Welt handelt – ohne Entsagung. Diese Integration ist paradigmatisch für die klassische Periode.`);
+qr(7, 'C', '07: 22–34, 38 · 05: 14 · 08: 28', `Stellen Sie Aspekte der Götterverehrung in der vedischen Religion und in den Hindu-Religionen gegenüber und geben Sie einen Überblick über die Quellen zur Erforschung der Religionsgeschichte der Hindu-Traditionen.`, `
+## Verortung
+- Vedische Religion (v. a. frühvedische Phase, ca. 1500–500 v. Chr.) ↔ Theismus des klassischen Hinduismus (ab ca. 200 v. Chr., ausgeprägt ab Mitte 1. Jt. n. Chr.).
+## Gegenüberstellung
+- **Kultort:** temporäre Ritualstätten, keine Tempel ↔ dauerhafte **Tempel**, heilige Stätten
+- **Kultbild:** keine institutionalisierte Kultbildverehrung ↔ **Kultbild** als Ort realer göttlicher Präsenz (durch Weihe, *prāṇapratiṣṭhā*)
+- **Gottheiten:** viele, keine dauerhaft höchste (**Polytheismus**) ↔ Verehrung **einer** höchsten Gottheit (Viṣṇu, Śiva, Devī); „kosmologischer Monotheismus“ (Assmann)
+- **Handlung:** Opfer (*yajña*) im Zentrum ↔ *pūjā*, persönliche Beziehung, ***bhakti***
+- **Heilsziel:** Wohlstand, Söhne, Himmel; noch keine ausgebildete Saṃsāra-Lehre ↔ Verdienst, weltliche Wünsche, gute Wiedergeburt und **mokṣa**
+## Quellen
+- **Textlich:** Epen, **Purāṇas** (überlieferte Form ab ca. 400 n. Chr.), Dharmaśāstras, **Tantras**, Ritualhandbücher, Belletristik, scholastische Werke und Kommentare
+- **Nicht-textlich / epigraphisch:** Inschriften, Münzen, archäologische Funde, Skulpturen, Architektur
+## Quellenkritik
+- Sanskrittexte zeigen nur bestimmte Gruppen (Gelehrte, brahmanische Priester). **Materielle und textliche Belege decken sich nicht:** Śivaliṅgas sind materiell aus dem 3. Jh. belegt, in brahmanischen Texten damals nur Randphänomen; in Inschriften sichtbar ab Mitte des 1. Jt.; erst allmählich kanonisiert.`);
+qr(7, 'C', '03: 51 · 06: 9, 12, 15, 33 · 07: 15–28, 34–38 · 08: 5–26, 47–49 · 05: 20', `Skizzieren Sie die historische Entwicklung der zentralen Gottheit (1) Viṣṇu/Nārāyaṇa/Vāsudeva oder/und (2) Rudra/Śiva anhand der in der Vorlesung vorgestellten Quellen.`, `
+## Verortung
+- Im Veda sind Viṣṇu und Rudra **Nebengottheiten** mit prominentem Nachleben; im klassischen Hinduismus werden sie zu höchsten Gottheiten. Prinzip: **Verschmelzung** mehrerer Gottheiten zu einer (viele Namen: Vāsudeva, Nārāyaṇa, Hari / Rudra, Paśupati, Maheśvara).
+## (1) Viṣṇu / Nārāyaṇa / Vāsudeva
+- **Ṛgveda** (vor 1000 v. Chr.): Nebengott.
+- **Śatapatha-Brāhmaṇa** (ab 9. Jh. v. Chr.): Nārāyaṇa als höchstes Wesen.
+- **Bhagavadgītā** (2. Jh. v.–1. Jh. n. Chr.): Kṛṣṇa als Manifestation Viṣṇus, des höchsten *puruṣa* und Ursprungs von allem; *bhakti*; BhG 4.7 als Ansatz der **Avatāra-Lehre**.
+- **Epen:** Rāma und Kṛṣṇa als Verkörperungen; Bildwerke: Kṛṣṇa (Mathura, 2./3. Jh.), Eber (Udayagiri, 3.–5. Jh.), Mannlöwe (Mathura, 4. Jh.).
+- **Purāṇas** (ab ca. 400), Könige als *paramabhāgavata*; tamilische Dichterheilige (**Āḻvārs**, ab 6. Jh.); später Viśiṣṭādvaita, bengalischer Viṣṇuismus (16. Jh.).
+## (2) Rudra / Śiva
+- **Ṛgveda:** Rudra, Nebengott.
+- **Ab 2. Jh. v. Chr.:** Zeichen populärer Śiva-Verehrung – Quellen heterogen.
+- **Mahābhārata** (bis 400 n. Chr.): frühe Belege für Śiva als höchsten Gott.
+- **Pāśupatas** (*Pāśupatasūtra*; Atimārga): asketische Tradition; Kupferplatten aus Bagh, 370–379.
+- **Liṅga-Verehrung:** materiell 3. Jh.; Sockelinschriften in Nepal 466–654 (z. B. Vimalasaṅgha 485).
+- **6./7. Jh.:** Śivadharmaśāstra, Skandapurāṇa (Laienreligion); Könige als *paramamāheśvara* (Aṃśuvarman; Paśupati als Schutzgott Nepals).
+- **Mantramārga:** *Niśvāsatattvasaṃhitā* (frühestes erhaltenes Tantra), tantrische Königsweihen – Sandersons „Śaiva Age“.
+## Erklärung
+- Vom Nebengott des Opferkults zur Ursache der Welt **und** der Befreiung; Triebkräfte: *bhakti*, Kultbild und Tempel, Asketengruppen, königliche Patronage.
+<small>Zusatz (nicht auf den Folien; Flood 2003, Singh 2009): Garuḍa-Säule des Griechen Heliodoros in Besnagar für Vāsudeva, 2./1. Jh. v. Chr.; Śatarudrīya und Śvetāśvatara-Upaniṣad als frühe Texte zu Rudra-Śiva.</small>`);
+
+qr(7, 'A', '07: 8–9', `Worin besteht das zu Beginn der BhG dargestellte Dilemma Arjunas?`, `Seine Pflichten widersprechen einander: Als Mitglied der Familie (*kula-dharma*) muss er seine Verwandten schützen, als **Krieger (*kṣatriya-dharma*)** den Feind bekämpfen – und der Feind **ist** die eigene Familie (seine Cousins).`);
+qr(7, 'A', '07: 8', `Auf welche zwei widerstrebenden menschlichen Interessen verlagert Kṛṣṇa Arjunas Dilemma?`, `Auf die Interessen der **vergänglichen Existenz** (hier: als Krieger kämpfen, gleichgültig ob Sieg oder Niederlage) und die des **zeitlosen Selbst** (Befreiung).`);
+qr(7, 'A', '07: 11–13', `Unter welcher Voraussetzung kann laut der BhG das zur Erfüllung weltlicher Pflichten notwendige Tun erlösungsbewirkend sein?`, `Wenn man seine Pflichten erfüllt, **ohne die Früchte (*phala*) des Tuns zu begehren** – begierdeloses Handeln (*niṣkāmakarman*).`);
+qr(7, 'B', '07: 11–14', `Was muss man im Wesentlichen tun, wenn man den in der BhG vertretenen „Yoga des Handelns“ (karmayoga) als Erlösungsweg praktiziert?`, `
+- Die **eigenen Pflichten erfüllen** (Stand, Lebensstufe) – nicht das Handeln aufgeben.
+- Dabei die **Früchte des Handelns nicht begehren** und gleichmütig gegenüber Erfolg und Misserfolg bleiben.
+- Das setzt die **Unterscheidung von Handlung (*karman*) und Resultat (*phala*)** voraus – also die Praxis der Erkenntnis (*buddhiyoga*); beide bilden eine Einheit.`);
+qr(7, 'A', '07: 16–17, 25', `Wie übersetzen Sie den Begriff bhakti?`, `**„Teilhabe“, „(liebende) Hingabe“** – von √*bhaj* „zuteilen, teilhaben“; in der BhG auch im Sinn von Loyalität, Zuneigung.`);
+qr(7, 'A', '03: 42, 47, 61', `Nennen Sie ein Beispiel für ein sehr aufwendiges vedisches Ritual.`, `Das **Agnicayana** (Schichtung des Feueraltars); auch Aśvamedha (Pferdeopfer), Rājasūya (Königsweihe).`);
+qr(7, 'B', '05: 20 · 07: 34, 38 · 08: 7, 10–13, 19, 25', `Ab wann und in welchen Quellen tritt die Gottheit Śiva vermehrt als höchste Gottheit auf?`, `
+- Verehrung lässt sich bis ins **2. Jh. v. Chr.** zurückverfolgen – das Material ist aber heterogen.
+- **Vermehrt als höchste Gottheit ab den ersten Jahrhunderten n. Chr.:** frühe Belege im **Mahābhārata** (400 v.–400 n. Chr.), dann die **Pāśupatas** (*Pāśupatasūtra*: Śiva = Ursache der Welt).
+- **Ab dem 5. Jh.:** Liṅga-Sockelinschriften (Nepal). **6./7. Jh.:** *Śivadharmaśāstra*, *Skandapurāṇa*; Könige nennen sich *paramamāheśvara*. Danach Tantras (*Niśvāsatattvasaṃhitā*).
+<small>Datierung des Pāśupatasūtra: Folie 08, S. 13 nennt das 4. Jh., das Zeitdiagramm setzt es um 200 an.</small>`);
+qr(7, 'B', '07: 34, 38 · 08: 19–24', `Ab wann gibt es Belege für liṅga-Verehrung in der Sanskritliteratur?`, `
+- Nennenswert erst **ab etwa der Mitte des 1. Jahrtausends n. Chr.** – *Śivadharmaśāstra* und *Skandapurāṇa* (ca. 6./7. Jh.); Sanskrit-**Inschriften** ab dem 5. Jh. (Nepal, 466 ff.).
+- Materiell ist die Verehrung schon früher belegt (Mathura, **3. Jh.**), in den Texten der brahmanischen Priester damals nur als **Randphänomen** erwähnt (Bakker 2001) → schrittweise Kanonisierung.
+<small>Die Folien nennen kein einzelnes Jahr; die Antwort fasst Folie 07, S. 34 und das Zeitdiagramm S. 38 zusammen.</small>`);
+qr(7, 'A', '07: 31–33', `Nennen Sie den Namen zweier Literaturgruppen für die Erschließung der Religionsgeschichte Südasiens.`, `Z. B. **Purāṇas** und **Epen** (Mahābhārata, Rāmāyaṇa); auch Dharmaśāstras, Tantras, Ritualhandbücher.`);
+qr(7, 'B', '07: 27', `Skizzieren Sie J. Assmanns Begriff des „kosmologischen Monotheismus“ in Stichworten.`, `
+- **Eine** Gottheit ist Ursache der Welt **und** der Befreiung aus dem Wesenskreislauf.
+- Die Existenz anderer Gottheiten wird **nicht geleugnet**; sie stehen auf einer **untergeordneten Ebene**.
+- Unterschied zum vedischen Polytheismus (viele Götter, keine dauerhaft höchste).
+- Beispiele: Buddha als Avatāra Viṣṇus; Viṣṇu als Mohinī, der Śiva nachstellt.`);
+qr(7, 'A', '07: 24', `Nennen Sie drei Arten von religiösen Zielen der theistischen Traditionen.`, `Z. B. **Verdienst** (*puṇya*), **weltliche Wünsche** (Glück, Gesundheit, langes Leben), **Befreiung** (*mokṣa*); auch himmlisches Dasein und gute Wiedergeburt.`);
+qr(7, 'A', '07: 4–5', `Nennen Sie zwei Königsdynastien und den Zeitraum, in denen ihr politischer Einfluss den Höhepunkt erreicht hat.`, `**Mauryas** (4.–2. Jh. v. Chr., Aśoka 268–233) und **Guptas** (4.–5. Jh. n. Chr., Chandragupta II. 375–414). Weitere: Chalukyas (6.–8. Jh.), Pallavas (7.–8. Jh.), Cholas (9.–12. Jh.).`);
+
+/* ── Einheit 8 ── */
+qr(8, 'C', '08: 46–57 · 07: 23', `Erklären Sie, welche Aspekte Tantra ausmachen und welche „neuen Ritualtechniken“ tantrische Traditionen prägen.`, `
+## Verortung
+- Herausbildung im **4.–7. Jh. n. Chr.** im frühen Śivaismus: **Atimārga** („Pfad darüber hinaus“, asketisch-initiatorisch, z. B. Pāśupatas) → **Mantramārga** („Pfad der Mantras“, tantrische Schulen). Frühestes erhaltenes Werk: *Niśvāsatattvasaṃhitā*.
+## Was Tantra ausmacht
+- Eigene Offenbarungstexte (**Tantras/Āgamas**), die sich **höher als die Veden** verstehen; „esoterische Zuspitzung vedischer Orthodoxie“, von dieser abgelehnt.
+- **Einweihung (*dīkṣā*)** als Zugang; Lehrer–Schüler-Linien.
+- Mantragottheiten, kosmische Hierarchien.
+- **Ziele:** Befreiung (*mokṣa*) **und** übernatürliche Kräfte (*siddhi*), himmlische Wonne.
+## Neue Ritualtechniken
+- *sādhana* und Yoga; Trance (*āveśa*), Exorzismus.
+- **Typische Ritualstruktur:** (a) Reinigung des Körpers durch Mantras, Schaffung eines **göttlichen Körpers** → (b) **innere Pūjā**/Visualisierung → (c) **äußere Pūjā** mit Handgesten (*mudrā*), Mantra-Rezitation (*japa*), Diagrammen (*yantra, maṇḍala*).
+- „Ritual syntax“ über die Traditionen hinweg geteilt (Goodall/Isaacson 2016).
+## Sozialer und politischer Kontext
+- Theorie: Ursprung bei Asketen am Leichenverbrennungsplatz (*śmaśāna*), niedrigere Schichten; ekstatische Kulte (Bhairava/Kālī, Alkohol, sexuelle Substanzen) → Aneignung durch brahmanische Eliten (Kaschmir, 11. Jh.) → nach dem 12. Jh. im Mainstream, v. a. im Süden.
+- **Könige:** Legitimation durch tantrische Weihe (Netratantra 9. Jh.; Rājendravarman 953; Avantivarman und sein Guru Purandara) – Sandersons „Śaiva Age“.`);
+
+/* ── Einheit 9 ── */
+qr(9, 'C', '09: 5–9, 11–24 · 01: 16', `Welche Rolle spielte die schöne Literatur im vormodernen Südasien? Warum ist das Studium dieses Genres auch für moderne Wissenschaftler*innen wichtig, die das vormoderne Südasien erforschen?`, `
+## Verortung
+- *Kāvya* („Kunstdichtung“): eindeutig belegt seit den ersten Jh. n. Chr., Blüte in der **Gupta-Zeit** (4.–6. Jh.); Vorläufer in Veda und Epos (Rāmāyaṇa = *ādikāvya*).
+## Rolle im vormodernen Südasien
+- **Hofkultur:** Fürstenhöfe als Zentren des Austauschs; Dichter („Neun Juwelen“ am Hof Chandraguptas II.) tragen vor Herrschern und Gelehrten vor.
+- **Herrschaftsrepräsentation:** Rudradāman (Junagadh, ca. 150) stellt sich in Sanskrit-Kunstprosa als idealer König dar; **Sanskrit-Kosmopolis** (Pollock) bis Südostasien – Übernahme aus freiem Willen, nicht durch Eroberung.
+- **Ästhetik:** *rasa* – das Publikum erlebt Gefühle; im Mittelpunkt steht das ästhetische Interesse, nicht religiöse oder sachliche Anliegen.
+- **Religion:** Aśvaghoṣa nutzt Kāvya für buddhistische Stoffe; Mythen werden neu erzählt (*Kumārasambhava*).
+## Warum für die Forschung wichtig
+- **Kulturgeschichte:** Der *Meghadūta* beschreibt Landschaften, Städte, religiöse Stätten.
+- **Sozial- und Sprachgeschichte:** In Dramen sprechen Brahmanen und Könige Sanskrit, Frauen, Kinder, Kaufleute Prakrit.
+- **Datierung:** datierbare Zeugnisse (Rudradāman), Mythenversionen als Vergleichsmaterial.
+- **Gegengewicht** zu normativen Texten (nicht-normative Quelle).
+- **Rezeptionsgeschichte:** *Śakuntalā* (Jones 1789, Forster 1791, Goethe) prägte das europäische Indienbild und die Anfänge der Indologie.
+- **Quellenkritik:** Hofdichtung idealisiert – nicht als Tatsachenbericht lesen.`);
+qr(9, 'C', '09: 13–16, 22–24', `Was sind die charakteristischen Merkmale des kāvya im vormodernen Südasien? Nennen Sie Beispiele für Texte oder Autoren des Genres. Nach welchen Kriterien haben einheimische Literaturwissenschaftler diese Werke klassifiziert? Nennen Sie Gattungen oder Klassifikationsschemata.`, `
+## Merkmale
+- Kunstvolle Gestaltung von **Sprache und Inhalt**: ausgesuchte Wortwahl, lange Komposita, rhetorische Figuren, Bilder, **Mehrdeutigkeit**, metrische Vielfalt; bewusste Distanz zum Alltagsgebrauch der Sprache.
+- Stoffe aus Epen und Mythologie; Themen: Liebe, Natur, Königtum, Heldentaten.
+## Beispiele
+- **Vālmīki**, Rāmāyaṇa (*ādikāvya*) · **Aśvaghoṣa**, Buddhacarita, Saundarananda (1.–2. Jh.) · Rudradāman-Inschrift (ca. 150) · **Kālidāsa**, Raghuvaṃśa, Meghadūta, Śakuntalā (4.–5. Jh.) · Bhāravi, Māgha.
+## Klassifikation (*alaṃkāraśāstra*, z. B. Daṇḍins *Kāvyādarśa*, 7.–8. Jh.)
+- **Form:** Vers (*padya*), Prosa (*gadya*), Mischform (*miśra*)
+- **Gattung:** Kunstepos (*mahākāvya*), Lyrik/Kleinform (Einzelstrophe *muktaka*), Kunstprosa, Drama (*nāṭaka*)
+- **Sprache:** Sanskrit, Prakrit …
+- **Stil** (*mārga*/*rīti*) und **Qualitäten** (*guṇa*, bei Daṇḍin zehn: z. B. Klarheit, Süße, Kraft) ↔ **Fehler** (*doṣa*)
+- **Schmuckmittel** (*alaṃkāra*): Vergleich (*upamā*), Metapher (*rūpaka*), Übertreibung (*atiśayokti*), Lautwiederholung (*yamaka*)
+- ***rasa*-Theorie** (Bharata, *Nāṭyaśāstra*; Ānandavardhana, Abhinavagupta): aus dauerhaftem Gefühl (*sthāyibhāva*) wird ästhetischer Genuss; acht, später neun *rasas*. Dazu *dhvani*: das Angedeutete als Seele der Dichtung.
+## Theoretiker
+- Bharata, Bhāmaha (*Kāvyālaṃkāra*), Daṇḍin, Ānandavardhana (9. Jh.), Abhinavagupta (um 1000).`);
+qr(9, 'C', '09: 15, 17–21', `Welche Werke hat Kālidāsa verfasst, und welchen literarischen Gattungen gehören sie an? Von welchen früheren Textquellen dürften diese Werke inspiriert sein?`, `
+## Verortung
+- Vermutlich **4.–5. Jh. n. Chr.**, Gupta-Zeit; Lebensdaten unbekannt. Herausragender Vertreter des *kāvya*.
+## Kunstepen (*mahākāvya*)
+- ***Raghuvaṃśa*** – Dynastie der Raghus, zu der Rāma gehört ← **Rāmāyaṇa** (Vālmīki)
+- ***Kumārasambhava*** – Vorgeschichte der Geburt des Kriegsgottes, Liebe von Śiva und Pārvatī ← Stoff aus dem **Skandapurāṇa** bekannt, nahe am **Mahābhārata**
+## Lyrik / kürzere Dichtung
+- ***Meghadūta*** („Wolkenbote“, ca. 110 Verse)
+- ***Ṛtusaṃhāra*** (sechs Jahreszeiten) – Autorschaft umstritten
+## Dramen (*nāṭaka*)
+- ***Abhijñānaśākuntala*** – Śakuntalā und König Duṣyanta <small>(Stoff: Mahābhārata, Buch 1 – Ergänzung, steht nicht auf der Folie)</small>
+- ***Vikramorvaśīya*** – Urvaśī und Purūravas ← schon **Ṛgveda 10.95**
+- ***Mālavikāgnimitra*** – König Agnimitra (Śuṅga-Dynastie) und Mālavikā ← historischer Stoff
+- Alle drei: Vers und Prosa, Sanskrit und Prakrits.
+## Rezeption
+- *Śakuntalā*: Jones 1789, Forster 1791; Begeisterung bei Goethe und Herder, Opern und Ballette im 19. Jh.
+## Erklärung
+- Kālidāsa erfindet kaum neue Stoffe, sondern gestaltet bekannte kunstvoll neu – typisch für *kāvya*.`);
+qr(9, 'C', '09: 44–46, 54–59', `Stellen Sie die religiös-philosophischen Grundlagen des Pātañjala-Yoga-Śāstra anhand einer Publikation von Ph. Maas dar.`, `
+## Verortung
+- *Pātañjalayogaśāstra* (Yogasūtra **mit** Bhāṣya), **ca. 400 n. Chr.**, Patañjali zugeschrieben; systematisch-wissenschaftliche Literatur (*śāstra*); eng verwandt mit dem Sāṅkhya.
+- Publikation: Ph. Maas, „Der Yogi und sein Heilsweg im Yoga des Patañjali“ (in: Steiner, Hg., *Wege zum Heil(igen)*, 2014).
+## Ontologie: zwei Bereiche
+- **Subjekte / Geistseelen (*puruṣa*):** unendlich viele, reines Bewusstsein ohne Inhalte, untätig, ewig, unveränderlich.
+- **Protomaterie (*prakṛti*):** unbewusst, aktiv, veränderlich; aus *sattva, rajas, tamas*. Sie wandelt sich (*pariṇāma*) unter dem Einfluss des Subjekts: *mahat* → *ahaṃkāra* → einerseits Reinstoffe (*tanmātra*) und Elemente, andererseits Sinne, Handlungsorgane und das **mentale Organ (*citta*)**.
+## Karma und Wiedergeburt
+- Das mentale Organ ist selbst **materiell**; es speichert Eindrücke (*saṃskāra*) der Handlungen. Beim Tod bestimmen sie Daseinsform, Lebensspanne und angenehme oder leidvolle Erfahrungen der nächsten Geburt.
+## Problem: der grundlegende Irrtum
+- Das Subjekt verkennt seine Natur, **identifiziert sich mit dem mentalen Organ** und meint, von Freud und Leid betroffen zu sein.
+## Heilsweg und Ziel
+- Stilllegung der geistigen Vorgänge (YS 1.2); achtgliedriger Yoga (YS 2.29).
+- In der Versenkung: **„Erkenntnis des Unterschieds“ (*vivekakhyāti*)** von Subjekt und Materie → inhaltslose Selbstbewusstheit.
+- Der befreite Yogi lebt bis zum Tod weiter; dann löst sich das mentale Organ auf, das Subjekt besteht für sich (*kaivalya*) – Leiden endgültig aufgehoben. Patañjali vergleicht den Yoga deshalb mit der **Medizin**.
+## Einordnung
+- Besonderheit gegenüber dem Sāṅkhya: *īśvara* als besonderer *puruṣa* (YS 1.24).`);
+
+qr(9, 'B', '09: 17–18', `Stellen Sie Aspekte des Lebens unter Chandragupta II. dar.`, `
+- Guptas, reg. **375–414 n. Chr.**; Quelle v. a. der chinesische Pilger **Faxian** (nach Kulke/Rothermund 2016: 61f.).
+- **Allgemeiner Friede und Wohlstand:** keine Kopfsteuer, Bewegungsfreiheit; Steuern nur auf Königsland; Strafen meist als Geldbußen, keine Todesstrafe.
+- **Verwaltung:** Beamte erhalten **feste Gehälter** (Geldwirtschaft) statt Land.
+- **Gesellschaft:** harte Ausgrenzung der **Caṇḍālas** (leben getrennt, müssen sich ankündigen) → rigide Kastenordnung schon vor der islamischen Zeit.
+- **Kultur:** Blüte der Sanskritliteratur unter höfischer Förderung („Neun Juwelen“, Kālidāsa).
+- Quellenkritik: Blick eines Pilgers; „Goldenes Zeitalter“ nicht verallgemeinern.`);
+qr(9, 'A', '09: 19', `Worum geht es in der Dichtung „Der Wolkenbote“ (Meghadūta) von Kālidāsa?`, `Ein von seiner Geliebten getrennter **Yakṣa** bittet eine **Wolke**, ihr eine Liebesbotschaft zu überbringen; das Gedicht (ca. 110 Verse) schildert ihren Weg über Landschaften, Städte und heilige Stätten.`);
+qr(9, 'B', '09: 4 · 06: 4', `Wie nennen Kulke/Rothermund die Epoche während der ersten vor- und nachchristlichen Jahrhunderte, in der ein intensiver ökonomischer und kultureller Austausch zwischen großen Teilen Eurasiens stattfand?`, `**„Dark period“** – bei Kulke/Rothermund mit Augenzwinkern: „The splendour of the ‘dark period’“. Gemeint ist die Zeit der Kleinkönigreiche zwischen Maurya- und Gupta-Reich (2. Jh. v.–4. Jh. n. Chr.), auch Zeit „zwischen den Großreichen“. Der Name führt in die Irre: Gerade diese Zeit war von regem Handel und Austausch geprägt (Rom, Zentralasien, Ausbreitung des Buddhismus) und bereitete die klassische Kultur vor. <small>(Buch S. 55f.; auf den Folien nur der Begriff.)</small>`);
+qr(9, 'A', '09: 13–14, 22', `Nennen Sie eine Übersetzung für das Wort kāvya.`, `**„Kunstdichtung“** (auch: Dichtung, schöne Literatur) – abgeleitet von *kavi* „Dichter“.`);
+qr(9, 'A', '09: 15, 22', `Übersetzen Sie bitte das Wort kavi.`, `**„Dichter“** (vgl. *ādikavi* „erster Dichter“ = Vālmīki).`);
+qr(9, 'A', '09: 15, 18', `Wann wird Kālidāsa datiert?`, `Vermutlich **4.–5. Jh. n. Chr.** (Gupta-Zeit); genaue Lebensdaten unbekannt.`);
+qr(9, 'A', '09: 19–20', `Nennen Sie drei Werke Kālidāsas.`, `Z. B. **Raghuvaṃśa**, **Meghadūta**, **Abhijñānaśākuntala**; auch Kumārasambhava, Vikramorvaśīya, Mālavikāgnimitra (Ṛtusaṃhāra umstritten).`);
+qr(9, 'A', '09: 14, 16', `Auf welche Form des künstlerischen Ausdrucks beziehen sich die Klassifikationsmerkmale Vers (padya) und Prosa (gadya)?`, `Auf die **sprachliche Form der Kunstdichtung (*kāvya*)**; dazu die Mischform *miśra* (z. B. Drama).`);
+qr(9, 'B', '09: 14–16, 22', `Worin unterscheiden sich Werke der Kunstdichtung (kāvya) von Lehrwerken zur poetischen Theorie (alaṃkāraśāstra)?`, `
+- ***kāvya*** ist die **Dichtung selbst**: Das ästhetische Interesse hat Vorrang; Ziel ist ästhetischer Genuss (*rasa*). Beispiel: Kālidāsas Meghadūta.
+- ***alaṃkāraśāstra*** ist die **Theorie darüber**: systematische Lehrtexte (*śāstra*), die äußere Merkmale beschreiben und den Wesenskern der Dichtung analysieren – Definition, Klassifikation, Stile, Schmuckmittel, Fehler; Anleitung zum Verfassen und Beurteilen. Beispiele: Bhāmahas *Kāvyālaṃkāra*, Daṇḍins *Kāvyādarśa*.
+- Verhältnis wie Kunstwerk ↔ Kunstlehre. Überschneidung: Auch Daṇḍin schreibt in Versen, mit vielen Versbeispielen.`);
+qr(9, 'A', '09: 54', `Wann ist das Pātañjala-Yoga-Śāstra datiert und wem ist es zugeschrieben?`, `**Ca. 400 n. Chr.**; **Patañjali** zugeschrieben (Yogasūtra mit Bhāṣya).`);
+qr(9, 'B', '09: 41', `Welchen Begriff haben Sie von der akademischen Disziplin namens „Philosophie“?`, `
+- **Gegenstand:** Was ist? (**Ontologie**) · Wie kann ich es erkennen? (**Epistemologie**) · Wie kann ich darüber sprechen? (**Logik**) · Wie soll ich damit umgehen? (**Ethik**)
+- **Methode:** begriffliche und argumentative Absicherung.
+- In diesem Sinn gibt es in Südasien Philosophie: „Lehrgebäude“ (*śāstra*), die auf einem gemeinsamen Welt- und Menschenbild (fünf Sinne, fünf Elemente) aufbauen.`);
+qr(9, 'A', '09: 42', `Wie heißt der Autor, dem der Ṣaḍdarśanasamuccaya zugeschrieben wird?`, `**Haribhadra** (Jaina-Gelehrter, ca. 8. Jh. n. Chr.).`);
+qr(9, 'B', '09: 42–43', `Stellen Sie kurz dar, was Haribhadra im Ṣaḍdarśanasamuccaya über das Lehrgebäude des Buddhismus sagt.`, `
+- Er stellt die **vier edlen Wahrheiten** vor:
+- **Leiden:** die fünf Daseinsfaktoren (*skandha*) der Wesen im Wesenskreislauf – Bewusstsein, Empfindung, Vorstellung, Gestaltungen, Körper.
+- **Ursprung:** der Glaube an „Ich“ und „Mein“, aus dem Leidenschaften wie die Gier entstehen.
+- **Weg:** die Einsicht, dass alles Bedingte **augenblicklich** (*kṣaṇika*) ist.
+- **Aufhebung** des Leidens = Befreiung (*mokṣa*).
+- Dazu die **zwölf Grundlagen (*āyatana*)** der Erkenntnis: fünf Sinne, fünf Sinnesobjekte, das Denken (*manas*) und dessen Bereich.
+- Rahmen: doxographisches Werk in Versen, behandelt Buddhismus, Nyāya, Sāṅkhya, Jainismus, Vaiśeṣika, Mīmāṃsā (und Lokāyata).`);
+qr(9, 'A', '09: 48, 52–53', `Nennen Sie ein Beispiel für eine sogenannte „orthodoxe“ und eine sogenannte „unorthodoxe“ philosophische Tradition Südasiens.`, `**Orthodox** (*āstika*, erkennt die Offenbarung des Veda an): z. B. Sāṅkhya, Yoga, Nyāya, Vaiśeṣika, Mīmāṃsā, Vedānta. **Unorthodox** (*nāstika*): **Buddhismus**, Jinismus, Lokāyata/Cārvāka, Ājīvikas. Die Einteilung ist die hinduistische Perspektive (systematisiert ab dem 19. Jh.).`);
+qr(9, 'A', '09: 52', `Welcher Literaturgattung ist der Großteil der für die Philosophiegeschichte Südasiens relevanten Werke zuzurechnen?`, `Der **systematisch-wissenschaftlichen Literatur (*śāstra*)**.`);
+qr(9, 'A', '09: 7, 14, 52 · 05: 24–25, 51 · 08: 41', `Nennen Sie zwei Wissensgebiete, die der systematisch-wissenschaftlichen Literatur zuzurechnen sind.`, `Z. B. **Grammatik** (Pāṇini) und **Philosophie** (*darśana*); auch Recht (Dharmaśāstra), Staatslehre (Arthaśāstra), Poetik (*alaṃkāraśāstra*), Baulehre (Vāstuśāstra), Kāmaśāstra.`);
+qr(9, 'A', '09: 45', `Wie heißen die beiden Grundprinzipien des klassischen Sāṅkhya?`, `***prakṛti*** (Urmaterie) und ***puruṣa*** (erkennendes, geistiges Prinzip).`);
+qr(9, 'A', '09: 46–47', `Nennen Sie ein Produkt der sogenannten Urmaterie.`, `Z. B. ***buddhi*** (Erkennen); auch *ahaṅkāra* (Ichbewusstsein), *manas* (Denken), Sinne, Tatorgane, Reinstoffe, Elemente.`);
+qr(9, 'A', '09: 45, 47, 56', `Nennen Sie eine Charaktereigenschaft, die im klassischen Sāṅkhya der Seele zugeschrieben wird.`, `Sie ist **inaktiv** (untätig) – sie nimmt nur zur Kenntnis; auch: ohne Qualitäten, ewig bewusst, unveränderlich.`);
+qr(9, 'A', '09: 40, 43', `Welche sechs Sinne sind ein fester Bestandteil der indischen Geistesgeschichte?`, `**Hör-, Tast-, Geschmacks-, Seh-, Geruchssinn** und als sechster, „innerer Sinn“ das **Denken (*manas*)**, das die Inhalte der äußeren Sinne verarbeitet.`);
+qr(9, 'B', '09: 44–45', `Auf welche zwei Prinzipien könnten Welt und Mensch laut dem Sāṅkhya zurückgeführt werden?`, `
+- ***prakṛti* (Urmaterie):** komplett ungeistig, Grundlage aller Erscheinungsformen; durch ihre Umgestaltung entsteht und vergeht die gesamte Welt – auch Denken und Sinne des Menschen gehören dazu.
+- ***puruṣa* (geistiges Prinzip):** komplett inaktiv, nimmt die Erscheinungsformen nur zur Kenntnis.
+- Nur diese zwei existieren tatsächlich → **Dualismus**.`);
+qr(9, 'B', '09: 44–47', `Stellen Sie die Evolution der Welt laut dem Sāṅkhya dar.`, `
+- Ausgang: die eine **Urmaterie (*prakṛti*)**, gegenüber dem untätigen ***puruṣa***.
+- → **Erkennen (*buddhi*, „das Große“)**
+- → **Ichbewusstsein (*ahaṅkāra*)**, daraus zwei Linien:
+- **(a) innen:** Denken (*manas*) → fünf Erkenntnisorgane (Ohr, Haut, Auge, Zunge, Nase) und fünf Tatorgane (Stimme, Hände, Füße, Ausscheidungs- und Geschlechtsorgane)
+- **(b) außen:** fünf Reinstoffe (*tanmātra*: Ton, Berührung, Form, Geschmack, Geruch) → fünf Elemente (Raum/Äther, Luft, Feuer, Wasser, Erde)
+- 24 Prinzipien der Materie + *puruṣa* = **25**.
+- Das Menschenbild wird so zum **Bauplan der Welt** (Kosmogonie). **Befreiung:** Trennung von *puruṣa* und Materie durch die Einsicht, dass beide ganz verschieden sind.`);
+
 const UNITS = [
 { n: 1, t: 'Gegenstand, Geschichte, Quellen und Methoden', d: '14.10.2026 · Mirnig', file: '01_STEOP_…_01', secs: [
 ['In einem Satz', `Indologie ist die systematische Erforschung des indischen und der indisch geprägten Kulturräume **anhand ihrer sprachlichen Quellen** – eine Textwissenschaft, die diese Quellen in den Primärsprachen historisch-kritisch versteht und erklärt.`],
@@ -1094,6 +1377,236 @@ const CARDS = [ // [Begriff, Bedeutung, Einheit]
 ['Śikṣā · Chandas · Vyākaraṇa · Nirukta · Jyotiṣa · Kalpa', 'Die sechs Vedāṅgas: Phonetik · Metrik · Grammatik · Etymologie · Astralwissenschaft · Ritual', 5]
 ];
 
+UNITS.push(
+{ n: 6, t: 'Sanskrit-Epen, Bhagavadgītā, Theismus und Bhakti I', d: '18.11.2026 · Mirnig', file: 'STEOP_…_06', secs: [
+['In einem Satz', `In der Zeit der Kleinkönigreiche zwischen Maurya und Gupta wachsen die großen Epen zu ihrer schriftlichen Gestalt; die ins Mahābhārata eingebettete Bhagavadgītā vermittelt dort zwischen sozialer Pflicht und Befreiungsstreben.`],
+['Politischer Rahmen', `
+- Drei Fokusperioden: **Mauryas** (4.–2. Jh. v.) · **Kleinkönigreiche** (2. Jh. v.–4. Jh. n.) · **Guptas** (4.–5. Jh. n.)
+- Nicht verwechseln: **Chandragupta Maurya** (ab 320 v. Chr.) ↔ **Chandragupta II. Gupta** (375–414 n. Chr.)`],
+['Epen allgemein', `
+- ***itihāsa*** „So war es tatsächlich“: Erzählungen zwischen Geschichte und Mythos; Leitthema **dharma** und seine Konflikte.
+- **Vier Weltzeitalter (*yuga*):** Kṛta/Satya (1.728.000 J.) → Tretā (1.296.000) → Dvāpara (864.000) → **Kali** (432.000, heute); zusammen ein *mahāyuga* (4.320.000). Fortschreitender Verlust des *dharma*.`],
+['Rāmāyaṇa', `
+- Dem Dichter **Vālmīki** zugeschrieben; ca. 24.000 Verse, 7 Bücher (*kāṇḍa*); Datierung der ältesten Schichten umstritten.
+- Prinz **Rāma** von Ayodhyā, Exil; seine Frau **Sītā** wird vom Dämonenkönig **Rāvaṇa** nach Laṅkā entführt. Rāma gilt als *avatāra* Viṣṇus.
+- Themen: Pflichterfüllung; Sītā als Ideal des *strīdharma* – und als Figur, an der Spannungen sichtbar werden.`],
+['Mahābhārata', `
+- **Vyāsa** zugeschrieben; ca. 100.000 Doppelverse (*śloka*), 18 Bücher (*parvan*); ca. 400 v.–400 n. Chr.
+- Streit der Cousins: fünf **Pāṇḍavas** ↔ 100 **Kauravas**; Würfelspiel, Demütigung Draupadīs, 13 Jahre Exil, Krieg auf dem **Kurukṣetra**, Sieg mit fragwürdigen Listen, letzter Aufbruch.
+- **Fassungen (Fitzgerald):** oral „Bhārata“ (bis 400 v.; 345–188 v.) → schriftlich „Mahābhārata“ (50 v.–50 n.; Redaktionen bis 400 n.) → kritische Edition (20. Jh.).
+- **Kulturelle Institution:** auch Tanz, Theater (Kūṭiyāṭṭam), Wayang in Indonesien.`],
+['Bhagavadgītā', `
+- „Gesang des Erhabenen“, MBh Buch 6 (Bhīṣmaparvan); 18 Kapitel, ca. 700 Strophen; 2. Jh. v.–1. Jh. n. Chr.
+- Dialog **Arjuna** – **Kṛṣṇa** (Wagenlenker) vor der Schlacht; Kṛṣṇa offenbart sich als Manifestation Viṣṇus.
+- **Malinar:** Vermittlung zwischen *dharma* (soziale und rituelle Pflicht, „Veda“) und Befreiung (Askese und Wissen, „Askese“).
+- Erstes Publikum: Adel mit Erwartungen an ein Heldenepos.`],
+['Gesellschaftliche Normen (200 v. – 200 n. Chr.)', `**varṇa** + **āśrama** → **dharma** = *varṇāśramadharma*; Quelle: Manusmṛti; dazu die vier *puruṣārthas*. Siehe Einheit 5.`],
+['Verwechslungsgefahr', `
+- Vālmīki (Rāmāyaṇa) ≠ Vyāsa (Mahābhārata)
+- Pāṇḍavas (5 Söhne Pāṇḍus) ≠ Kauravas (100 Söhne Dhṛtarāṣṭras)
+- „Bhārata“ (mündlich) ≠ „Mahābhārata“ (schriftlich)`]
+]},
+{ n: 7, t: 'Theismus und Bhakti II', d: '25.11.2026 · Mirnig', file: 'STEOP_…_07', secs: [
+['In einem Satz', `Die Bhagavadgītā verbindet Handeln, Erkenntnis und Hingabe zu einem Erlösungsweg; im klassischen Hinduismus treten Viṣṇu, Śiva und die Göttin als höchste Gottheiten hervor, die in Kultbild und Tempel verehrt werden.`],
+['Arjunas Dilemma', `
+- *kula-dharma* (Schutz der Familie) ↔ *kṣatriya-dharma* (Kampf gegen den Feind)
+- Kṛṣṇa **verlagert** es: Interessen der vergänglichen Existenz ↔ des zeitlosen Selbst.`],
+['Drei Formen des yoga („Praxis“)', `
+- ***karmayoga*** (Handeln) + ***buddhiyoga*** (Erkenntnis) = Lehre vom **begierdelosen Handeln** (*niṣkāmakarman*): Pflicht tun, ohne die Früchte (*phala*) zu begehren (BhG 2.47–49, 3.1–5).
+- ***bhaktiyoga*** (Teilhabe/Hingabe): alle Früchte Kṛṣṇa übergeben (BhG 9.25–29).
+- **Integriert werden:** vedisches Ritual, Jaina-Askese (Handeln) · Buddhismus, Upaniṣaden (Erkenntnis) · Theismus (Hingabe).`],
+['Theismus der BhG', `
+- Das upaniṣadische *brahman* erhält ein **persönliches Antlitz**: *paramapuruṣa* = Viṣṇu; brahman = Materialursache, Viṣṇu = Instrumentalursache.
+- Der höchste Gott ist in jedem Wesenskern gegenwärtig → später Viśiṣṭādvaita-Vedānta (Seelen als Teilaspekte Gottes).
+- ***avatāra*** „Herabkunft“: BhG 4.7 – er kommt, wenn der *dharma* verfällt.`],
+['Klassischer Hinduismus', `
+- Popularität von **Viṣṇu, Śiva, Devī**; Hingabe an eine höchste Gottheit; neue Ritualspezialisten; neue Ritualtechniken (Tantra); heilige Stätten, dauerhafte Tempel.
+- **Religiöse Ziele:** Verdienst (*puṇya*) · weltliche Wünsche · Himmel und gute Wiedergeburt · *mokṣa*.
+- **Kosmologischer Monotheismus** (Assmann): eine Gottheit als Ursache von Welt und Befreiung; andere Götter untergeordnet, nicht geleugnet.
+- **bhakti:** in der BhG Loyalität; emotional ab dem 6. Jh. in der Tamil-Dichtung (**Āḻvārs** – Viṣṇu, **Nāyaṉārs** – Śiva; Nammāḻvār).
+- **Kultbild:** nicht bloß Darstellung, sondern Ort realer Präsenz (*prāṇapratiṣṭhā*); Tempelkern *garbhagṛha* „Mutterschoß“.`],
+['Quellen', `
+- Texte: Epen, **Purāṇas** (18 Mahā-, 18 Upapurāṇas; überlieferte Form ab ca. 400), Dharmaśāstra, Tantras, Ritualhandbücher, Belletristik, Kommentare
+- dazu Inschriften, Münzen, Archäologie, Skulptur, Architektur
+- **Text ≠ Material:** Liṅga-Verehrung materiell 3. Jh., in Texten lange nur am Rand, in Inschriften ab Mitte 1. Jt.`],
+['Verwechslungsgefahr', `
+- Āḻvārs (Viṣṇu) ≠ Nāyaṉārs (Śiva)
+- kosmologischer Monotheismus ≠ Leugnung anderer Götter
+- Purāṇa ≠ Veda: Purāṇas gehören zur *smṛti*`]
+]},
+{ n: 8, t: 'Tempelkultur und Tantrismus', d: '2.12.2026 · Mirnig', file: 'STEOP_…_08', secs: [
+['In einem Satz', `Am Beispiel des Śivaismus: Aus Laienverehrung, Asketengruppen und königlicher Patronage entstehen Tempelkultur und – im 4.–7. Jh. – die tantrischen Traditionen mit Einweihung, Mantras und dem Ziel von Befreiung und übernatürlichen Kräften.`],
+['Śivaismus: Formen und Gemeinschaften', `
+- **Śaiva** = wer Śiva als höchste Gottheit verehrt. Formen: Herr des Yoga, Familienvater (Umāmaheśvara), Tänzer (Naṭarāja), zornvoll (Bhairava), Liṅga.
+- **Laien** ↔ **Spezialisten** (Eingeweihte, Asketen); orthodoxe ↔ heterodoxe Formen.
+- Verehrung ab 2. Jh. v. Chr.; Laienliteratur: *Śivadharmaśāstra*, *Skandapurāṇa* (6./7. Jh.).
+- Nepal: Liṅga-Sockelinschriften 466–654 (Mānadeva 476, Vimalasaṅgha 485) – Ziel: Verdienst und Ende des Leidens.`],
+['Pāśupatas (Atimārga)', `
+- Asketen, brahmanische Männer, jenseits der āśramas (*atyāśrama*); Text: *Pāśupatasūtra* mit Kauṇḍinyas Kommentar.
+- **Fünf Prinzipien (*pañcārtha*):** *kāraṇa* (Śiva, Ursache) · *kārya* (Welt) · *vidhi* (Praxis) · *yoga* (Vereinigung) · *duḥkhānta* (Ende des Leidens)
+- **Fünf Stufen:** Vyaktaliṅga (Tempel, Asche, Lachen und Tanzen) → Avyaktaliṅga (abstoßendes Verhalten) → Jaya (Höhle, Rezitation) → Cheda (Verbrennungsplatz) → Niṣṭhā (Tod, Vereinigung).
+- Schnittstelle zu Laien: Landstiftungen in Madhya Pradesh (370–379), Spenden in Nepal (7. Jh.).`],
+['Könige und Śivaismus', `
+- *paramamāheśvara* „ganz Śiva ergeben“ (vgl. *paramabhāgavata*, *paramasaugata*); König **Aṃśuvarman** (ab ca. 605), Paśupati als Schutzgott Nepals.
+- Sanderson, **„Śaiva Age“** – fünf Faktoren: neue Dynastien · Tempel mit Land · Urbanisierung · Ausweitung der Landwirtschaft · Integration der Bevölkerung.
+- Klöster (*maṭha*), Gurus als Stifter (Purandara), Ritualhandbücher (*paddhati*).`],
+['Tempelkultur', `
+- Von Baum- und Wegschreinen → Höhlen (Udayagiri, 5. Jh.; Elephanta) → Tempelanlagen (Sanchi 17, ca. 400; Khajuraho, ca. 1025) → Tempelstädte (Chidambaram). Pilgerwesen, *tīrtha*.
+- Vom vedischen **Altar** (*vedi*, temporär, = Schöpfung) zum Tempel.
+- **Tempel als Mikrokosmos:** Turm = Weltberg Meru; Ausrichtung nach Himmelsrichtungen (acht *dikpālas*), oft nach Osten.
+- **Vāstuśāstra:** *vāstupuruṣamaṇḍala* (8 × 8 oder 9 × 9 Felder, Mitte = Brahmā); *Bṛhatsaṃhitā* (6. Jh.).`],
+['Elemente des Tempelkults', `
+- ***darśana*** – wechselseitige Schau · ***prasāda*** – göttliche Gunst, zurückgegebene Gaben · ***abhiṣeka*** – Begießen des Kultbilds · Rezitation (Puruṣasūkta, Mantras, *stotra*), Gesang (*kīrtana, bhajana*)`],
+['Tantra', `
+- 4.–7. Jh.: **Atimārga** (asketisch) → **Mantramārga** (tantrisch); frühestes Werk *Niśvāsatattvasaṃhitā*.
+- Offenbarungen „höher als die Veden“; **dīkṣā**; Ziele *mokṣa* und *siddhi*.
+- **Ritualstruktur:** Reinigung/göttlicher Körper → innere Pūjā → äußere Pūjā mit *mudrā*, *japa*, *yantra/maṇḍala*.
+- Theorie: vom Rand (Verbrennungsplatz, niedrigere Schichten) zur Elite (Kaschmir, 11. Jh.) und in den Mainstream (nach dem 12. Jh.).
+- Königsweihe durch *dīkṣā* (Netratantra).`],
+['Verwechslungsgefahr', `
+- Atimārga (Asketen, Pāśupatas) ≠ Mantramārga (Tantra)
+- Tantra (Text/Tradition) ≠ Mantra (wirkkräftige Formel) ≠ Yantra (Diagramm)
+- *darśana* „Schau der Gottheit“ ≠ *darśana* „philosophisches System“ (Einheit 9)`]
+]},
+{ n: 9, t: 'Klassische Sanskrit-Literatur und Grundlagen der indischen Philosophie', d: '9.12.2026 · Mirnig', file: 'STEOP_…_09', secs: [
+['In einem Satz', `Sanskrit wird von der Ritual- zur Bildungs- und Hofsprache: An den Höfen blüht die Kunstdichtung (kāvya), in den Lehrwerken (śāstra) werden Grammatik, Poetik und Philosophie systematisiert.`],
+['Sanskrit als Bildungssprache', `
+- **Pāṇini** (5./4. Jh. v. Chr.): *Aṣṭādhyāyī*, ca. 4.000 Regeln, Norm des klassischen Sanskrit; weiter Kātyāyana, Patañjali (*Mahābhāṣya*, 2. Jh. v. Chr.).
+- Rückgang zugunsten des Mittelindoarischen (Aśoka) → **Sanskrit-Renaissance** ab 2. Jh. v. Chr.
+- **Rudradāman** (Junagadh, ca. 150): erste lange Inschrift ganz in Sanskrit; Pollock: **Sanskrit-Kosmopolis**, Verbreitung ohne Eroberung.
+- Dramen: Brahmanen und Könige sprechen Sanskrit; Kaufleute, Frauen, Kinder Prakrit.`],
+['Kāvya', `
+- *kavi* „Dichter“ → *kāvya* „Kunstdichtung“; ästhetisches Interesse an erster Stelle.
+- **Form:** *padya* (Vers) · *gadya* (Prosa) · *miśra* (gemischt). **Gattung:** *mahākāvya*, Lyrik, Kunstprosa, Drama (*nāṭaka*).
+- **Kategorien:** *alaṃkāra* (Schmuck) · *guṇa* (Qualität) · *doṣa* (Fehler) · *rasa* · *bhāva*
+- **Zeitleiste:** Rāmāyaṇa (*ādikāvya*) → Aśvaghoṣa (1.–2. Jh.) → Rudradāman (150) → Kālidāsa (4.–5. Jh.) → Poetik: Bhāmaha, Daṇḍin (*Kāvyādarśa*, 7.–8. Jh.)`],
+['Kālidāsa (4.–5. Jh.)', `
+- **Kunstepen:** Raghuvaṃśa (← Rāmāyaṇa), Kumārasambhava
+- **Lyrik:** Meghadūta; Ṛtusaṃhāra (umstritten)
+- **Dramen:** Mālavikāgnimitra, Vikramorvaśīya (← Ṛgveda 10.95), Abhijñānaśākuntala
+- Rezeption: Jones 1789, Forster 1791, Goethe.`],
+['Rasa-Theorie', `
+- *rasa* „Saft, Geschmack“: ästhetischer Genuss eines gestalteten Gefühls (*Nāṭyaśāstra* des Bharata); weiter Ānandavardhana, Abhinavagupta.
+- Aus dauerhaftem Gefühl (*sthāyibhāva*) wird *rasa*: Liebe *śṛṅgāra* · Komik *hāsya* · Mitleid *karuṇa* · Zorn *raudra* · Heldentum *vīra* · Furcht *bhayānaka* · Ekel *bībhatsa* · Staunen *adbhuta* · (später) Ruhe *śānta*`],
+['Methode: kritische Edition', `
+- MBh-Edition, Pune (Bhandarkar Institute), 1932–1972, 19 Bände. Text + **kritischer Apparat** mit Lesarten (*variae lectiones*).
+- Beispiel: Einige Manuskripte setzen in der Eröffnungsstrophe *vyāsaṃ* für *caiva* – als sekundär ausgeschieden.
+- Die Edition ist **eine** Fassung (die des 20. Jh.), nicht „das Original“.`],
+['Philosophie: Grundlagen', `
+- **Fragen:** Ontologie · Epistemologie · Logik · Ethik; Methode: begriffliche, argumentative Absicherung.
+- **Menschenbild:** fünf Sinne – Organe – Objekte – Elemente (Hören/Raum, Tasten/Luft, Schmecken/Wasser, Sehen/Feuer, Riechen/Erde) + *manas* als sechster Sinn.
+- **Sechs orthodoxe *darśanas*:** Sāṅkhya–Yoga · Nyāya–Vaiśeṣika · Mīmāṃsā–Vedānta (erkennen den Veda an); **nicht-orthodox:** Buddhismus, Jinismus, Lokāyata, Ājīvikas.
+- **Haribhadra** (Jaina, 8. Jh.): *Ṣaḍdarśanasamuccaya* – andere Sechserliste (mit Buddhismus und Jinismus, dazu Lokāyata)!`],
+['Sāṅkhya und Yoga', `
+- **Zwei Prinzipien:** *prakṛti* (Urmaterie, aktiv, ungeistig) · *puruṣa* (Geist, untätig).
+- **Evolution:** prakṛti → buddhi → ahaṅkāra → (a) manas, Sinne, Tatorgane · (b) tanmātra → Elemente. 24 + puruṣa = 25.
+- **Pātañjalayogaśāstra** (ca. 400): Yoga = Stilllegung der geistigen Vorgänge; achtgliedrig (*yama, niyama, āsana, prāṇāyāma, pratyāhāra, dhāraṇā, dhyāna, samādhi*); *īśvara* als besonderer *puruṣa*; Ziel *kaivalya* durch *vivekakhyāti*.
+- **Maas 2014:** Subjekt verwechselt sich mit dem (materiellen) mentalen Organ *citta*; Unterscheidung befreit.`],
+['Verwechslungsgefahr', `
+- Patañjali der **Grammatiker** (Mahābhāṣya, 2. Jh. v.) ≠ Patañjali des **Yoga** (ca. 400 n. Chr.)
+- *kāvya* (Dichtung) ≠ *alaṃkāraśāstra* (Theorie der Dichtung)
+- *puruṣa* im Sāṅkhya (Geist) ≠ Puruṣa im Puruṣasūkta (Urmensch)
+- *buddhi* im Sāṅkhya ist **Materie**, nicht Geist
+- Unterlagen zu Einheit 10 liegen noch nicht vor.`]
+]}
+);
+DATEN.push(
+[-320, 'ab 320 v. Chr.', 'Chandragupta Maurya', 6],
+[-400, 'ca. 400 v.–400 n. Chr.', 'Entstehung des Mahābhārata', 6],
+[-50, '50 v.–50 n. Chr.', 'Verschriftlichung des Mahābhārata (Fitzgerald)', 6],
+[-200, '2. Jh. v.–1. Jh. n. Chr.', 'Bhagavadgītā (Aufnahme ins Mahābhārata)', 6],
+[-201, 'ab 2. Jh. v. Chr.', 'Erste Zeichen populärer Śiva-Verehrung', 7],
+[100, '1.–2. Jh. n. Chr.', 'Aśvaghoṣa: Buddhacarita, Saundarananda', 9],
+[230, '3. Jh. n. Chr.', 'Materielle Belege für Liṅga-Verehrung (Mathura)', 7],
+[375, '375–414 n. Chr.', 'Chandragupta II. Gupta; Faxian in Indien (405–411)', 9],
+[400, 'ab ca. 400 n. Chr.', 'Purāṇas in überlieferter Form; Pātañjalayogaśāstra (ca. 400)', 7],
+[410, '4.–5. Jh. n. Chr.', 'Kālidāsa', 9],
+[550, '4.–7. Jh. n. Chr.', 'Herausbildung tantrischer Traditionen', 8],
+[466, '466–654 n. Chr.', 'Śivaliṅga-Sockelinschriften in Nepal', 8],
+[620, '6./7. Jh. n. Chr.', 'Śivadharmaśāstra, Skandapurāṇa', 8],
+[560, 'ab 6. Jh. n. Chr.', 'Tamil-Bhakti: Āḻvārs und Nāyaṉārs', 7],
+[700, '7.–8. Jh. n. Chr.', 'Daṇḍin: Kāvyādarśa', 9],
+[750, 'ca. 8. Jh. n. Chr.', 'Haribhadra: Ṣaḍdarśanasamuccaya', 9],
+[1025, 'ca. 1025 n. Chr.', 'Kandariya-Mahadeva-Tempel, Khajuraho', 8],
+[1789, '1789', 'William Jones übersetzt die Śakuntalā', 9]
+);
+DATEN.sort((a, b) => a[0] - b[0]);
+CARDS.push(
+['itihāsa', '„So war es tatsächlich“ – Epen zwischen Geschichte und Mythos', 6],
+['yuga', 'Weltzeitalter (Kṛta, Tretā, Dvāpara, Kali)', 6],
+['Kaliyuga', 'Das gegenwärtige Zeitalter des Niedergangs', 6],
+['Vālmīki', 'Traditioneller Verfasser des Rāmāyaṇa, „erster Dichter“', 6],
+['Vyāsa', 'Traditioneller Verfasser des Mahābhārata', 6],
+['Pāṇḍavas', 'Die fünf Söhne Pāṇḍus (u. a. Yudhiṣṭhira, Arjuna)', 6],
+['Kauravas', 'Die 100 Söhne Dhṛtarāṣṭras (u. a. Duryodhana)', 6],
+['Kurukṣetra', '„Feld der Kurus“ – Schlachtfeld des Mahābhārata', 6],
+['parvan', 'Buch des Mahābhārata (18)', 6],
+['kāṇḍa', 'Buch des Rāmāyaṇa (7)', 6],
+['Bhagavadgītā', '„Gesang des Erhabenen“; 18 Kapitel, ca. 700 Strophen', 6],
+['avatāra', '„Herabkunft“ – Manifestation einer Gottheit, v. a. Viṣṇus', 6],
+['strīdharma', 'Pflichten der (Ehe-)Frau', 6],
+['kula-dharma', 'Pflicht gegenüber der Familie/Sippe', 7],
+['kṣatriya-dharma', 'Kriegerpflicht', 7],
+['karmayoga', 'Praxis des (begierdelosen) Handelns', 7],
+['buddhiyoga', 'Praxis der Erkenntnis', 7],
+['bhaktiyoga', 'Praxis der Teilhabe / Hingabe', 7],
+['niṣkāmakarman', 'Begierdeloses Handeln – ohne die Früchte zu begehren', 7],
+['phala', '„Frucht“ – Resultat des Handelns', 7],
+['paramapuruṣa', 'Höchster puruṣa – Viṣṇu als Ursprung von allem', 7],
+['puṇya', 'Religiöses Verdienst', 7],
+['Kosmologischer Monotheismus', 'Assmann: eine Gottheit ist Ursache von Welt und Befreiung; andere Götter sind untergeordnet', 7],
+['prāṇapratiṣṭhā', 'Rituelle Weihe, die göttliche Präsenz im Kultbild herstellt', 7],
+['garbhagṛha', 'Innerstes Heiligtum des Tempels, „Mutterschoß“', 7],
+['Purāṇa', '„Erzählung aus alter Zeit“ – Mythen, Kosmologie, Genealogien, Rituale', 7],
+['Āḻvārs', 'Tamilische Dichterheilige der Viṣṇu-Bhakti (ab 6. Jh.)', 7],
+['Nāyaṉārs', 'Tamilische Dichterheilige der Śiva-Bhakti', 7],
+['Śaiva', 'Jemand, der Śiva als höchste Gottheit verehrt', 8],
+['liṅga', 'Anikonisches Kultzeichen Śivas', 8],
+['Pāśupatas', 'Śivaitische Asketen; Ziel: Vereinigung mit Gott', 8],
+['Atimārga', '„Pfad darüber hinaus“ – asketisch-initiatorische Traditionen', 8],
+['Mantramārga', '„Pfad der Mantras“ – tantrische Schulen', 8],
+['Niśvāsatattvasaṃhitā', 'Frühestes erhaltenes tantrisches Werk', 8],
+['dīkṣā', 'Einweihung, Initiation', 8],
+['siddhi', 'Übernatürliche Kraft', 8],
+['mudrā', 'Rituelle Handgeste', 8],
+['japa', 'Mantra-Rezitation', 8],
+['yantra / maṇḍala', 'Rituelles Diagramm', 8],
+['śmaśāna', 'Leichenverbrennungsplatz', 8],
+['paramamāheśvara', '„Vollständig Śiva ergeben“ – Königstitel', 8],
+['darśana (Tempel)', 'Wechselseitige Schau von Gottheit und Verehrenden', 8],
+['prasāda', 'Göttliche Gunst; zurückgegebene Opfergaben', 8],
+['abhiṣeka', 'Begießen des Kultbilds bzw. Königsweihe', 8],
+['tīrtha', 'Heiliger Übergangsort, Pilgerstätte', 8],
+['vāstupuruṣamaṇḍala', 'Quadratisches Raster als Ordnungsschema von Bau und Tempel', 8],
+['maṭha', 'Kloster', 8],
+['Śaiva Age', 'Sandersons Begriff für die Dominanz des Śivaismus im frühen Mittelalter', 8],
+['Aṣṭādhyāyī', 'Pāṇinis Grammatik, ca. 4.000 Regeln in acht Kapiteln', 9],
+['kavi', 'Dichter', 9],
+['kāvya', 'Kunstdichtung', 9],
+['padya', 'Vers(dichtung)', 9],
+['gadya', 'Prosa', 9],
+['mahākāvya', 'Kunstepos', 9],
+['nāṭaka', 'Drama', 9],
+['alaṃkāraśāstra', 'Poetik, Lehre vom poetischen Schmuck', 9],
+['guṇa / doṣa (Poetik)', 'Stilistische Qualität / poetischer Fehler', 9],
+['rasa', '„Saft, Geschmack“ – ästhetischer Genuss eines Gefühls', 9],
+['sthāyibhāva', 'Dauerhafter Gefühlszustand, Grundlage des rasa', 9],
+['Meghadūta', '„Der Wolkenbote“ – Gedicht Kālidāsas', 9],
+['varia lectio', 'Lesart – abweichende Textfassung in einem Manuskript', 9],
+['darśana (Philosophie)', '„Weltanschauung“ – philosophisches System', 9],
+['āstika / nāstika', 'erkennt die Autorität des Veda an / nicht an', 9],
+['prakṛti', 'Urmaterie (Sāṅkhya)', 9],
+['puruṣa (Sāṅkhya)', 'Geistiges, untätiges Prinzip', 9],
+['ahaṅkāra', 'Ichbewusstsein, „Ich-Macher“', 9],
+['manas', 'Denken, innerer (sechster) Sinn', 9],
+['tanmātra', 'Reinstoff (Ton, Berührung, Form, Geschmack, Geruch)', 9],
+['citta', 'Mentales Organ (Yoga)', 9],
+['saṃskāra (Yoga)', 'Eindruck im mentalen Organ, der Wiedergeburt bestimmt', 9],
+['vivekakhyāti', '„Erkenntnis des Unterschieds“ von puruṣa und prakṛti', 9],
+['aṣṭāṅgayoga', 'Achtgliedriger Yoga', 9],
+['īśvara', '„Herr“ – im Yoga ein besonderer puruṣa', 9]
+);
+
 const MC = [];
 const m = (u, q, o, c, e, src) => MC.push({ u, q, o, c, e, src });
 const T = 'Tutorium';
@@ -1164,6 +1677,45 @@ m(5, 'Welche Merkmale kennzeichnen den klassischen Hinduismus gegenüber der ved
 m(5, 'Welche Aussage zu varṇa und jāti stimmt?', ['Beide Begriffe sind gleichbedeutend.', 'varṇa: vier ideale Kategorien; jāti: viele, regional verschiedene Geburtsgruppen.', 'jāti gibt es nur vier.', 'varṇa bezeichnet Berufsgilden.'], [1], '');
 m(5, 'Welche gehören zu den sechs Vedāṅgas?', ['Śikṣā (Phonetik)', 'Vyākaraṇa (Grammatik)', 'Jyotiṣa (Astralwissenschaft)', 'Arthaśāstra'], [0, 1, 2], 'Dazu Chandas, Nirukta, Kalpa.');
 
+/* Einheit 6 */
+m(6, 'Wem wird das Mahābhārata traditionell zugeschrieben?', ['Vālmīki', 'Vyāsa', 'Kālidāsa', 'Manu'], [1], 'Vālmīki gilt als Verfasser des Rāmāyaṇa.');
+m(6, 'Welchen Umfang hat die Bhagavadgītā?', ['18 Bücher, 100.000 Verse', '18 Kapitel, ca. 700 Strophen', '7 Bücher, 24.000 Verse', '8 Kapitel, ca. 4.000 Regeln'], [1], '18 Bücher/100.000 = Mahābhārata, 7/24.000 = Rāmāyaṇa, 8/4.000 = Pāṇinis Aṣṭādhyāyī.');
+m(6, 'In welches Zeitalter ordnet die Tradition die Gegenwart ein?', ['Kṛtayuga', 'Tretāyuga', 'Dvāparayuga', 'Kaliyuga'], [3], '');
+m(6, 'Was vermittelt die Bhagavadgītā laut Malinar?', ['Buddhismus und Jinismus', 'Soziale und rituelle Pflicht (dharma) und Streben nach Befreiung', 'Sanskrit und Prakrit', 'Maurya- und Gupta-Herrschaft'], [1], '');
+m(6, 'Welche Fassungen des Mahābhārata sind mündlich?', ['Zusammenfassung zu einem Werk bis 400 v. Chr.', 'Umarbeitung 345–188 v. Chr.', 'Fassung 50 v.–50 n. Chr.', 'Edition des 20. Jh.'], [0, 1], 'Ab 50 v. Chr. beginnt die Verschriftlichung.');
+m(6, 'Wovon handelt BhG 1.1–12?', ['Von Kṛṣṇas Offenbarung', 'Von der Aufstellung der Heere und ihrer Helden', 'Vom Würfelspiel', 'Vom Tod Bhīṣmas'], [1], 'Die Heerschau.');
+m(6, 'Wer regierte im 4. Jh. „nach“ Christus?', ['Chandragupta Maurya', 'Aśoka', 'Chandragupta II. Gupta', 'Menander'], [2], 'Chandragupta II.: 375–414; Chandragupta Maurya ab 320 v. Chr.');
+/* Einheit 7 */
+m(7, 'Worin besteht Arjunas Dilemma?', ['Er will lieber Asket als König sein.', 'Familienpflicht und Kriegerpflicht widersprechen einander.', 'Er zweifelt an der Autorität des Veda.', 'Er weiß nicht, welchem König er dient.'], [1], 'kula-dharma ↔ kṣatriya-dharma.');
+m(7, 'Was heißt niṣkāmakarman?', ['Verzicht auf jedes Handeln', 'Handeln ohne Begehren nach den Früchten', 'Opferhandlung für Söhne', 'Handeln aus Liebe'], [1], '');
+m(7, 'Welche Strömungen fließen in den buddhiyoga ein?', ['Buddhismus (Aufhebung des Nichtwissens)', 'Upaniṣaden (Erkenntnis des Selbst)', 'Vedischer Opferkult', 'Jaina-Askese'], [0, 1], 'Opferkult und Askese gehören zur Praxis des Handelns.');
+m(7, 'Was meint Assmanns „kosmologischer Monotheismus“?', ['Es gibt nur einen Gott, alle anderen sind Einbildung.', 'Eine Gottheit ist Ursache von Welt und Befreiung; andere existieren auf untergeordneter Ebene.', 'Alle Götter sind gleichrangig.', 'Der Kosmos selbst wird verehrt.'], [1], '');
+m(7, 'Welche Merkmale unterscheiden den klassischen Hinduismus von der (früh)vedischen Religion?', ['Tempel und Kultbilder', 'Persönliche Beziehung zu einer Gottheit', 'Temporäre Ritualstätten', 'Vorstellung des saṃsāra'], [0, 1, 3], 'Temporäre Ritualstätten sind vedisch.');
+m(7, 'Aus welcher Zeit stammen materielle Belege der Liṅga-Verehrung in Mathura?', ['3. Jt. v. Chr.', '3. Jh. n. Chr.', '9. Jh. n. Chr.', '15. Jh.'], [1], 'In brahmanischen Texten damals nur am Rand erwähnt.');
+m(7, 'Von welcher Wurzel stammt bhakti?', ['√bhaj „zuteilen, teilhaben“', '√śram „sich bemühen“', '√sṛ „fließen“', '√kṛ „machen“'], [0], '');
+/* Einheit 8 */
+m(8, 'Welche Elemente prägen die tantrische Ritualstruktur?', ['Schaffung eines göttlichen Körpers durch Mantras', 'Innere Pūjā / Visualisierung', 'Äußere Pūjā mit mudrā, japa, maṇḍala', 'Pressen des Soma'], [0, 1, 2], 'Das Pressen des Soma gehört zum vedischen Opfer.');
+m(8, 'Welche zwei Ziele verfolgen tantrische Traditionen besonders?', ['Befreiung (mokṣa)', 'Übernatürliche Kräfte (siddhi)', 'Abschaffung des Kultbilds', 'Rückkehr zum Ṛgveda'], [0, 1], '');
+m(8, 'Wie heißt das früheste erhaltene tantrische Werk?', ['Skandapurāṇa', 'Niśvāsatattvasaṃhitā', 'Kāvyādarśa', 'Netratantra'], [1], '');
+m(8, 'Wer sind die Pāśupatas?', ['Śivaitische Asketen', 'Vedische Opferpriester', 'Jaina-Laien', 'Hofdichter der Guptas'], [0], 'Atimārga; Ziel ist die Vereinigung mit Śiva.');
+m(8, 'Was symbolisiert der zentrale Tempelturm?', ['Den Weltenberg Meru', 'Die Indusmündung', 'Den Königspalast', 'Das Opferfeuer Agni'], [0], 'Der Tempel als Mikrokosmos.');
+m(8, 'Was bedeutet darśana im Tempelkult?', ['Einweihung', 'Wechselseitige Schau von Gottheit und Verehrenden', 'Rückgabe von Opfergaben', 'Begießen des Kultbilds'], [1], 'dīkṣā, prasāda und abhiṣeka sind die anderen drei.');
+m(8, 'Was bedeutet der Königstitel paramamāheśvara?', ['Vollständig Viṣṇu ergeben', 'Vollständig Śiva ergeben', 'Vollständig dem Buddha ergeben', 'Weltherrscher'], [1], 'Viṣṇu: paramabhāgavata; Buddha: paramasaugata.');
+m(8, 'Welche Faktoren nennt Sanderson für das „Śaiva Age“?', ['Neue Dynastien', 'Tempel mit Landbesitz', 'Ausweitung der Landwirtschaft', 'Abschaffung des Königtums', 'Urbanisierung'], [0, 1, 2, 4], '');
+/* Einheit 9 */
+m(9, 'Welche Werke stammen von Kālidāsa?', ['Meghadūta', 'Raghuvaṃśa', 'Buddhacarita', 'Abhijñānaśākuntala', 'Kāvyādarśa'], [0, 1, 3], 'Buddhacarita: Aśvaghoṣa; Kāvyādarśa: Daṇḍin.');
+m(9, 'Was heißt gadya?', ['Vers', 'Prosa', 'Drama', 'Mischform'], [1], 'padya = Vers, miśra = Mischform, nāṭaka = Drama.');
+m(9, 'Welches Drama greift einen Stoff aus Ṛgveda 10.95 auf?', ['Mālavikāgnimitra', 'Vikramorvaśīya', 'Abhijñānaśākuntala', 'Meghadūta'], [1], 'Urvaśī und Purūravas.');
+m(9, 'Wer formulierte die Rasa-Theorie grundlegend?', ['Pāṇini', 'Bharata im Nāṭyaśāstra', 'Haribhadra', 'Patañjali'], [1], '');
+m(9, 'Welche Systeme gelten als orthodox (āstika)?', ['Sāṅkhya', 'Mīmāṃsā', 'Buddhismus', 'Vedānta', 'Lokāyata'], [0, 1, 3], 'Maßstab: Anerkennung der Autorität des Veda.');
+m(9, 'Welche zwei Prinzipien nimmt das Sāṅkhya an?', ['prakṛti', 'puruṣa', 'karman', 'śūnyatā'], [0, 1], '');
+m(9, 'Was entsteht im Sāṅkhya zuerst aus der Urmaterie?', ['ahaṅkāra', 'buddhi', 'manas', 'die fünf Elemente'], [1], 'prakṛti → buddhi → ahaṅkāra → manas/Sinne und tanmātra → Elemente.');
+m(9, 'Welche Eigenschaft hat der puruṣa im Sāṅkhya?', ['aktiv', 'inaktiv', 'materiell', 'aus drei Konstituenten bestehend'], [1], '');
+m(9, 'Worin besteht nach Maas der grundlegende Irrtum des Subjekts im Yoga?', ['Es hält sich für unsterblich.', 'Es identifiziert sich mit dem mentalen Organ und dessen Inhalten.', 'Es verehrt den falschen Gott.', 'Es handelt ohne Begierde.'], [1], 'Aufgehoben durch vivekakhyāti.');
+m(9, 'Wann wird das Pātañjalayogaśāstra datiert?', ['ca. 5. Jh. v. Chr.', 'ca. 150 v. Chr.', 'ca. 400 n. Chr.', 'ca. 1000 n. Chr.'], [2], 'Der Grammatiker Patañjali (2. Jh. v. Chr.) ist ein anderer.');
+m(9, 'Wie viele Sinne umfasst das indische Menschenbild, wenn man manas mitzählt?', ['Fünf', 'Sechs', 'Sieben', 'Acht'], [1], '');
+m(9, 'Was ist ein kritischer Apparat?', ['Eine Kritik am Inhalt', 'Die Dokumentation der ausgeschiedenen Lesarten', 'Ein Register der Eigennamen', 'Ein Vorwort des Herausgebers'], [1], '');
+
 // Folienverweise: "Foliensatz: PDF-Seiten", mehrere Sätze mit " · " getrennt. [Stichwort zur Kontrolle, Verweis]
 const REFSRC = {
 1: [['Gegenstand und Methode','01: 9–17, 29–37'],['Überblick frühe Geschichte','01: 17–29, 38–45'],['geographischen Räume','01: 4, 8'],['dasselbe Land','01: 4–6, 13'],['Philologien','01: 8'],['indologisch vorgehen','01: 46–56'],['kurze Definition','01: 13, 16'],['Sekundärquellen','01: 54'],['drei wissenschaftliche Disziplinen','01: 29–30, 37'],['fünf Literaturgruppen','01: 57'],['vormoderner Südasienkunde','01: 31, 35'],['ausschließlich auf Südasien','01: 32–34'],['zwei Geisteswissenschaften','01: 37'],['Reich der Mauryas','01: 40, 59'],['drei Typen von Quellen','01: 17–29'],['Artefakte','01: 18–22'],['ersten Dörfer','01: 20'],['ersten Städte','01: 21'],['Harappa-Kultur datiert','01: 21, 40 · 03: 7, 11'],['Münzfunde','01: 23'],['Edikte Aśokas','01: 24, 40, 59'],['menschlichen Verhaltens','01: 27–28'],['zwei Sprachfamilien','01: 7'],['frühen Epochen','01: 39–40']],
@@ -1172,7 +1724,7 @@ const REFSRC = {
 4: [['zentralen Fragen schließen','04: 3, 31–39'],['wesentliche Unterschiede','04: 38–51, 69–70'],['Licht des Menschen','04: 14–21'],['Greater-Magadha-Hypothese','04: 30'],['drei Bereichen','03: 46'],['zwei sozialen Klassen','04: 16'],['zum ersten Mal','04: 17–18'],['vier sozialen Klassen','04: 18'],['drei sozialen Stände','04: 18'],['Bis wann','04: 18 · 03: 29'],['Idealisierung','04: 17–21'],['Stammesfürstentums','04: 19–20'],['Bronkhorst dem Kulturraum','04: 30'],['Ideale kommen in Aśokas','04: 24–28'],['Grundzüge','04: 3, 31–34'],['Maschinerie','04: 33'],['übersetzen','04: 37'],['asketische Praxis','04: 39, 42–44'],['Erlösungsweg gemäß','04: 42–48'],['Konzeption des Subjekts','04: 41, 48–51'],['zentralen Konzepte','04: 53–55'],['Brahman = Ātman','04: 55–56'],['Śvetaketu','04: 56–59']],
 5: [['Begriff „Hinduismus“','05: 15–19'],['paradigm shifts','05: 12–14'],['idealisierten Gesellschaftsordnung','05: 44–45 · 04: 17–21'],['Olivelles','05: 25, 50–52'],['erstmals in den erhaltenen','05: 15–17'],['Schwerpunktperioden','05: 4–5'],['Axel Michaels','05: 12'],['Vedismus','05: 19'],['Dharmasūtras und die Manusmṛti','05: 20, 25–26'],['Schöpfungsgeschichte','05: 41, 43'],['śruti','05: 24'],['Kauṭilya','05: 33'],['Themen beschäftigt','05: 25, 33–34'],['Arthaśāstra zeitlich','05: 25, 33'],['vier āśramas','05: 41, 47–48, 50'],['varṇa und jāti','05: 46'],['vier varṇas','05: 45–46'],['dvija','05: 46'],['vier puruṣārthas','05: 51'],['Rolle spielen die puruṣārthas','05: 50–51'],['fünf zentrale Themen','05: 41'],['Sūtra-Literatur','05: 24–25 · 03: 57–58']]
 };
-{ const cnt = {}; Q.forEach(x => { cnt[x.u] = (cnt[x.u] || 0) + 1; const r = REFSRC[x.u][cnt[x.u] - 1]; if (!r || !x.f.includes(r[0])) throw new Error('REF ' + x.u + '-' + cnt[x.u] + ' ' + x.f.slice(0, 50)); x.ref = r[1]; }); Object.keys(REFSRC).forEach(u => { if (REFSRC[u].length !== cnt[u]) throw new Error('REFLEN ' + u); }); }
+{ const cnt = {}; Q.forEach(x => { cnt[x.u] = (cnt[x.u] || 0) + 1; if (x.ref) return; const r = REFSRC[x.u][cnt[x.u] - 1]; if (!r || !x.f.includes(r[0])) throw new Error('REF ' + x.u + '-' + cnt[x.u] + ' ' + x.f.slice(0, 50)); x.ref = r[1]; }); Object.keys(REFSRC).forEach(u => { if (REFSRC[u].length !== cnt[u]) throw new Error('REFLEN ' + u); }); }
 
 
 </script>
@@ -1182,7 +1734,7 @@ const REFSRC = {
 const LS = 'indologie_steop_2026w_v1';
 let S = { q: {}, notes: {}, cards: {}, mc: {}, sims: [], theme: null };
 try { const r = localStorage.getItem(LS); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
-const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
+const save = () => { S.t = Date.now(); try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const el = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstElementChild; };
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -1201,9 +1753,9 @@ function md(src) {
   });
   close(); return out;
 }
-const DECK = { '01': '01_STEOP_Einführung in die Indologie_01 (Einheit 1)', '02': '02_StEOP Indologie Sprachen und Schriften (Einheit 2)', '03': '03_STEOP_Einführung in die Indologie_03 (Einheit 3)', '04': '04_STEOP_Einführung in die Indologie_04 (Einheit 4)', '05': '05_STEOP_Einführung in die Indologie_05 (Einheit 5)' };
-function refShort(x) { return x.ref.split(' · ').map(p => { const [d, s] = p.split(': '); return `<span class="ref" title="Datei ${DECK[d]}, PDF-Seite(n) ${s}">Folien ${d} · S. ${s}</span>`; }).join(' '); }
-function refLong(x) { return '<p class="src"><strong>Behandelt in:</strong> ' + x.ref.split(' · ').map(p => { const [d, s] = p.split(': '); return `Foliensatz ${d} (Einheit ${+d}), PDF-Seite${/[–,]/.test(s) ? 'n' : ''} ${s}`; }).join(' · ') + '</p>'; }
+const DECK = { '01': '01_STEOP_Einführung in die Indologie_01 (Einheit 1)', '02': '02_StEOP Indologie Sprachen und Schriften (Einheit 2)', '03': '03_STEOP_Einführung in die Indologie_03 (Einheit 3)', '04': '04_STEOP_Einführung in die Indologie_04 (Einheit 4)', '05': '05_STEOP_Einführung in die Indologie_05 (Einheit 5)', '06': 'STEOP_Einführung in die Indologie_06 (Einheit 6)', '07': 'STEOP_Einführung in die Indologie_07 (Einheit 7)', '08': 'STEOP_Einführung in die Indologie_08 (Einheit 8)', '09': 'STEOP_Einführung in die Indologie_09 (Einheit 9)' };
+function refShort(x) { return x.ref.split(' · ').map(p => { const [d, s] = p.split(': '); return `<button type="button" class="ref" data-sl="${d}:${s}" title="Folien ansehen – ${DECK[d]}, PDF-Seite(n) ${s}">▤ Folien ${d} · S. ${s}</button>`; }).join(' '); }
+function refLong(x) { return '<p class="src"><strong>Behandelt in:</strong> ' + x.ref.split(' · ').map(p => { const [d, s] = p.split(': '); return `<button type="button" class="lnk" data-sl="${d}:${s}">Foliensatz ${d} (Einheit ${+d}), PDF-Seite${/[–,]/.test(s) ? 'n' : ''} ${s}</button>`; }).join(' · ') + '</p>'; }
 const ansHtml = (x) => md(x.a) + refLong(x);
 function grade(p) { return p >= 90 ? 1 : p >= 76 ? 2 : p >= 63 ? 3 : p >= 50 ? 4 : 5; }
 const GN = ['', 'sehr gut', 'gut', 'befriedigend', 'genügend', 'nicht genügend'];
@@ -1211,15 +1763,15 @@ function stats(list) { const c = [0, 0, 0, 0]; list.forEach(x => { const s = S.q
 function meter(c, n) { return `<div class="meter" title="${c[2]} sicher · ${c[1]} unsicher · ${c[0]} nicht gewusst · ${c[3]} offen"><i class="s2" style="width:${c[2] / n * 100}%"></i><i class="s1" style="width:${c[1] / n * 100}%"></i><i class="s0" style="width:${c[0] / n * 100}%"></i></div>`; }
 
 /* ───────── Navigation ───────── */
-const VIEWS = [['start', 'Start'], ['stoff', 'Lernstoff'], ['zeit', 'Zeitachse'], ['fragen', 'Fragenkatalog'], ['karten', 'Karteikarten'], ['quiz', 'Quiz'], ['sim', 'Prüfungssimulation'], ['technik', 'Antworttechnik']];
+const VIEWS = [['start', 'Start'], ['stoff', 'Lernstoff'], ['zeit', 'Zeitachse'], ['fragen', 'Fragenkatalog'], ['karten', 'Karteikarten'], ['quiz', 'Quiz'], ['sim', 'Prüfungssimulation'], ['technik', 'Antworttechnik'], ['app', 'App und Offline']];
 const R = {}; let cur = 'start', P = {};
-function go(v, params) { clearTimeout(waitT); cur = v; P = params || {}; $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('#brand').classList.toggle('on', v === 'start'); $$('#mnav button').forEach(b => b.classList.toggle('on', b.dataset.mv === v)); closeMenu(); const m = document.createElement('div'); $('#main').replaceChildren(m); R[v](m); window.scrollTo(0, 0); try { history.replaceState(null, '', '#' + v); } catch (e) {} }
+function go(v, params) { clearTimeout(waitT); cur = v; P = params || {}; $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('#brand').classList.toggle('on', v === 'start'); $$('#mnav button').forEach(b => b.classList.toggle('on', b.dataset.mv === v)); closeMenu(); closeSlides(); const m = document.createElement('div'); $('#main').replaceChildren(m); R[v](m); window.scrollTo(0, 0); try { history.replaceState(null, '', '#' + v); } catch (e) {} }
 VIEWS.forEach(([v, n]) => { const b = el(`<button data-mv="${v}">${v === 'start' ? 'Startseite' : n}</button>`); b.onclick = () => go(v); $('#mnav').append(b); });
 { const mb = $('#menubtn'), mn = $('#menu'), setM = o => { mn.hidden = !o; mb.setAttribute('aria-expanded', o); }; window.closeMenu = () => setM(false);
   mb.onclick = e => { e.stopPropagation(); setM(mn.hidden); };
   document.addEventListener('click', e => { if (!mn.hidden && !e.target.closest('.menuwrap')) setM(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mn.hidden) { setM(false); mb.focus(); } }); }
-VIEWS.filter(x => x[0] !== 'start').forEach(([v, n]) => { const b = el(`<button data-v="${v}">${n}</button>`); b.onclick = () => go(v); $('#nav').append(b); });
+VIEWS.filter(x => x[0] !== 'start' && x[0] !== 'app').forEach(([v, n]) => { const b = el(`<button data-v="${v}">${n}</button>`); b.onclick = () => go(v); $('#nav').append(b); });
 $('#brand').onclick = () => go('start');
 function setTheme(t) { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
 setTheme(S.theme);
@@ -1233,14 +1785,14 @@ R.start = (m) => {
   const last = S.sims[S.sims.length - 1];
   m.append(el(`<div>
   <div class="hero"><div class="hin"><div>
-    <p class="kicker">StEOP · Wintersemester 2026 · Einheiten 1–5</p>
+    <p class="kicker">StEOP · Wintersemester 2026 · Einheiten 1–9</p>
     <h1>Einführung in die Indologie: Prüfungsvorbereitung</h1>
     <p>Alle Fragen der Fragenkataloge mit Musterantworten und Folienverweis, der Stoff der Folien in Kurzform, Karteikarten mit Wiederholungsplan und eine Prüfungssimulation nach den echten Modalitäten.</p></div>
     <div class="today">
       <div><div class="k">${c[2]}<span> / ${n}</span></div><div class="l">Katalogfragen sicher</div>${meter(c, n)}</div>
       <div><div class="k">${kd}</div><div class="l">Karten fällig · ${Math.min(newLeft(), FCL.filter(x => !S.fc[x.id]).length)} neue heute</div></div>
       <div><div class="k">${last ? last.p : '–'}</div><div class="l">${last ? 'Punkte, letzte Simulation · Note ' + grade(last.p) : 'noch keine Simulation'}</div></div>
-      <div class="act"><button class="btn pri" id="sess">15-Minuten-Einheit starten</button><button class="btn" data-go="karten">Karteikarten</button><button class="btn" id="tosim">Prüfung simulieren</button></div>
+      <div class="act"><button class="btn pri" id="sess">15-Minuten-Einheit starten</button><button class="btn" data-go="karten">Karteikarten</button><button class="btn" id="tosim">Prüfung simulieren</button><button class="btn" data-go="app">App installieren</button></div>
       <small style="grid-column:1/-1">Die Kurz-Einheit zieht 6 Katalogfragen, bevorzugt offene und unsichere. ${c[1]} unsicher · ${c[0]} nicht gewusst · ${c[3]} offen · ${kc} von ${CARDS.length} Karten gelernt.</small>
     </div></div></div>
 
@@ -1262,7 +1814,7 @@ R.start = (m) => {
       <small>Bonus: zwei freiwillige Zusatzaufgaben zu je max. 5 Punkten (Moodle). Sie verbessern um höchstens einen Notengrad und zählen nur, wenn die Prüfung selbst positiv ist (ab 50 Punkten).</small>
     </div>
     <div class="card"><h3>Stand je Einheit</h3><div id="perunit"></div>
-      <small>Im Ordner liegen bisher Folien und Fragenkataloge zu den Einheiten 1–5. Die Vorlesung hat zehn Einheiten (6 Epen/Bhagavadgītā, 7 Purāṇa/Tantra, 8 Kāvya, 9 Philosophie/Śāstra, 10 Überblick) – diese fehlen hier noch.</small>
+      <small>Einheiten 6–9 nach „Fragebogen Einheit 6–10, Teil 1“, der die Fragen nicht nach Einheiten trennt; die Zuordnung folgt den Folien. Folien zu Einheit 10 und Teil 2 des Fragebogens fehlen noch.</small>
     </div>
   </div>
 
@@ -1288,7 +1840,7 @@ R.stoff = (m) => {
   const u = UNITS.find(x => x.n === stoffU);
   m.append(el(`<div><p class="kicker">Lernstoff aus den Folien</p><h1>Einheit ${u.n}: ${u.t}</h1><p class="lead">${u.d} · Datei ${u.file}</p>${unitPills(stoffU, false)}
   <div class="grid sect" style="gap:.6rem">${u.secs.map(([h, b], i) => i === 0 ? `<div class="note" style="margin:0"><strong>${h}:</strong> ${inl(b)}</div>` : `<details class="card" open><summary>${h}</summary><div>${md(b)}</div></details>`).join('')}</div>
-  <div class="row sect"><button class="btn pri" data-a="fragen">Fragen zu Einheit ${u.n} (${Q.filter(x => x.u === u.n).length})</button><button class="btn" data-a="karten">Karteikarten</button><button class="btn" data-a="quiz">Quiz</button><button class="btn" id="tog">Alle Abschnitte zuklappen</button></div></div>`));
+  <div class="row sect"><button class="btn pri" data-a="fragen">Fragen zu Einheit ${u.n} (${Q.filter(x => x.u === u.n).length})</button><button class="btn" data-a="karten">Karteikarten</button><button class="btn" data-a="quiz">Quiz</button><button class="btn" data-sl="0${u.n}:*">Foliensatz ansehen</button><button class="btn" id="tog">Alle Abschnitte zuklappen</button></div></div>`));
   $$('[data-pills] button', m).forEach(b => b.onclick = () => { stoffU = +b.dataset.u; go('stoff'); });
   $$('[data-a]', m).forEach(b => b.onclick = () => go(b.dataset.a, { u: u.n }));
   $('#tog', m).onclick = (e) => { const ds = $$('details', m), open = ds.some(d => d.open); ds.forEach(d => d.open = !open); e.target.textContent = open ? 'Alle Abschnitte aufklappen' : 'Alle Abschnitte zuklappen'; };
@@ -1314,10 +1866,10 @@ R.zeit = (m) => {
   <p class="lead">Der Leitfaden des Tutoriums ist eindeutig: Die beiden Folien unten „sollten Sie auswendig können“. Jede offene Antwort beginnt mit der Verortung in einer historischen Einheit und einer Epoche.</p>
   <div class="card sect"><h3>Überblick im Maßstab</h3><div class="tw"><div style="min-width:680px;padding-right:15rem">${bandHtml}<div class="axis">${ticks}</div></div></div><small>Vereinfachte Darstellung nach den Folien der Einheiten 1 und 3–5. Die Leisten sind Orientierung, keine scharfen Grenzen.</small></div>
 
-  <div class="sect"><div class="row sp"><h2>Prominente historische Einheiten</h2><div class="row"><button class="btn sm" data-cov="t1:1">Datierung verdecken</button><button class="btn sm" data-cov="t1:2">Inhalt verdecken</button><button class="btn sm" data-cov="t1:0">Alles zeigen</button></div></div>
+  <div class="sect"><div class="row sp"><h2>Prominente historische Einheiten <button class="ref" data-sl="01:40">▤ Folie</button></h2><div class="row"><button class="btn sm" data-cov="t1:1">Datierung verdecken</button><button class="btn sm" data-cov="t1:2">Inhalt verdecken</button><button class="btn sm" data-cov="t1:0">Alles zeigen</button></div></div>
   <div class="card tw"><table id="t1"><tr><th>Einheit</th><th>Datierung</th><th>Kennzeichen</th></tr>${EINHEITEN.map(r => `<tr><td><strong>${r[0]}</strong></td><td data-c="1">${r[1]}</td><td data-c="2">${r[2]}</td></tr>`).join('')}</table></div></div>
 
-  <div class="sect"><div class="row sp"><h2>Epochen des „Hinduismus“ <small>(Michaels 2004: 32)</small></h2><div class="row"><button class="btn sm" data-cov="t2:1">Datierung verdecken</button><button class="btn sm" data-cov="t2:2">Bezeichnung verdecken</button><button class="btn sm" data-cov="t2:0">Alles zeigen</button></div></div>
+  <div class="sect"><div class="row sp"><h2>Epochen des „Hinduismus“ <small>(Michaels 2004: 32)</small> <button class="ref" data-sl="03:6">▤ Folie</button></h2><div class="row"><button class="btn sm" data-cov="t2:1">Datierung verdecken</button><button class="btn sm" data-cov="t2:2">Bezeichnung verdecken</button><button class="btn sm" data-cov="t2:0">Alles zeigen</button></div></div>
   <div class="card tw"><table id="t2"><tr><th>Epoche</th><th>Datierung</th><th>Bezeichnung</th></tr>${EPOCHEN.map(r => `<tr><td>${r[0] ? '<strong>' + r[0] + '</strong>' : ''}</td><td data-c="1" class="${r[3] ? 'sub' : ''}">${r[1]}</td><td data-c="2" class="${r[3] ? 'sub' : ''}">${r[3] ? r[2] : '<strong>' + r[2] + '</strong>'}</td></tr>`).join('')}</table></div>
   <div class="note"><strong>Zwei Zählungen, nicht mischen:</strong> Die Vorlesung setzt die Grenze frühvedisch/mittelvedisch bei ca. 1000 v. Chr. und spätvedisch ab ca. 500 v. Chr. an; Michaels datiert mittelvedisch ab 1200 und spätvedisch ab 850. In der Antwort dazusagen, wem man folgt.</div></div>
 
@@ -1352,7 +1904,7 @@ R.fragen = (m) => {
   if (P.u) F = { u: P.u, t: '', s: '', txt: '' };
   const sess = P.ids;
   m.append(el(`<div><p class="kicker">${sess ? '15-Minuten-Einheit' : 'Alle Fragen der Fragenkataloge'}</p><h1>${sess ? 'Sechs Fragen für jetzt' : 'Fragenkatalog mit Musterantworten'}</h1>
-  <p class="lead">${sess ? 'Erst selbst antworten, dann aufdecken und ehrlich bewerten.' : 'Die Prüfung besteht aus einer Auswahl der im Lauf der Vorlesung gestellten Fragen. Die Zuordnung zu Teil A oder B ist eine Einschätzung nach Umfang; die Kataloge trennen nur offene Arbeitsaufgaben (Teil C) von den übrigen.'} Der Folienverweis nennt den Foliensatz (01–05) und die <strong>PDF-Seite</strong> der Datei im Hauptordner – die auf manchen Folien aufgedruckten Nummern weichen davon ab.</p>
+  <p class="lead">${sess ? 'Erst selbst antworten, dann aufdecken und ehrlich bewerten.' : 'Die Prüfung besteht aus einer Auswahl der im Lauf der Vorlesung gestellten Fragen. Die Zuordnung zu Teil A oder B ist eine Einschätzung nach Umfang; die Kataloge trennen nur offene Arbeitsaufgaben (Teil C) von den übrigen.'} Ein Klick auf den Folienverweis öffnet die Folien. Er nennt den Foliensatz (01–09) und die <strong>PDF-Seite</strong> der Datei im Hauptordner – die auf manchen Folien aufgedruckten Nummern weichen davon ab.</p>
   ${sess ? '<div class="row"><button class="btn" id="allq">Zum ganzen Katalog</button><button class="btn pri" id="again">Neue Kurz-Einheit</button></div>' : `<div class="toolbar tall"><div class="row">${unitPills(F.u)}</div><div class="row" style="margin-top:.5rem">
     <select id="ft"><option value="">Alle Teile</option><option value="A">Teil A</option><option value="B">Teil B</option><option value="C">Teil C</option></select>
     <select id="fs"><option value="">Jeder Stand</option><option value="o">noch offen</option><option value="0">nicht gewusst</option><option value="1">unsicher</option><option value="2">sicher</option><option value="w">offen + nicht gewusst + unsicher</option></select>
@@ -1482,6 +2034,120 @@ R.karten = (m) => {
   home();
 };
 
+/* ───────── Folien-Ansicht: Bilder kommen aus dem Ordner „folien“ (lokale Datei) oder aus dem einmal geladenen Folienpaket ───────── */
+const LOCAL = location.protocol === 'file:', HOME_URL = 'https://rorugi.github.io/demo/indologie-pruefungsvorbereitung.html';
+const APPV = '2.0 · Einheiten 1–9';
+const DECKN = { '01': 64, '02': 63, '03': 63, '04': 71, '05': 53, '06': 39, '07': 38, '08': 65, '09': 59 }, SLIDES = Object.values(DECKN).reduce((a, b) => a + b, 0);
+const p3 = n => String(n).padStart(3, '0');
+const expand = s => s.split(',').flatMap(x => { const [a, b] = x.trim().split('–').map(Number); return b ? Array.from({ length: b - a + 1 }, (_, i) => a + i) : [a]; });
+let dbP = null;
+const idb = () => dbP || (dbP = new Promise((ok, no) => { const r = indexedDB.open('indologie_folien', 1); r.onupgradeneeded = () => r.result.createObjectStore('img'); r.onsuccess = () => ok(r.result); r.onerror = () => { dbP = null; no(r.error); }; }));
+const idbReq = async (mode, fn) => { const db = await idb(); return new Promise((ok, no) => { const t = db.transaction('img', mode), r = fn(t.objectStore('img')); t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error); }); };
+const slideCount = () => idbReq('readonly', s => s.count()).catch(() => 0);
+async function slideSrc(d, p) {
+  const k = d + '/' + p3(p);
+  if (LOCAL) { const u = 'folien/' + k + '.webp'; if (await new Promise(ok => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = u; })) return u; }
+  try { const b = await idbReq('readonly', s => s.get(k)); if (b) return URL.createObjectURL(new Blob([b], { type: 'image/webp' })); } catch (e) {}
+  return null;
+}
+async function importSlides(file, onProg) { // ZIP lesen: Zentralverzeichnis am Dateiende, dann jede Folie einzeln übernehmen
+  const tail = await file.slice(Math.max(0, file.size - 66000)).arrayBuffer(), tv = new DataView(tail); let e = -1;
+  for (let i = tail.byteLength - 22; i >= 0; i--) if (tv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('Das ist keine ZIP-Datei.');
+  const n = tv.getUint16(e + 10, true), size = tv.getUint32(e + 12, true), off = tv.getUint32(e + 16, true);
+  const cd = await file.slice(off, off + size).arrayBuffer(), v = new DataView(cd), td = new TextDecoder(), list = [];
+  for (let i = 0, o = 0; i < n && v.getUint32(o, true) === 0x02014b50; i++) {
+    const nl = v.getUint16(o + 28, true), xl = v.getUint16(o + 30, true), cl = v.getUint16(o + 32, true), m = /(\d\d)\/(\d{3})\.webp$/.exec(td.decode(new Uint8Array(cd, o + 46, nl)));
+    if (m) list.push({ k: m[1] + '/' + m[2], method: v.getUint16(o + 10, true), len: v.getUint32(o + 20, true), at: v.getUint32(o + 42, true) });
+    o += 46 + nl + xl + cl;
+  }
+  if (!list.length) throw new Error('In dieser ZIP-Datei sind keine Folien.');
+  for (let i = 0; i < list.length; i += 20) {
+    const part = await Promise.all(list.slice(i, i + 20).map(async x => {
+      const h = new DataView(await file.slice(x.at, x.at + 30).arrayBuffer()), s = x.at + 30 + h.getUint16(26, true) + h.getUint16(28, true); let b = file.slice(s, s + x.len);
+      if (x.method === 8) b = new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw')));
+      return [x.k, await b.arrayBuffer()];
+    }));
+    await idbReq('readwrite', st => { part.forEach(([k, b]) => st.put(b, k)); });
+    onProg(Math.min(list.length, i + 20), list.length);
+  }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  return list.length;
+}
+const slidePicker = (done) => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.zip,application/zip'; i.onchange = () => { if (i.files[0]) done(i.files[0]); }; i.click(); };
+let SV = null;
+function openSlides(d, pages, at) {
+  closeSlides(); const from = document.activeElement;
+  const box = el(`<div class="sv" role="dialog" aria-modal="true" aria-label="Vorlesungsfolien"><div class="svt"><strong id="svh"></strong><span class="row"><button class="btn sm" id="svall"></button><button class="btn sm" id="svx" aria-label="Schließen">✕</button></span></div>
+    <div class="svm" id="svm"></div><div class="svb"><button class="btn" id="svp" aria-label="Vorige Folie">‹</button><div class="svn" id="svn"></div><button class="btn" id="svnx" aria-label="Nächste Folie">›</button></div></div>`);
+  document.body.append(box); document.body.style.overflow = 'hidden';
+  const all = Array.from({ length: DECKN[d] }, (_, i) => i + 1); let whole = pages.length === all.length, list = pages, i = Math.max(0, pages.indexOf(at || pages[0])), url = null, seq = 0;
+  const show = async () => {
+    const p = list[i], my = ++seq; $('#svh', box).textContent = `Foliensatz ${d} · S. ${p}`;
+    $('#svall', box).textContent = whole ? 'Nur passende Folien' : 'Ganzer Foliensatz'; $('#svall', box).hidden = pages.length === all.length;
+    $('#svn', box).innerHTML = list.map((x, k) => `<button class="${k === i ? 'on' : ''}" data-k="${k}">${x}</button>`).join('');
+    const on = $('#svn .on', box); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+    $('#svp', box).disabled = i === 0; $('#svnx', box).disabled = i === list.length - 1;
+    const src = await slideSrc(d, p); if (my !== seq) { if (src && src.startsWith('blob:')) URL.revokeObjectURL(src); return; }
+    if (url) URL.revokeObjectURL(url); url = src && src.startsWith('blob:') ? src : null;
+    const m = $('#svm', box); m.classList.remove('zoom');
+    if (src) { m.innerHTML = `<img alt="Folie ${p} aus Foliensatz ${d}" title="Antippen zum Vergrößern">`; $('img', m).src = src; $('img', m).onclick = () => m.classList.toggle('zoom'); }
+    else { m.innerHTML = `<div class="card done" style="max-width:460px"><h3>Folienbild noch nicht geladen</h3><p>${LOCAL ? 'Neben dieser Datei fehlt der Ordner „folien“. Du kannst stattdessen das Folienpaket laden.' : 'Lade einmal das Folienpaket. Danach sind alle Folien auf diesem Gerät gespeichert, auch offline.'}</p><p><button class="btn pri" id="svl">Folienpaket wählen (ZIP)</button></p><small>Datei „Folienpaket_Indologie.zip“ im OneDrive-Ordner 2026W_Indologie/claude.</small></div>`;
+      $('#svl', m).onclick = () => slidePicker(async f => { const b = $('#svl', m); b.disabled = true; try { await importSlides(f, (a, n) => b.textContent = `${a} von ${n} Folien …`); show(); } catch (e) { b.disabled = false; b.textContent = 'Folienpaket wählen (ZIP)'; $('small', m).textContent = e.message; } }); }
+  };
+  const step = k => { const j = i + k; if (j >= 0 && j < list.length) { i = j; show(); } };
+  $('#svp', box).onclick = () => step(-1); $('#svnx', box).onclick = () => step(1); $('#svx', box).onclick = closeSlides;
+  $('#svn', box).onclick = e => { const b = e.target.closest('[data-k]'); if (b) { i = +b.dataset.k; show(); } };
+  $('#svall', box).onclick = () => { const p = list[i]; whole = !whole; list = whole ? all : pages; i = Math.max(0, list.indexOf(p)); show(); };
+  let x0 = null; $('#svm', box).addEventListener('touchstart', e => { x0 = e.touches.length === 1 && !$('#svm', box).classList.contains('zoom') ? e.touches[0].clientX : null; }, { passive: true });
+  $('#svm', box).addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); x0 = null; });
+  const key = e => { if (e.key === 'Escape') { e.stopPropagation(); closeSlides(); } else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else if (!e.ctrlKey && !e.metaKey && e.key !== 'Tab' && e.key !== 'Enter' && e.key !== ' ') return; else return; e.preventDefault(); };
+  const guard = e => { if (e.key === ' ' || /^[1-4]$/.test(e.key)) e.stopPropagation(); key(e); };
+  window.addEventListener('keydown', guard, true);
+  SV = () => { window.removeEventListener('keydown', guard, true); if (url) URL.revokeObjectURL(url); box.remove(); document.body.style.overflow = ''; if (from && from.focus) from.focus({ preventScroll: true }); };
+  show(); $('#svx', box).focus();
+}
+function closeSlides() { if (SV) { const f = SV; SV = null; f(); } }
+document.addEventListener('click', e => { const b = e.target.closest('[data-sl]'); if (!b) return; const [d, s] = b.dataset.sl.split(':'); openSlides(d, s === '*' ? Array.from({ length: DECKN[d] }, (_, i) => i + 1) : expand(s)); });
+
+/* ───────── App: Installation, Offline, Lernstand übertragen ───────── */
+let instEvt = null; const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEvt = e; if (cur === 'app') go('app'); });
+window.addEventListener('appinstalled', () => { instEvt = null; if (cur === 'app') go('app'); });
+if (!LOCAL && 'serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./indologie-pruefungsvorbereitung-sw.js', { scope: './indologie-pruefungsvorbereitung' }).catch(() => {}));
+function mergeState(x) {
+  if (!x || typeof x !== 'object' || typeof x.q !== 'object' || typeof x.fc !== 'object') throw new Error('Das ist keine Lernstand-Datei dieser App.');
+  const newer = (x.t || 0) > (S.t || 0), ids = new Set(Q.map(q => q.id)); let n = 0;
+  for (const [k, v] of Object.entries(x.q)) if (ids.has(k) && [0, 1, 2].includes(v) && S.q[k] !== v && (S.q[k] === undefined || newer)) { S.q[k] = v; n++; }
+  for (const [k, v] of Object.entries(x.notes || {})) { if (!ids.has(k) || typeof v !== 'string' || !v.trim()) continue; const o = S.notes[k]; if (!o || v.includes(o)) { if (o !== v) n++; S.notes[k] = v; } else if (!o.includes(v)) { S.notes[k] = newer ? v + '\n\n— andere Fassung —\n' + o : o + '\n\n— andere Fassung —\n' + v; n++; } }
+  for (const [k, v] of Object.entries(x.fc)) if (CARD[k] && v && typeof v.due === 'number' && (!S.fc[k] || (v.last || 0) > (S.fc[k].last || 0))) { S.fc[k] = v; n++; }
+  for (const [d, l] of Object.entries(x.log || {})) { const m = S.log[d] || (S.log[d] = { r: 0, n: 0, ok: 0 }); ['r', 'n', 'ok'].forEach(k => m[k] = Math.max(m[k] || 0, +l[k] || 0)); }
+  for (const [k, v] of Object.entries(x.mc || {})) S.mc[k] = Math.max(S.mc[k] || 0, +v || 0);
+  (x.sims || []).forEach(s => { if (s && typeof s.p === 'number' && !S.sims.some(o => o.d === s.d && o.p === s.p && o.m === s.m)) { S.sims.push({ d: String(s.d).slice(0, 20), m: s.m === 'half' ? 'half' : 'full', p: s.p }); n++; } });
+  save(); updNav(); return n;
+}
+R.app = (m) => {
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const inst = standalone() ? '<p><strong>Installiert.</strong> Du verwendest gerade die App; sie startet auch ohne Internet.</p>'
+    : LOCAL ? `<p>Diese Datei liegt lokal auf deinem Computer und funktioniert hier schon offline. Installieren lässt sich nur die Fassung im Netz:</p><p><a class="btn pri" style="display:inline-block;text-decoration:none" href="${HOME_URL}#app" target="_blank" rel="noopener">Online-Fassung öffnen</a></p>`
+    : instEvt ? '<p>Die App bekommt ein eigenes Symbol und startet auch ohne Internet.</p><p><button class="btn pri" id="inst">App installieren</button></p>'
+    : ios ? '<p>In Safari: <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong>. Danach startet die App wie jede andere, auch offline.</p>'
+    : '<p>Im Browser-Menü (Chrome, Edge): <strong>App installieren</strong> bzw. <strong>Zum Startbildschirm hinzufügen</strong>, am Computer auch über das Symbol in der Adressleiste.</p>';
+  m.append(el(`<div><p class="kicker">Version ${APPV}</p><h1>App und Offline</h1><p class="lead">In drei Schritten auf das Handy: App installieren, Folienpaket laden, Lernstand übertragen.</p>
+  <div class="grid g2 sect"><div class="card"><h3>1 · Installieren</h3>${inst}</div>
+  <div class="card"><h3>2 · Vorlesungsfolien</h3><p id="fst">…</p><p class="row"${LOCAL ? ' hidden' : ''}><button class="btn pri" id="fl">Folienpaket laden (ZIP)</button><button class="btn" id="fd" hidden>Folien entfernen</button></p><small>Datei „Folienpaket_Indologie.zip“ (ca. 23 MB) im OneDrive-Ordner 2026W_Indologie/claude. Die Folien werden nur auf diesem Gerät gespeichert und nicht ins Netz gestellt.</small></div>
+  <div class="card"><h3>3 · Lernstand übertragen</h3><p>Datei auf dem einen Gerät sichern, auf dem anderen laden. Beim Laden wird zusammengeführt, nichts gelöscht.</p><p class="row"><button class="btn" id="ls">Lernstand sichern</button><button class="btn" id="ll">Lernstand laden</button></p><p id="lm" role="status"></p><small>Der Lernstand liegt nur in diesem Browser; die lokale Datei und die installierte App haben getrennte Stände.</small></div></div></div>`));
+  const st = async () => { const n = await slideCount(); if (!document.body.contains(m)) return; $('#fst', m).textContent = n >= SLIDES ? `Alle ${n} Folien sind auf diesem Gerät gespeichert.` : n ? `${n} von ${SLIDES} Folien gespeichert.` : LOCAL ? 'Die Folien kommen aus dem Ordner „folien“ neben dieser Datei – hier ist nichts zu laden.' : `Noch keine Folien geladen (${SLIDES} Bilder aus 9 Foliensätzen).`; $('#fd', m).hidden = !n; };
+  st();
+  if ($('#inst', m)) $('#inst', m).onclick = async () => { const e = instEvt; instEvt = null; e.prompt(); await e.userChoice; go('app'); };
+  $('#fl', m).onclick = () => slidePicker(async f => { const b = $('#fl', m); b.disabled = true; try { await importSlides(f, (a, n) => $('#fst', m).textContent = `${a} von ${n} Folien …`); await st(); } catch (e) { $('#fst', m).textContent = /quota/i.test(e.name || '') ? 'Zu wenig Speicherplatz auf diesem Gerät.' : e.message || 'Laden fehlgeschlagen.'; } b.disabled = false; });
+  $('#fd', m).onclick = async () => { await idbReq('readwrite', s => { s.clear(); }); st(); };
+  $('#ls', m).onclick = async () => { const d = new Date(), nm = `Indologie_Lernstand_${dayKey(d.getTime())}.json`, data = JSON.stringify(Object.assign({ app: 'indologie-steop' }, S)), f = new File([data], nm, { type: 'application/json' });
+    if (navigator.maxTouchPoints > 0 && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: nm }); $('#lm', m).textContent = 'Lernstand weitergegeben.'; return; } catch (e) { if (e.name === 'AbortError') return; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = nm; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); $('#lm', m).textContent = `Gespeichert als ${nm} (Ordner Downloads).`; };
+  $('#ll', m).onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = async () => { if (!i.files[0]) return; try { const n = mergeState(JSON.parse(await i.files[0].text())); $('#lm', m).textContent = n ? `${n} Einträge übernommen.` : 'Schon alles auf dem neuesten Stand.'; } catch (e) { $('#lm', m).textContent = e instanceof SyntaxError ? 'Das ist keine Lernstand-Datei dieser App.' : e.message; } }; i.click(); };
+};
+
 /* ───────── Quiz ───────── */
 let Z = { u: 0 };
 R.quiz = (m) => {
@@ -1512,7 +2178,7 @@ let simTimer = null;
 R.sim = (m) => {
   clearInterval(simTimer);
   m.append(el(`<div><p class="kicker">Unter Prüfungsbedingungen</p><h1>Prüfungssimulation</h1>
-  <p class="lead">Der Bogen wird aus den Fragenkatalogen der Einheiten 1–5 gezogen und folgt den echten Modalitäten. Danach vergleichst du jede Antwort mit der Musterantwort und vergibst die Punkte selbst.</p>
+  <p class="lead">Der Bogen wird aus den Fragenkatalogen der Einheiten 1–9 gezogen und folgt den echten Modalitäten. Danach vergleichst du jede Antwort mit der Musterantwort und vergibst die Punkte selbst.</p>
   <div class="grid g2 sect">
     <div class="card"><h3>Volle Prüfung</h3><p>90 Minuten · 100 Punkte</p><small>A: 10 von 15 · B: 5 von 7 · C: 2 von 3</small><p><button class="btn pri" data-m="full">Starten</button></p></div>
     <div class="card"><h3>Halbe Prüfung</h3><p>45 Minuten · auf 100 Punkte hochgerechnet</p><small>A: 5 von 8 · B: 3 von 4 · C: 1 von 2</small><p><button class="btn" data-m="half">Starten</button></p></div>
