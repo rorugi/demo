@@ -1,5 +1,5 @@
 {
-  "v": "2.2",
+  "v": "2.3",
   "date": "2026-12-25",
-  "changes": ["Automatische Updates und „Nach Updates suchen“", "Vollbild ohne Handy-Leisten"]
+  "changes": ["Vollbild: Kopfzeile sitzt ganz oben, ohne leeren Streifen"]
 }
