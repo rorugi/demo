@@ -190,6 +190,7 @@ ul.al{margin:6px 0 0;padding-left:22px}ul.al li{margin:3px 0}.ca p{margin:0 0 4p
 .lrow{display:flex;gap:14px;align-items:center;justify-content:space-between}.lmain{flex:1}.lq{font-size:20px;margin:0 0 4px}.lqm{font-size:18px;margin:0;color:var(--mut)}.lia{text-align:center;margin:0 0 8px;font-size:18px}.lwh{line-height:1.7}
 .lnum{display:inline-flex;align-items:center;justify-content:center;width:1.55em;height:1.55em;border:1.5px solid currentColor;border-radius:50%;font-size:.72em;font-weight:700;margin-right:.45em;vertical-align:.12em}
 .lmini{display:grid;grid-template-columns:auto repeat(3,16px);gap:3px;align-items:center;font-size:11px;font-weight:700;line-height:1;flex:none}.lmini i{height:12px;border-radius:3px;background:var(--sur2)}.lmini i.on{background:var(--lg);outline:2px solid var(--ink);outline-offset:1px}.lmini i.on.k{background:var(--lk)}.lmini i.on.o{background:var(--lo)}.lmini i.on.n{background:var(--mut)}
+.lmini.lj{grid-template-rows:repeat(8,12px)}.lj i{height:auto;align-self:stretch;display:flex;flex-direction:column;--h:var(--lg)}.lj .k{--h:var(--lk)}.lj .o{--h:var(--lo)}.lj .n{--h:var(--mut)}.lj i.part{background:color-mix(in srgb,var(--h) 38%,var(--sur2))}.lj i.all{outline:2px solid var(--ink);outline-offset:1px;overflow:hidden}.lj b{flex:1}.lj b.on{background:var(--h)}.lj .part b.on{border-radius:3px;outline:2px solid var(--ink);outline-offset:1px}
 .lhk{background:var(--sur2);border-radius:12px;padding:12px 14px;margin:12px 0}.lhk p{margin:6px 0 0}.lpic{font-size:40px;line-height:1.25;letter-spacing:2px}
 .ltiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}.ltiles button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:6px 4px;background:var(--bg)}.ltiles .dv{font-size:22px;line-height:1.35}.ltiles .tr{font-size:14px}.ltiles.l2 button{display:block;font-weight:400;text-align:center;font-size:15px}.ltiles.l3{grid-template-columns:repeat(3,1fr)}.ltiles.l3 .dv{font-size:19px}
 .ltiles button.hit,.ltab td.hit{border-color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)}.ltiles button.miss,.ltab td.bad{border-color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}
@@ -519,6 +520,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.67 Experiments: in the answer, the small map shows identical forms as one joined field; the block of the form you were asked is tinted. The question still shows single fields.
 0.8.66 Declension tables: identical forms in neighbouring cases share one frame. The form is written in every row, the repeats a little paler. Also in the Experiments table, but not while you are being tested. “Any noun” starts with deva again.
 0.8.65 Settings → Pronunciation: choose the voice. Kannada and Telugu voices say the final a that Hindi drops (deva, not “dev”); there is also a Hindi mode with the final a added. Automatic takes the best one on the device.
 0.8.64 Experiments, a-stem: the vocative is in second place (without a number), as in the other tables, and is learned in session 1.
@@ -3591,7 +3593,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.66';
+const VERSION='0.8.67';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
@@ -4005,6 +4007,12 @@ const word=(f,s,full)=>`<span class="dv">${DV(w(f,s))}</span>${full||!faded(f)?i
 const lab=(r,n)=>`<b class="lc ${RW[r].k}">${RW[r].no?`<span class="lnum">${RW[r].no}</span>`:''}${CASES[RW[r].c]}</b> ${NU[n]}`;
 function rec(f,ok,slow){const x=X(),o=x.f[f]||(x.f[f]={c:0,w:0,n:0});o.n++;if(ok){if(!slow)o.c++}else{o.c=Math.min(o.c,3)>1?1:0;o.w++}todayLog().d=(todayLog().d||0)+1;keep()}
 /* small map of the table: where am I? */
+/* the same map for the answer: identical forms are one field */
+const miniJ=on=>{const A=RW.map((_,i)=>i),is=(r,n)=>on.some(c=>c[0]==r&&c[1]==n);let h=RW.map((R,r)=>`<span class="lc ${R.k}" style="grid-area:${r+1}/1">${R.no||'·'}</span>`).join('');
+ for(let n=0;n<3;n++)for(let r=0;r<8;){let q=r+1;while(q<8&&CE[q][n]==CE[r][n])q++;const B=A.slice(r,q),o=B.filter(x=>is(x,n)),all=o.length==B.length;
+  h+=`<i class="${o.length?(all?'all':'part '+RW[o[0]].k):''}" style="grid-area:${r+1}/${n+2}/${q+1}">${o.length?B.map(x=>`<b class="${is(x,n)?'on '+RW[x].k:''}"></b>`).join(''):''}</i>`;r=q}
+ return `<div class="lmini lj" aria-hidden="true">${h}</div>`};
+const solved=s=>{const m=$('#labbox .lmini');if(m&&s.r!=null)m.outerHTML=miniJ([[s.r,s.n]])};
 const mini=on=>`<div class="lmini" aria-hidden="true">${RW.map((R,r)=>`<span class="lc ${R.k}">${R.no||'·'}</span>${[0,1,2].map(n=>`<i class="${on.some(c=>c[0]==r&&c[1]==n)?'on '+R.k:''}"></i>`).join('')}`).join('')}</div>`;
 const hook=f=>`<div class="lhk"><div class="lpic" aria-hidden="true">${HK[f][0]}</div><p>${HK[f][1]}</p><p class="small mut">${mark(HK[f][2])}</p></div>`;
 /* ---- audio: one word after the other, with a beat; silent beat if there is no voice ---- */
@@ -4045,7 +4053,7 @@ const dstr=t=>{const d=Math.round((sod(t)-sod(Date.now()))/DY);return d<=0?'toda
 /* ---- drawing a step ---- */
 const shell=(h,o={})=>{const p=Math.round(run.i/run.q.length*100);$('#labbox').innerHTML=`<div class="ltop"><button class="chip" data-lab="quit" aria-label="End this session">✕ End</button><div class="lbar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div>${o.noia?'':`<button class="chip" data-lab="peek" aria-pressed="${peek}" title="Always show the transliteration">IAST</button>`}</div><div class="card labc">${h}</div>`};
 function draw(){const s=run.q[run.i];s.t=Date.now();({meet:dMeet,ask:dAsk,chant:dChant,tap:dTap,tell:dTell,sent:dSent,test:dTest})[s.k](s)}
-function dMeet(s){const f=s.f,c=cells(f);shell(`<div class="lk">New form</div><div class="lrow"><div class="lmain"><div class="word">${DV(w(f))}</div><p class="lia">${ia(f)}</p></div>${mini(c)}</div><p class="lwh">${c.map(([r,n])=>lab(r,n)).join('<br>')}<br><span class="mut">“${TR[c[0][0]](c[0][1])}”</span></p>${hook(f)}<p class="row"><button class="say" data-say="${esc(dev(w(f)))}">▶ listen</button><button class="pri" data-lab="next">Got the picture</button></p><p class="small mut">See the picture in your mind for a moment and say the form aloud once.</p>`);say(dev(w(f)),true)}
+function dMeet(s){const f=s.f,c=cells(f);shell(`<div class="lk">New form</div><div class="lrow"><div class="lmain"><div class="word">${DV(w(f))}</div><p class="lia">${ia(f)}</p></div>${miniJ(c)}</div><p class="lwh">${c.map(([r,n])=>lab(r,n)).join('<br>')}<br><span class="mut">“${TR[c[0][0]](c[0][1])}”</span></p>${hook(f)}<p class="row"><button class="say" data-say="${esc(dev(w(f)))}">▶ listen</button><button class="pri" data-lab="next">Got the picture</button></p><p class="small mut">See the picture in your mind for a moment and say the form aloud once.</p>`);say(dev(w(f)),true)}
 const prompt=(r,n)=>`<div class="lrow"><div class="lmain"><p class="lq">${lab(r,n)}</p><p class="lqm">“${TR[r](n)}”</p></div>${mini([[r,n]])}</div>`;
 const pool=rows=>uq((rows||RW.map((_,i)=>i)).flatMap(r=>CE[r]));
 function near(f,P,k){const c=cells(f)[0],o=P.filter(g=>g!=f).map(g=>{const d=cells(g).some(x=>x[1]==c[1])?0:1;return [d+Math.random(),g]}).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return o.slice(0,k)}
@@ -4054,7 +4062,7 @@ function dAsk(s){const f=CE[s.r][s.n],c=st(f).c;s.f=f;const P=pool(s.rows);
  let T=c<1?[f,...near(f,P,3)]:P;if(T.length<4)T=[f,...near(f,pool(),3)];T=c<1?shf(T):T.slice().sort((a,b)=>a-b);if(c>=1&&T.length>8)T=[f,...near(f,P,7)].sort((a,b)=>a-b);s.T=T;
  shell(`<div class="lk">Which form?</div>${prompt(s.r,s.n)}<div class="ltiles" id="ltl">${T.map(g=>`<button data-lt="${g}">${word(g)}</button>`).join('')}</div><div id="lans"></div>`)}
 function tapAsk(s,g,b){if(s.done)return;const f=s.f,ok=g==f,slow=Date.now()-s.t>9000;if(!s.miss){rec(f,ok,slow);ok?run.ok++:run.bad++}
- if(ok){s.done=1;b.classList.add('hit');say(dev(w(f)),true);if(s.miss){$('#lans').innerHTML=`<p class="lfull">${word(f,0,1)}</p>${hook(f)}<p class="row"><button class="pri" data-lab="next">Next</button></p>`}else{const k=tok;setTimeout(()=>{if(k==tok)next()},750)}}
+ if(ok){s.done=1;solved(s);b.classList.add('hit');say(dev(w(f)),true);if(s.miss){$('#lans').innerHTML=`<p class="lfull">${word(f,0,1)}</p>${hook(f)}<p class="row"><button class="pri" data-lab="next">Next</button></p>`}else{const k=tok;setTimeout(()=>{if(k==tok)next()},750)}}
  else{b.classList.add('miss');b.disabled=true;const c=cells(g)[0];if(!s.miss){s.miss=1;again(s,f)}$('#lans').innerHTML=`<p class="small">${ia(g)} is ${lab(c[0],c[1])}. Think of this picture and try again:</p><div class="lpic">${HK[f][0]}</div>`}}
 function dChant(s){s.go=0;shell(`<div class="lk">Chant it</div><p>Row by row, always in the same beat: <b>singular, dual, plural</b>. Out loud works best.</p>${tbl(s.rows,()=>'show','deva',null,1)}<p class="row"><button class="pri" data-lab="play">▶ Listen and join in</button><button data-lab="play2">You first</button><button data-lab="next">Continue</button></p><p class="small mut">“You first” hides the table: say each form on the beat, then it appears and is read aloud. Is the last <i>a</i> missing? Choose another voice in <a href="#settings">Settings → Pronunciation</a>.</p>`)}
 async function play(s,me){const k=++tok,T=$('#labbox .ltab');try{speechSynthesis.cancel()}catch(e){}if(!T)return;T.classList.toggle('lhide',!!me);T.classList.toggle('ljoin',!me);T.querySelectorAll('td').forEach(d=>d.classList.remove('now','seen'));
@@ -4108,10 +4116,10 @@ document.addEventListener('click',e=>{const B=e.target.closest('#labbox [data-la
  if(a=='quit'){run=null;tok++;try{speechSynthesis.cancel()}catch(x){}home();toast('Session ended. Your answers are saved.');return}
  if(a=='peek'){peek=!peek;if(s.k=='ask'&&(s.done||s.miss)||s.k=='sent'){B.setAttribute('aria-pressed',peek);return}draw();return}
  if(a=='next')return next();
- if(a=='show'){const f=s.f;say(dev(w(f)),true);$('#lhint').innerHTML='';$('#lans').innerHTML=`<p class="lfull">${word(f,0,1)}</p><p class="row"><button class="pri" data-lab="yes">I knew it</button><button data-lab="no">Not yet</button></p>`;return}
+ if(a=='show'){const f=s.f;solved(s);say(dev(w(f)),true);$('#lhint').innerHTML='';$('#lans').innerHTML=`<p class="lfull">${word(f,0,1)}</p><p class="row"><button class="pri" data-lab="yes">I knew it</button><button data-lab="no">Not yet</button></p>`;return}
  if(a=='hint'){s.hint=1;$('#lhint').innerHTML=`<div class="lpic">${HK[s.f][0]}</div>`;return}
  if(a=='yes'){rec(s.f,true,!!s.hint);run.ok++;return next()}
- if(a=='no'){rec(s.f,false);run.bad++;again(s,s.f);$('#lans').innerHTML=`<p class="lfull">${word(s.f,0,1)}</p>${hook(s.f)}<p class="row"><button class="pri" data-lab="next">Next</button></p>`;return}
+ if(a=='no'){solved(s);rec(s.f,false);run.bad++;again(s,s.f);$('#lans').innerHTML=`<p class="lfull">${word(s.f,0,1)}</p>${hook(s.f)}<p class="row"><button class="pri" data-lab="next">Next</button></p>`;return}
  if(a=='play')return play(s,false);if(a=='play2')return play(s,true);
  if(a=='rowshow'){const r=s.rows[s.j];[0,1,2].forEach(n=>s.m[''+r+n]='hit');s.open=1;dTell(s);say(dev([0,1,2].map(n=>w(CE[r][n],s.s)).join(' ')),true);return}
  if(a=='rowhint'){const r=s.rows[s.j];$('#lans').innerHTML=`<p class="lpic">${CE[r].map(f=>HK[f][0]).join(' &nbsp; ')}</p>`;return}
