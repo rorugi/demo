@@ -36,5 +36,25 @@ self.addEventListener('fetch', e => {
     })());
     return;
   }
+  // Das 3D-Zimmer ist groß und kommt erst bei Bedarf. ?v= ändert sich mit dem Inhalt, die alte Fassung fliegt dann raus.
+  if (/\/hindi-trainer-raum\.js$/.test(url.pathname)) {
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE), hit = await cache.match(req.url);
+      if (hit) return hit;
+      try {
+        const res = await fetch(req);
+        if (res.ok) {
+          for (const k of await cache.keys()) if (new URL(k.url).pathname === url.pathname) await cache.delete(k);
+          await cache.put(req.url, res.clone());
+        }
+        return res;
+      } catch (err) {
+        const alt = await cache.match(req.url, { ignoreSearch: true });
+        if (alt) return alt;
+        throw err;
+      }
+    })());
+    return;
+  }
   e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
 });
