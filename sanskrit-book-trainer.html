@@ -202,6 +202,7 @@ ul.al{margin:6px 0 0;padding-left:22px}ul.al li{margin:3px 0}.ca p{margin:0 0 4p
 @media(prefers-reduced-motion:reduce){.lbar i{transition:none}}
 @media(min-width:620px){.ltiles{grid-template-columns:repeat(4,1fr)}.ltiles.l2{grid-template-columns:repeat(2,1fr)}.ltiles.l3{grid-template-columns:repeat(6,1fr)}.ltab .dv{font-size:21px}.ltab .tr{font-size:14px}}
 @media(min-width:901px) and (max-width:1060px){#nav a{padding-left:7px;padding-right:7px;font-size:14px}#nav{gap:0}}
+.vopt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.vopt label{display:flex;gap:10px;align-items:flex-start;flex:1;cursor:pointer}.vopt input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--red)}.vopt .say{flex:none}
 .opts{display:grid;gap:8px}
 .opts button{text-align:left;font-weight:400;padding:12px 14px}
 .opts button.right{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
@@ -405,6 +406,10 @@ span.dv{font-size:1.4em;line-height:1}
     <p class="row" style="margin-top:6px"><label><input type="checkbox" id="lrep"> After “Good” on a new card, show it once more in the same session</label></p>
     <p class="small mut" style="margin-top:2px">Off: a new card answered “Good” or “Easy” comes back in a few days; only “Again” and “Hard” bring it back today.</p>
     
+ <h2>Pronunciation</h2>
+ <p class="small mut">Hindi drops the final a: a Hindi voice says “dev” for <i>deva</i>. Kannada and Telugu voices always say it, so they sound closer to Sanskrit. Tap test (<i>deva, bharati, devasya</i>) and keep what sounds best. Stored on this device.</p>
+ <div id="voicebox"></div>
+ <details style="margin-top:14px"><summary>Install a Kannada or Telugu voice on Android</summary><p class="small">Open the phone settings, search for “text-to-speech”, choose Google’s speech engine, open its settings (gear), then “Install voice data” and pick Kannada or Telugu. The names can differ a little from phone to phone. Then close the browser completely and open the app again.</p></details>
  <h2>Your progress</h2>
  <p class="small mut" id="sync" role="status">Progress saved on this device</p>
  <div class="row"><button type="button" data-prog="save">Save progress to file</button><button type="button" data-prog="load">Load progress from file</button></div>
@@ -513,6 +518,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.65 Settings → Pronunciation: choose the voice. Kannada and Telugu voices say the final a that Hindi drops (deva, not “dev”); there is also a Hindi mode with the final a added. Automatic takes the best one on the device.
 0.8.64 Experiments, a-stem: the vocative is in second place (without a number), as in the other tables, and is learned in session 1.
 0.8.63 New tab Experiments. First tool: learn the masculine a-stem (deva-) in five short sessions with a picture for each of the 17 forms, a table that empties, chanting, example sentences and checks after about 1, 3, 7, 16 and 35 days; a note on Today shows when one is due.
 0.8.62 Case diagram: numbers as circled bubbles on the box borders, genitive in one row with ablative and locative.
@@ -2291,12 +2297,31 @@ function preview(card,g){const now=Date.now();const n=fsrsNext(S.cards[card.id],
 
 /* ================= AUDIO ================= */
 let ttsNS=null;
-function hiVoice(){try{return speechSynthesis.getVoices().find(v=>/^hi|^sa|^mr|^ne/i.test(v.lang))}catch(e){return null}}
-function say(text,auto){const v=hiVoice();
- if(v){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.75;speechSynthesis.speak(u);return}catch(e){}}
- if(auto)return;
- if(ttsNS){ttsNS.speak(text,{language:'hi',rate:.8}).catch(()=>toast('Audio is not available here'));return}
- toast('No Hindi/Sanskrit voice on this device')}
+/* Hindi voices drop the final a (deva → "dev"). Kannada and Telugu voices keep it, and their scripts match Devanāgarī letter for letter. */
+const VMODES=[['auto','Automatic','the best one on this device'],['kn','Kannada voice','keeps every a'],['te','Telugu voice','keeps every a'],['hia','Hindi voice, final a spoken','the app adds the a that Hindi drops'],['hi','Hindi voice, as it is','says “dev” for deva']];
+const vBad={};let ttsL=null;
+const toBlock=(t,o)=>t.replace(/ॐ/g,'ओम्').replace(/ँ/g,'ं').replace(/[\u0902-\u0963]/g,c=>String.fromCharCode(c.charCodeAt(0)+o));
+const finA=t=>t.replace(/[\u0900-\u0963]+/g,w=>w.length>1&&/[\u0915-\u0939]$/.test(w)?w+'अ':w);
+const VPREP={sa:t=>t,kn:t=>toBlock(t,0x380),te:t=>toBlock(t,0x300),hia:finA,hi:t=>t};
+const vMode=()=>{const m=(S.settings||{}).voice;return VMODES.some(x=>x[0]==m)?m:'auto'};
+function vFind(k){try{const L=speechSynthesis.getVoices(),f=r=>L.find(v=>r.test(v.lang));return k=='sa'?f(/^sa/i):k=='kn'?f(/^kn/i):k=='te'?f(/^te/i):f(/^hi/i)||f(/^(mr|ne)/i)}catch(e){return null}}
+function vPick(m){m=m||vMode();const O=m=='auto'?['sa','kn','te','hia']:[m,'sa','kn','te','hia'];for(const k of O){if(vBad[k])continue;const v=vFind(k);if(v)return {k,v,prep:VPREP[k]}}const h=vFind('hi');return h?{k:'hia',v:h,prep:finA}:null}
+const hiVoice=()=>{const p=vPick();return p?p.v:null};
+/* speak; resolves with the mode that was used, or null if nothing could speak */
+function speakSa(text,o={}){return new Promise(res=>{const p=vPick(o.mode);let done=false;const fin=x=>{if(!done){done=true;res(x)}};
+ if(p){try{if(!o.queue)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(p.prep(text));let on=false;u.voice=p.v;u.lang=p.v.lang;u.rate=o.rate||.75;window.__utt=u;
+   const fail=()=>{if(on||done)return;vBad[p.k]=1;try{speechSynthesis.cancel()}catch(e){}if(p.k!='hia'&&p.k!='hi'&&vPick(o.mode)){done=true;speakSa(text,o).then(res)}else fin(null)};
+   u.onstart=()=>{on=true};u.onend=()=>fin(p.k);u.onerror=e=>{if(e&&/cancel|interrupt|not-allowed/.test(e.error||''))fin(p.k);else fail()};
+   speechSynthesis.speak(u);if(p.k!='hi'&&p.k!='hia')setTimeout(fail,3000);return}catch(e){}}
+ if(ttsNS&&!o.auto){const go=L=>{ttsL=L||[];const m=o.mode||vMode(),has=k=>ttsL.includes(k),k=m=='hi'||m=='hia'?m:m!='auto'&&has(m)?m:has('kn')?'kn':has('te')?'te':'hia';ttsNS.speak(VPREP[k](text),{language:k=='hia'?'hi':k,rate:.8}).then(()=>fin(k),()=>fin(null))};
+   if(ttsL)go(ttsL);else Promise.resolve(ttsNS.languages?ttsNS.languages():[]).then(go,()=>go([]));return}
+ fin(null)})}
+function say(text,auto){if(!vPick()&&auto)return;const none=!vPick()&&!ttsNS;speakSa(text,{auto}).then(k=>{if(k==null&&!auto)toast(none?'No Hindi, Kannada or Telugu voice on this device. See Settings → Pronunciation.':'Audio is not available here')})}
+function voiceUI(){const b=$('#voicebox');if(!b)return;const m=vMode(),p=vPick('auto'),nm=k=>({sa:'Sanskrit voice',kn:'Kannada voice',te:'Telugu voice',hia:'Hindi voice, final a spoken'})[k];let any=false;try{any=speechSynthesis.getVoices().length>0}catch(e){}
+ const av=k=>k=='auto'?true:!!vFind(k=='hia'?'hi':k)&&!vBad[k];
+ b.innerHTML=VMODES.map(([k,t,d])=>`<div class="vopt${m==k?' on':''}"><label><input type="radio" name="voicem" value="${k}"${m==k?' checked':''}> <span><b>${t}</b><br><span class="small mut">${k=='auto'&&p?'now: '+nm(p.k):any&&!av(k)?'not installed on this device':d}</span></span></label><button type="button" class="say" data-vtest="${k}"${any&&!av(k)?' disabled':''} aria-label="Test ${esc(t)}">▶ test</button></div>`).join('')}
+document.addEventListener('change',e=>{if(e.target.name!='voicem')return;S.settings.voice=e.target.value;for(const k in vBad)delete vBad[k];save();voiceUI();speakSa(dev('deva')+' । '+dev('devasya')).catch(()=>{})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vtest]');if(!b)return;const k=b.dataset.vtest;delete vBad[k];speakSa(['deva','bharati','devasya'].map(dev).join(' । '),{mode:k}).then(x=>{if(x==null)toast('This voice did not answer.');else if(k!='auto'&&x!=k)toast('This voice did not answer. You heard: '+(VMODES.find(v=>v[0]==x)||[0,'Sanskrit voice'])[1]+'.',4000);voiceUI()})});
 function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),ms||2200)}
 setTimeout(()=>{try{const t=$('#toast');t.onclick=()=>t.classList.remove('on');const K='sbt-lastver',o=localStorage.getItem(K);localStorage.setItem(K,VERSION);if(!o||o==VERSION)return;const x=o.split('.').map(Number),y=VERSION.split('.').map(Number);let c=0;for(let i=0;i<3&&!c;i++)c=(y[i]||0)-(x[i]||0);if(c>0)toast('Updated to version '+VERSION+' (was '+o+')',6000)}catch(e){}},600);
 const sayBtn=t=>`<button class="say" data-say="${esc(t)}" type="button" aria-label="Listen">▶ listen</button>`;
@@ -3566,7 +3591,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.64';
+const VERSION='0.8.65';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
@@ -3983,10 +4008,7 @@ function rec(f,ok,slow){const x=X(),o=x.f[f]||(x.f[f]={c:0,w:0,n:0});o.n++;if(ok
 const mini=on=>`<div class="lmini" aria-hidden="true">${RW.map((R,r)=>`<span class="lc ${R.k}">${R.no||'·'}</span>${[0,1,2].map(n=>`<i class="${on.some(c=>c[0]==r&&c[1]==n)?'on '+R.k:''}"></i>`).join('')}`).join('')}</div>`;
 const hook=f=>`<div class="lhk"><div class="lpic" aria-hidden="true">${HK[f][0]}</div><p>${HK[f][1]}</p><p class="small mut">${mark(HK[f][2])}</p></div>`;
 /* ---- audio: one word after the other, with a beat; silent beat if there is no voice ---- */
-function speakOne(t){return new Promise(res=>{const v=hiVoice();let done=false;const fin=()=>{if(!done){done=true;res()}};
- if(v){try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.8;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,3200);return}catch(e){}}
- if(ttsNS){try{ttsNS.speak(t,{language:'hi',rate:.8}).then(fin,fin);setTimeout(fin,3200);return}catch(e){}}
- setTimeout(fin,850)})}
+function speakOne(t){if(!vPick()&&!ttsNS)return wait(850);return Promise.race([speakSa(t,{rate:.8,queue:true}),wait(4500)])}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* ---- building sessions ---- */
 const learnt=()=>{const s=X().s;return GR.slice(0,Math.min(4,s)).flat()};
@@ -4034,7 +4056,7 @@ function dAsk(s){const f=CE[s.r][s.n],c=st(f).c;s.f=f;const P=pool(s.rows);
 function tapAsk(s,g,b){if(s.done)return;const f=s.f,ok=g==f,slow=Date.now()-s.t>9000;if(!s.miss){rec(f,ok,slow);ok?run.ok++:run.bad++}
  if(ok){s.done=1;b.classList.add('hit');say(dev(w(f)),true);if(s.miss){$('#lans').innerHTML=`<p class="lfull">${word(f,0,1)}</p>${hook(f)}<p class="row"><button class="pri" data-lab="next">Next</button></p>`}else{const k=tok;setTimeout(()=>{if(k==tok)next()},750)}}
  else{b.classList.add('miss');b.disabled=true;const c=cells(g)[0];if(!s.miss){s.miss=1;again(s,f)}$('#lans').innerHTML=`<p class="small">${ia(g)} is ${lab(c[0],c[1])}. Think of this picture and try again:</p><div class="lpic">${HK[f][0]}</div>`}}
-function dChant(s){s.go=0;shell(`<div class="lk">Chant it</div><p>Row by row, always in the same beat: <b>singular, dual, plural</b>. Out loud works best.</p>${tbl(s.rows,()=>'show','deva')}<p class="row"><button class="pri" data-lab="play">▶ Listen and join in</button><button data-lab="play2">You first</button><button data-lab="next">Continue</button></p><p class="small mut">“You first” hides the table: say each form on the beat, then it appears and is read aloud.</p>`)}
+function dChant(s){s.go=0;shell(`<div class="lk">Chant it</div><p>Row by row, always in the same beat: <b>singular, dual, plural</b>. Out loud works best.</p>${tbl(s.rows,()=>'show','deva')}<p class="row"><button class="pri" data-lab="play">▶ Listen and join in</button><button data-lab="play2">You first</button><button data-lab="next">Continue</button></p><p class="small mut">“You first” hides the table: say each form on the beat, then it appears and is read aloud. Is the last <i>a</i> missing? Choose another voice in <a href="#settings">Settings → Pronunciation</a>.</p>`)}
 async function play(s,me){const k=++tok,T=$('#labbox .ltab');try{speechSynthesis.cancel()}catch(e){}if(!T)return;T.classList.toggle('lhide',!!me);T.querySelectorAll('td').forEach(d=>d.classList.remove('now','seen'));
  for(const r of s.rows){for(let n=0;n<3;n++){if(k!=tok)return;const d=T.querySelector(`[data-c="${r}${n}"]`);if(!d)return;d.classList.add('now');if(me){await wait(1500);if(k!=tok)return;d.classList.add('seen')}await speakOne(dev(w(CE[r][n])));if(k!=tok)return;await wait(120);d.classList.remove('now');d.classList.add('seen')}await wait(300)}
  if(k==tok)T.classList.remove('lhide')}
@@ -4107,7 +4129,7 @@ function route(){const h=(location.hash||'#today').slice(1).toLowerCase();let v=
  if(v=='learn'){const sub=h.split('-')[1],go=()=>renderLearn(sub?CHIDS.find(c=>c.toLowerCase()==sub)||(sub=='0'?'0':null):null);if(!learnBuilt){$('#lnote').innerHTML='<p class="lload mut" role="status"><span class="lspin" aria-hidden="true"></span> Loading the chapters…</p>';setTimeout(go,40)}else go()}
  hideSel();
  if(v=='overview')renderOverview();
- if(v=='comments')renderComments();if(v=='settings')roInfo();
+ if(v=='comments')renderComments();if(v=='settings'){roInfo();voiceUI()}
  if(v=='review'){sess=null;renderReviewHome();if(pendingStart){const n=pendingStart;pendingStart=null;startSess(CHIDS,'nug',n.ids)}}
  if(v=='drill')renderDrill(false);
  if(v=='exam'&&!ex)renderExamHome();
@@ -4122,10 +4144,10 @@ migrate();
 roSeed();
 route();
 if(svOn())setTimeout(svSync,300);
-try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}
+try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>voiceUI()}}catch(e){}
 initSync();
 if(window.claude&&window.claude.use){window.claude.use('tts').then(t=>{ttsNS=t}).catch(()=>{});window.claude.use('downloads').then(d=>{dlNS=d}).catch(()=>{})}
-window.__T={LAB,get S(){return S},startExam,getEx:()=>ex,genIn,EXPLAN,NUGS,DES,GERV,AOR,PFP,NUMFORMS,ppfF,ppfStem,vasWeak,thx,pfF,pfutF,ptcOf,FUT,PASS,PF,IMPV,PRONL,MP_E,AP_E,MI_E,MPOT_E,IA_E,IM_E,gsOf,TERMS,searchTerms,wordInfo,sandhiJoin,exOf,EXS,sCons,sVis,sVow,declX,athF,pronF,impfStem,impfForm,potForm,consForm,CQ,MCB,EXPLAN,searchWords,VERBS7,FORMS8,CAUS,ZG,WORDS1,STRESSW,SAND8,CABS,COMPS,NUGS,nugState,fsrsNext,VERSION,dev,syllables,stressIdx,acmp,norm,same,GEN,TOPICS,CARDS,form,VERBS,sentence,decl,nRetro,idLabel,sent2,TPL2,POOL9,NOUNS,VOC,bagSame};
+window.__T={LAB,vPick,VPREP,speakSa,vBad,get S(){return S},startExam,getEx:()=>ex,genIn,EXPLAN,NUGS,DES,GERV,AOR,PFP,NUMFORMS,ppfF,ppfStem,vasWeak,thx,pfF,pfutF,ptcOf,FUT,PASS,PF,IMPV,PRONL,MP_E,AP_E,MI_E,MPOT_E,IA_E,IM_E,gsOf,TERMS,searchTerms,wordInfo,sandhiJoin,exOf,EXS,sCons,sVis,sVow,declX,athF,pronF,impfStem,impfForm,potForm,consForm,CQ,MCB,EXPLAN,searchWords,VERBS7,FORMS8,CAUS,ZG,WORDS1,STRESSW,SAND8,CABS,COMPS,NUGS,nugState,fsrsNext,VERSION,dev,syllables,stressIdx,acmp,norm,same,GEN,TOPICS,CARDS,form,VERBS,sentence,decl,nRetro,idLabel,sent2,TPL2,POOL9,NOUNS,VOC,bagSame};
 }
 </script>
 <div id="mpop" class="mpop" role="menu" hidden></div>
