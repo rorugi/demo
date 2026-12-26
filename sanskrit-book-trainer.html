@@ -513,6 +513,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.64 Experiments, a-stem: the vocative is in second place (without a number), as in the other tables, and is learned in session 1.
 0.8.63 New tab Experiments. First tool: learn the masculine a-stem (deva-) in five short sessions with a picture for each of the 17 forms, a table that empties, chanting, example sentences and checks after about 1, 3, 7, 16 and 35 days; a note on Today shows when one is due.
 0.8.62 Case diagram: numbers as circled bubbles on the box borders, genitive in one row with ablative and locative.
 0.8.61 Reference → Cases: diagram of how each case relates to the verb, and one sentence with all eight cases (word by word and with sandhi).
@@ -3565,7 +3566,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.63';
+const VERSION='0.8.64';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
@@ -3927,11 +3928,11 @@ function doSearch(q){sqLast=q;if(/^#search/i.test(location.hash)){const nh=q.tri
 
 /* ================= EXPERIMENTS (lab): 1 · masculine a-stem ================= */
 const LAB=(()=>{
-/* rows in the order they are chanted (1–7, then the vocative) */
-const RW=[{c:0,a:'NOM',k:'k'},{c:2,a:'ACC',k:'k'},{c:3,a:'INSTR',k:'o'},{c:4,a:'DAT',k:'o'},{c:5,a:'ABL',k:'o'},{c:6,a:'GEN',k:'g'},{c:7,a:'LOC',k:'o'},{c:1,a:'VOC',k:'n'}];
+/* rows in the order of the book: vocative second, without a number */
+const RW=[{c:0,a:'NOM',k:'k',no:1},{c:1,a:'VOC',k:'n'},{c:2,a:'ACC',k:'k',no:2},{c:3,a:'INSTR',k:'o',no:3},{c:4,a:'DAT',k:'o',no:4},{c:5,a:'ABL',k:'o',no:5},{c:6,a:'GEN',k:'g',no:6},{c:7,a:'LOC',k:'o',no:7}];
 const NU=['singular','dual','plural'],NS=['Singular','Dual','Plural'];
 const E=['aḥ','au','āḥ','am','ān','ena','ābhyām','aiḥ','āya','ebhyaḥ','āt','asya','ayoḥ','ānām','e','eṣu','a'];
-const CE=[[0,1,2],[3,1,4],[5,6,7],[8,6,9],[10,6,9],[11,12,13],[14,12,15],[16,1,2]];
+const CE=[[0,1,2],[16,1,2],[3,1,4],[5,6,7],[8,6,9],[10,6,9],[11,12,13],[14,12,15]];
 const HK=[
 ['🤴💨','The god walks on stage, out of breath: “<b>Hah!</b>”','The ⟨ḥ⟩ is an old ⟨s⟩. Compare Latin <i>lup-us</i>: one doer ends in -s.'],
 ['🤴💥🤴','Two gods bump their heads: “<b>Ow!</b>”','⟨au⟩ sounds like “ow”. One form does three jobs: Nom, Acc and Voc dual.'],
@@ -3950,19 +3951,19 @@ const HK=[
 ['🏠🤴','A voice from <b>inside</b> the god: “<b>Hey</b>, I’m in here!”','⟨a⟩ + ⟨i⟩ melt into ⟨e⟩ (say “ay”). In, on, at.'],
 ['👟🤴🤴🤴','<b>In</b> the gods’ shoes: each god has <b>a shoe</b>.','⟨-eṣu⟩ sounds like “a shoe”. It starts with the ⟨e⟩ of the singular ⟨deve⟩.'],
 ['📣🤴','You shout his name. There is no time for an ending: “<b>Deva!</b>”','The bare stem. Calling someone needs no ending.']];
-const TR=[n=>['the god','the two gods','the gods'][n]+' (subject)',n=>['the god','the two gods','the gods'][n]+' (object)'];
-['with ','for ','from ','of ','in '].forEach(p=>TR.push(n=>p+['the god','the two gods','the gods'][n]));TR.push(n=>['O god!','O you two gods!','O gods!'][n]);
+const GD=n=>['the god','the two gods','the gods'][n];
+const TR=[n=>GD(n)+' (subject)',n=>['O god!','O you two gods!','O gods!'][n],n=>GD(n)+' (object)',...['with ','for ','from ','of ','in '].map(p=>n=>p+GD(n))];
 /* [row,number,sentence,target,translation] */
 const SE=[
 [0,0,'naraḥ khādati','naraḥ','The man eats.'],[0,1,'gajau gacchataḥ','gajau','The two elephants walk.'],[0,2,'putrāḥ khādanti','putrāḥ','The sons eat.'],
-[1,0,'vṛkṣaṃ paśyāmi','vṛkṣaṃ','I see the tree.'],[1,1,'hastau paśyati','hastau','He looks at his two hands.'],[1,2,'aśvān paśyati','aśvān','He sees the horses.'],
-[2,0,'gajena gacchati','gajena','He travels by elephant.'],[2,1,'hastābhyāṃ karoti','hastābhyāṃ','He does it with both hands.'],[2,2,'putraiḥ saha vasati','putraiḥ','She lives with her sons.'],
-[3,0,'putrāya phalaṃ yacchati','putrāya','He gives a fruit to his son.'],[3,1,'putrābhyāṃ phalāni yacchati','putrābhyāṃ','She gives fruits to her two sons.'],[3,2,'narebhyaḥ phalāni yacchati','narebhyaḥ','He gives fruits to the men.'],
-[4,0,'vṛkṣāt patati','vṛkṣāt','It falls from the tree.'],[4,2,'vṛkṣebhyaḥ phalāni patanti','vṛkṣebhyaḥ','Fruits fall from the trees.'],
-[5,0,'narasya putraḥ','narasya','the man’s son'],[5,1,'putrayoḥ pitā','putrayoḥ','the father of the two sons'],[5,2,'gajānāṃ vanam','gajānāṃ','the forest of the elephants'],
-[6,0,'grāme vasati','grāme','He lives in the village.'],[6,1,'hastayoḥ phalāni santi','hastayoḥ','There are fruits in his two hands.'],[6,2,'vṛkṣeṣu phalāni santi','vṛkṣeṣu','There are fruits on the trees.'],
-[7,0,'he putra kutra gacchasi','putra','O son, where are you going?'],[7,1,'he putrau kutra gacchathaḥ','putrau','O you two sons, where are you going?'],[7,2,'he narāḥ kutra gacchatha','narāḥ','O men, where are you going?']];
-const GR=[[0,1],[2,3],[4,5],[6,7]],GN=['The doer and the target','With and for','From and of','In, and calling','The whole table'];
+[2,0,'vṛkṣaṃ paśyāmi','vṛkṣaṃ','I see the tree.'],[2,1,'hastau paśyati','hastau','He looks at his two hands.'],[2,2,'aśvān paśyati','aśvān','He sees the horses.'],
+[3,0,'gajena gacchati','gajena','He travels by elephant.'],[3,1,'hastābhyāṃ karoti','hastābhyāṃ','He does it with both hands.'],[3,2,'putraiḥ saha vasati','putraiḥ','She lives with her sons.'],
+[4,0,'putrāya phalaṃ yacchati','putrāya','He gives a fruit to his son.'],[4,1,'putrābhyāṃ phalāni yacchati','putrābhyāṃ','She gives fruits to her two sons.'],[4,2,'narebhyaḥ phalāni yacchati','narebhyaḥ','He gives fruits to the men.'],
+[5,0,'vṛkṣāt patati','vṛkṣāt','It falls from the tree.'],[5,2,'vṛkṣebhyaḥ phalāni patanti','vṛkṣebhyaḥ','Fruits fall from the trees.'],
+[6,0,'narasya putraḥ','narasya','the man’s son'],[6,1,'putrayoḥ pitā','putrayoḥ','the father of the two sons'],[6,2,'gajānāṃ vanam','gajānāṃ','the forest of the elephants'],
+[7,0,'grāme vasati','grāme','He lives in the village.'],[7,1,'hastayoḥ phalāni santi','hastayoḥ','There are fruits in his two hands.'],[7,2,'vṛkṣeṣu phalāni santi','vṛkṣeṣu','There are fruits on the trees.'],
+[1,0,'he putra kutra gacchasi','putra','O son, where are you going?'],[1,1,'he putrau kutra gacchathaḥ','putrau','O you two sons, where are you going?'],[1,2,'he narāḥ kutra gacchatha','narāḥ','O men, where are you going?']];
+const GR=[[0,1,2],[3,4],[5,6],[7]],GN=['Doer, call and target','With and for','From and of','In, and the full chant','The whole table'];
 const NN=['deva','gaja','bāla','aśva'],NEN={deva:'god',gaja:'elephant','bāla':'child','aśva':'horse'};
 const CD=[1,3,7,16,35],DY=864e5;
 const X=()=>{S.exp=S.exp||{};const x=S.exp.adecl||(S.exp.adecl={t:0});x.f=x.f||{};x.s=x.s||0;x.tests=x.tests||[];x.hist=x.hist||[];return x};
@@ -3976,10 +3977,10 @@ const ia=(f,s)=>`<i class="tr tl">${esc((s||'deva').slice(0,-1))}<b class="end">
 let run=null,peek=false,tok=0;
 const faded=f=>!peek&&!(run&&run.test)&&st(f).c>=4;
 const word=(f,s,full)=>`<span class="dv">${DV(w(f,s))}</span>${full||!faded(f)?ia(f,s):''}`;
-const lab=(r,n)=>`<b class="lc ${RW[r].k}">${r<7?`<span class="lnum">${r+1}</span>`:''}${CASES[RW[r].c]}</b> ${NU[n]}`;
+const lab=(r,n)=>`<b class="lc ${RW[r].k}">${RW[r].no?`<span class="lnum">${RW[r].no}</span>`:''}${CASES[RW[r].c]}</b> ${NU[n]}`;
 function rec(f,ok,slow){const x=X(),o=x.f[f]||(x.f[f]={c:0,w:0,n:0});o.n++;if(ok){if(!slow)o.c++}else{o.c=Math.min(o.c,3)>1?1:0;o.w++}todayLog().d=(todayLog().d||0)+1;keep()}
 /* small map of the table: where am I? */
-const mini=on=>`<div class="lmini" aria-hidden="true">${RW.map((R,r)=>`<span class="lc ${R.k}">${r<7?r+1:'!'}</span>${[0,1,2].map(n=>`<i class="${on.some(c=>c[0]==r&&c[1]==n)?'on '+R.k:''}"></i>`).join('')}`).join('')}</div>`;
+const mini=on=>`<div class="lmini" aria-hidden="true">${RW.map((R,r)=>`<span class="lc ${R.k}">${R.no||'·'}</span>${[0,1,2].map(n=>`<i class="${on.some(c=>c[0]==r&&c[1]==n)?'on '+R.k:''}"></i>`).join('')}`).join('')}</div>`;
 const hook=f=>`<div class="lhk"><div class="lpic" aria-hidden="true">${HK[f][0]}</div><p>${HK[f][1]}</p><p class="small mut">${mark(HK[f][2])}</p></div>`;
 /* ---- audio: one word after the other, with a beat; silent beat if there is no voice ---- */
 function speakOne(t){return new Promise(res=>{const v=hiVoice();let done=false;const fin=()=>{if(!done){done=true;res()}};
@@ -3993,14 +3994,14 @@ function weak(rows,k){const F=uq(rows.flatMap(r=>CE[r]));return F.map(f=>[st(f).
 const ask=(f,rows)=>{const c=cells(f,rows),p=c[Math.floor(Math.random()*c.length)];return {k:'ask',r:p[0],n:p[1],rows}};
 function sents(rows,k){const F=new Set(rows);return shf(SE.map((_,i)=>i).filter(i=>F.has(SE[i][0]))).slice(0,k).map(i=>({k:'sent',i}))}
 function build(g){const q=[];
- if(g<4){const G=GR[g],old=GR.slice(0,g).flat(),all=old.concat(G),seen=new Set(old.flatMap(r=>CE[r])),nw=uq(G.flatMap(r=>CE[r])).filter(f=>!seen.has(f));
+ if(g<4){const G=GR[g],old=GR.slice(0,g).flat(),all=old.concat(G),seen=new Set(old.flatMap(r=>CE[r]).filter(f=>st(f).n)),nw=uq(all.flatMap(r=>CE[r])).filter(f=>!seen.has(f));
   if(old.length)weak(old,5).forEach(f=>q.push(ask(f,old)));
   nw.forEach((f,i)=>{q.push({k:'meet',f,rows:all});if(i==1){q.push(ask(nw[0],all),ask(nw[1],all))}else if(i>1){q.push(ask(f,all),ask(nw[i-2],all))}});
   shf(uq(G.flatMap(r=>CE[r]))).forEach(f=>q.push(ask(f,G)));
   q.push({k:'chant',rows:G},{k:'tap',rows:G,p:.5},{k:'tap',rows:G,p:1});
   sents(G,3).forEach(x=>q.push(x));
   if(g==1||g==2)q.push({k:'tell',rows:g==1?all:G.concat(shf(old).slice(0,2)).sort((a,b)=>a-b),s:'deva'});
-  if(g==3)q.push({k:'chant',rows:all})}
+  if(g==3){sents(old,2).forEach(x=>q.push(x));q.push({k:'tell',rows:G.concat(shf(old).slice(0,3)).sort((a,b)=>a-b),s:'deva'},{k:'chant',rows:all})}}
  else{const A=RW.map((_,i)=>i);weak(A,6).forEach(f=>q.push(ask(f,A)));q.push({k:'chant',rows:A});sents(A,5).forEach(x=>q.push(x));q.push({k:'tell',rows:A,s:'deva',score:1},{k:'tell',rows:shf(A).slice(0,3).sort((a,b)=>a-b),s:'gaja'})}
  return q}
 function start(kind){const x=X();tok++;peek=false;const A=RW.map((_,i)=>i);run={kind,q:[],i:0,ok:0,bad:0,ins:{},t0:Date.now()};
@@ -4037,7 +4038,7 @@ function dChant(s){s.go=0;shell(`<div class="lk">Chant it</div><p>Row by row, al
 async function play(s,me){const k=++tok,T=$('#labbox .ltab');try{speechSynthesis.cancel()}catch(e){}if(!T)return;T.classList.toggle('lhide',!!me);T.querySelectorAll('td').forEach(d=>d.classList.remove('now','seen'));
  for(const r of s.rows){for(let n=0;n<3;n++){if(k!=tok)return;const d=T.querySelector(`[data-c="${r}${n}"]`);if(!d)return;d.classList.add('now');if(me){await wait(1500);if(k!=tok)return;d.classList.add('seen')}await speakOne(dev(w(CE[r][n])));if(k!=tok)return;await wait(120);d.classList.remove('now');d.classList.add('seen')}await wait(300)}
  if(k==tok)T.classList.remove('lhide')}
-function tbl(rows,mode,noun,act){return `<table class="ltab"><thead><tr><th></th>${NS.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="${act&&act[0]==r&&act.length==1?'act':''}"><th class="lc ${RW[r].k}">${r<7?`<span class="lnum">${r+1}</span>`:''}${RW[r].a}</th>${[0,1,2].map(n=>{const m=mode(r,n),f=CE[r][n],a=act&&act[0]==r&&act[1]==n?' act':'';return `<td data-c="${r}${n}" class="${m}${a}">${m=='show'||m=='hit'||m=='bad'?word(f,noun,m!='show'):'<span class="lgap">?</span>'}</td>`}).join('')}</tr>`).join('')}</tbody></table>`}
+function tbl(rows,mode,noun,act){return `<table class="ltab"><thead><tr><th></th>${NS.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="${act&&act[0]==r&&act.length==1?'act':''}"><th class="lc ${RW[r].k}">${RW[r].no?`<span class="lnum">${RW[r].no}</span>`:''}${RW[r].a}</th>${[0,1,2].map(n=>{const m=mode(r,n),f=CE[r][n],a=act&&act[0]==r&&act[1]==n?' act':'';return `<td data-c="${r}${n}" class="${m}${a}">${m=='show'||m=='hit'||m=='bad'?word(f,noun,m!='show'):'<span class="lgap">?</span>'}</td>`}).join('')}</tr>`).join('')}</tbody></table>`}
 /* fill the vanishing table with tiles */
 function dTap(s){if(!s.m){const C=s.rows.flatMap(r=>[0,1,2].map(n=>[r,n]));s.gap=(s.p>=1?C:shf(C).slice(0,Math.round(C.length*s.p))).map(c=>c.join(''));s.gap.sort((a,b)=>s.rows.indexOf(+a[0])*3+ +a[1]-(s.rows.indexOf(+b[0])*3+ +b[1]));s.m={};s.cur=s.gap[0];s.bank=shf(pool(s.rows))}
  const c=s.cur;shell(`<div class="lk">${s.p<1?'Fill the gaps':'Now the whole block'}</div>${tbl(s.rows,(r,n)=>s.m[''+r+n]||(s.gap.includes(''+r+n)?'gap':'show'),'deva',c?[+c[0],+c[1]]:null)}<div class="ltiles" id="ltl">${s.bank.map(g=>`<button data-lt="${g}">${word(g)}</button>`).join('')}</div><div id="lans"></div>`)}
@@ -4068,8 +4069,8 @@ function home(){const x=X(),due=dueNow(),A=RW.map((_,i)=>i);
  const T=x.tests,cmp=T.length?`<h3>Does it work?</h3><p>${T.map((t,i)=>`${i?'Later':'First test'} (${new Date(t.t).toLocaleDateString()}): <b>${t.ok} of ${t.n}</b> in ${Math.round(t.ms/1000)} s`).join('<br>')}</p>${T.length<2?'<p class="small mut">The same test comes back with the 7-day and the 35-day check.</p>':''}`:'';
  $('#labbox').innerHTML=`<div class="card labc"><div class="lk">Experiment 1</div><h2>The masculine a‑stem: ${DT('deva-')}</h2><p>24 cells, but only <b>17 different forms</b>. Five short sessions, each form with its own picture, then the table empties until you can say it from memory.</p><ol class="lsteps">${steps}</ol><p class="row">${main}${x.s?'<button data-lab="weak">Practise weak forms · 2 min</button>':''}</p>${chk}${cmp}</div>
  <div class="card labc"><h3>Your table</h3><p class="small mut">Tap a form to see its picture. The greener, the firmer.</p><div class="lwrap">${heat()}</div><div id="lpeek"></div></div>
- <details class="labd"><summary>Why it works this way</summary><ul><li><b>Small blocks:</b> two cases at a time, never the whole table at once.</li><li><b>Four hooks per form:</b> a picture, a sound, a reason and a fixed place and colour, the same as in the case diagram.</li><li><b>Recall instead of rereading:</b> first tap, then say it without choices. The transliteration disappears once you know a form.</li><li><b>Order 1–7:</b> the traditional chanting order, vocative last. The other tables in this app put the vocative second.</li><li><b>Pauses:</b> checks after about 1, 3, 7, 16 and 35 days. Below 20 of 24, the same check comes back the next day.</li></ul>${x.s||T.length?'<p><button data-lab="reset">Start this experiment over</button></p>':''}</details>`}
-const heat=()=>`<table class="ltab lheat"><thead><tr><th></th>${NS.map(z=>`<th>${z}</th>`).join('')}</tr></thead><tbody>${RW.map((R,r)=>`<tr><th class="lc ${R.k}">${r<7?`<span class="lnum">${r+1}</span>`:''}${R.a}</th>${CE[r].map(f=>`<td><button data-lh="${f}" style="--p:${Math.round(Math.min(1,st(f).c/6)*55)}%"><span class="dv">${DV(w(f))}</span>${ia(f)}</button></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ <details class="labd"><summary>Why it works this way</summary><ul><li><b>Small blocks:</b> two cases at a time, never the whole table at once.</li><li><b>Four hooks per form:</b> a picture, a sound, a reason and a fixed place and colour, the same as in the case diagram.</li><li><b>Recall instead of rereading:</b> first tap, then say it without choices. The transliteration disappears once you know a form.</li><li><b>Order:</b> as in the book and the other tables, with the vocative second. It has no number; the others carry the traditional 1–7.</li><li><b>Pauses:</b> checks after about 1, 3, 7, 16 and 35 days. Below 20 of 24, the same check comes back the next day.</li></ul>${x.s||T.length?'<p><button data-lab="reset">Start this experiment over</button></p>':''}</details>`}
+const heat=()=>`<table class="ltab lheat"><thead><tr><th></th>${NS.map(z=>`<th>${z}</th>`).join('')}</tr></thead><tbody>${RW.map((R,r)=>`<tr><th class="lc ${R.k}">${RW[r].no?`<span class="lnum">${RW[r].no}</span>`:''}${R.a}</th>${CE[r].map(f=>`<td><button data-lh="${f}" style="--p:${Math.round(Math.min(1,st(f).c/6)*55)}%"><span class="dv">${DV(w(f))}</span>${ia(f)}</button></td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const dueNow=()=>{const x=(S.exp||{}).adecl;return !!(x&&x.s>=5&&x.ci<5&&x.due<=Date.now())};
 /* note on the Today page */
 function note(){const x=(S.exp||{}).adecl;if(!x||!x.s)return '';if(dueNow())return `<a class="lnote" href="#lab">🧪 <span><b>a-stem check ${x.ci+1} is due</b><br>Say the table once, about 3 minutes</span> →</a>`;if(x.s<5&&x.last&&sod(x.last)<sod(Date.now()))return `<a class="lnote" href="#lab">🧪 <span><b>a-stem session ${x.s+1}: ${GN[x.s]}</b><br>About 5 minutes</span> →</a>`;return ''}
