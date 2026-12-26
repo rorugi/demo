@@ -194,6 +194,7 @@ ul.al{margin:6px 0 0;padding-left:22px}ul.al li{margin:3px 0}.ca p{margin:0 0 4p
 .lhk{background:var(--sur2);border-radius:12px;padding:12px 14px;margin:12px 0}.lhk p{margin:6px 0 0}.lpic{font-size:40px;line-height:1.25;letter-spacing:2px}
 .ltiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}.ltiles button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:6px 4px;background:var(--bg)}.ltiles .dv{font-size:22px;line-height:1.35}.ltiles .tr{font-size:14px}.ltiles.l2 button{display:block;font-weight:400;text-align:center;font-size:15px}.ltiles.l3{grid-template-columns:repeat(3,1fr)}.ltiles.l3 .dv{font-size:19px}
 .ltiles button.hit,.ltab td.hit{border-color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)}.ltiles button.miss,.ltab td.bad{border-color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}
+.ltiles button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--sur2)}.ltiles button.hit[aria-pressed=true]{border-color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok);background:var(--bg)}.ltiles button.miss[aria-pressed=true]{border-color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad);background:var(--bg)}.ltiles button.also{border:2px dashed var(--ok)}.ltiles button:disabled{opacity:1}.ltiles button.off:disabled{opacity:.45}.ltiles button.best,.ltiles button.best[aria-pressed=true]{background:color-mix(in srgb,var(--ok) 16%,var(--bg))}.lbest{display:block;font-size:12.5px;font-weight:600;color:var(--ok);margin-top:2px}.lse{margin-top:6px}
 .lfull{font-size:19px;margin:12px 0 6px}.lfull .dv{font-size:28px;margin-right:8px}
 .ltab{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;margin:10px 0}.ltab th:first-child{width:74px}.ltab th{font-size:12.5px;text-align:left;border:0;padding:2px;white-space:nowrap}.ltab td{border:1px solid var(--line);border-radius:8px;text-align:center;padding:5px 1px;height:54px;vertical-align:middle}.ltab .dv{display:block;font-size:17px;line-height:1.4}.ltab .tr{font-size:12.5px;display:block;overflow-wrap:normal;letter-spacing:-.01em}.lgap{color:var(--mut);font-size:18px}.ltab td.act{border-color:var(--yel);box-shadow:inset 0 0 0 2px var(--yel)}.ltab tr.act td{border-color:var(--yel)}.ltab td.now{background:color-mix(in srgb,var(--yel) 40%,var(--bg))}.lhide td:not(.seen)>*{visibility:hidden}
 .ljoin td.ljt,.ljoin td.ljm,.ljoin td.ljb{border-color:var(--jn);position:relative}.ljoin td.ljt,.ljoin td.ljm{border-bottom-color:transparent;border-bottom-left-radius:0;border-bottom-right-radius:0}.ljoin td.ljm,.ljoin td.ljb{border-top-color:transparent;border-top-left-radius:0;border-top-right-radius:0}.ljoin td.ljt::after,.ljoin td.ljm::after{content:'';position:absolute;left:-1px;right:-1px;top:calc(100% - 1px);height:6px;border:solid var(--jn);border-width:0 1px;background:var(--bg);z-index:1}.ljoin td.now::after{background:inherit}.ljoin td.ljm>*,.ljoin td.ljb>*{opacity:.72}
@@ -520,6 +521,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.68 Experiments, “In a sentence”: mark one or more cases; every grammatically possible one counts as right, and the one that fits the sentence best is shown. Two example sentences are clearer now.
 0.8.67 Experiments: in the answer, the small map shows identical forms as one joined field; the block of the form you were asked is tinted. The question still shows single fields.
 0.8.66 Declension tables: identical forms in neighbouring cases share one frame. The form is written in every row, the repeats a little paler. Also in the Experiments table, but not while you are being tested. “Any noun” starts with deva again.
 0.8.65 Settings → Pronunciation: choose the voice. Kannada and Telugu voices say the final a that Hindi drops (deva, not “dev”); there is also a Hindi mode with the final a added. Automatic takes the best one on the device.
@@ -3593,7 +3595,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.67';
+const VERSION='0.8.68';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
@@ -3984,11 +3986,11 @@ const TR=[n=>GD(n)+' (subject)',n=>['O god!','O you two gods!','O gods!'][n],n=>
 const SE=[
 [0,0,'naraḥ khādati','naraḥ','The man eats.'],[0,1,'gajau gacchataḥ','gajau','The two elephants walk.'],[0,2,'putrāḥ khādanti','putrāḥ','The sons eat.'],
 [2,0,'vṛkṣaṃ paśyāmi','vṛkṣaṃ','I see the tree.'],[2,1,'hastau paśyati','hastau','He looks at his two hands.'],[2,2,'aśvān paśyati','aśvān','He sees the horses.'],
-[3,0,'gajena gacchati','gajena','He travels by elephant.'],[3,1,'hastābhyāṃ karoti','hastābhyāṃ','He does it with both hands.'],[3,2,'putraiḥ saha vasati','putraiḥ','She lives with her sons.'],
+[3,0,'gajena gacchati','gajena','He travels by elephant.'],[3,1,'hastābhyāṃ phalaṃ khādati','hastābhyāṃ','He eats the fruit with both hands.'],[3,2,'putraiḥ saha vasati','putraiḥ','She lives with her sons.'],
 [4,0,'putrāya phalaṃ yacchati','putrāya','He gives a fruit to his son.'],[4,1,'putrābhyāṃ phalāni yacchati','putrābhyāṃ','She gives fruits to her two sons.'],[4,2,'narebhyaḥ phalāni yacchati','narebhyaḥ','He gives fruits to the men.'],
 [5,0,'vṛkṣāt patati','vṛkṣāt','It falls from the tree.'],[5,2,'vṛkṣebhyaḥ phalāni patanti','vṛkṣebhyaḥ','Fruits fall from the trees.'],
 [6,0,'narasya putraḥ','narasya','the man’s son'],[6,1,'putrayoḥ pitā','putrayoḥ','the father of the two sons'],[6,2,'gajānāṃ vanam','gajānāṃ','the forest of the elephants'],
-[7,0,'grāme vasati','grāme','He lives in the village.'],[7,1,'hastayoḥ phalāni santi','hastayoḥ','There are fruits in his two hands.'],[7,2,'vṛkṣeṣu phalāni santi','vṛkṣeṣu','There are fruits on the trees.'],
+[7,0,'grāme vasati','grāme','He lives in the village.'],[7,1,'hastayoḥ patati','hastayoḥ','It falls into his two hands.'],[7,2,'vṛkṣeṣu phalāni santi','vṛkṣeṣu','There are fruits on the trees.'],
 [1,0,'he putra kutra gacchasi','putra','O son, where are you going?'],[1,1,'he putrau kutra gacchathaḥ','putrau','O you two sons, where are you going?'],[1,2,'he narāḥ kutra gacchatha','narāḥ','O men, where are you going?']];
 const GR=[[0,1,2],[3,4],[5,6],[7]],GN=['Doer, call and target','With and for','From and of','In, and the full chant','The whole table'];
 const NN=['deva','gaja','bāla','aśva'],NEN={deva:'god',gaja:'elephant','bāla':'child','aśva':'horse'};
@@ -4081,11 +4083,20 @@ function dTell(s){if(!s.m){s.m={};s.j=0;s.bad=[]}const r=s.rows[s.j],op=s.open;
 function rowNext(s){const r=s.rows[s.j];[0,1,2].forEach(n=>{const f=CE[r][n],ok=s.m[''+r+n]!='bad';rec(f,ok);ok?run.ok++:(run.bad++,s.bad.push(f))});s.open=0;s.j++;
  if(s.j<s.rows.length)return dTell(s);
  if(s.score)run.score=s.rows.length*3-s.bad.length;const B=uq(s.bad),A=pool()&&RW.map((_,i)=>i),add=B.flatMap(f=>[{k:'meet',f,rows:A}]).concat(shf(B).map(f=>ask(f,A)));run.q.splice(run.i+1,0,...add);next()}
-function dSent(s){const [r,n,t,g,en]=SE[s.i];s.f=CE[r][n];const oth=cells(s.f).filter(c=>c[0]!=r||c[1]!=n),o=[[r,n]];shf(oth).slice(0,1).forEach(c=>o.push(c));const P=shf(run.g<4?GR.slice(0,run.g+1).flat():RW.map((_,i)=>i)).flatMap(q=>shf([0,1,2]).slice(0,1).map(m=>[q,m]));for(const c of P.concat([[0,0],[1,2],[3,0],[2,0]])){if(o.length>=4)break;if(!o.some(z=>z[0]==c[0]&&z[1]==c[1]))o.push(c)}s.o=shf(o);
+const same2=(a,b)=>a[0]==b[0]&&a[1]==b[1];
+function dSent(s){const [r,n,t,g]=SE[s.i],f=s.f=CE[r][n];s.c=cells(f);s.pick=new Set();
+ /* always six choices, so that their number does not tell how many are right */
+ const rows=run.g<4?GR.slice(0,run.g+1).flat():RW.map((_,i)=>i),Q=rows.flatMap(q=>[0,1,2].map(m=>[q,m])).concat([[0,0],[1,2],[3,0],[2,0],[2,2]]).filter(c=>CE[c[0]][c[1]]!=f),o=s.c.slice();
+ for(const c of shf(Q.filter(c=>c[0]==r)).slice(0,1).concat(shf(Q))){if(o.length>=6)break;if(!o.some(z=>same2(z,c)))o.push(c)}s.o=o.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
  const hl=t.split(' ').map(x=>x==g?`<mark class="lmk">${D(x)}</mark>`:D(x)).join(' '),hi=t.split(' ').map(x=>x==g?`<b>${esc(x)}</b>`:esc(x)).join(' ');
- shell(`<div class="lk">In a sentence</div><p class="lsent">${hl}</p><p class="lia"><i class="tr">${hi}</i></p><p>What is the marked word here?</p><div class="ltiles l2" id="ltl">${s.o.map((c,i)=>`<button data-ls="${i}">${lab(c[0],c[1])}</button>`).join('')}</div><div id="lans"></div>`)}
-function tapSent(s,i,b){if(s.done)return;s.done=1;const [r,n,t,g,en]=SE[s.i],c=s.o[i],ok=c[0]==r&&c[1]==n;rec(s.f,ok,Date.now()-s.t>15000);ok?run.ok++:run.bad++;b.classList.add(ok?'hit':'miss');if(!ok){const j=s.o.findIndex(c=>c[0]==r&&c[1]==n);document.querySelector(`[data-ls="${j}"]`).classList.add('hit')}
- const same=cells(s.f).some(z=>z[0]==c[0]&&z[1]==c[1])&&!ok;$('#lans').innerHTML=`<p class="lfull">“${en}”</p>${same?'<p class="small">The form fits both, but the sentence decides.</p>':''}${ok?'':hook(s.f)}<p class="row"><button class="say" data-say="${esc(dev(t))}">▶ listen</button><button class="pri" data-lab="next">Next</button></p>`}
+ shell(`<div class="lk">In a sentence</div><p class="lsent">${hl}</p><p class="lia"><i class="tr">${hi}</i></p><p>Which cases <b>can</b> the marked form be? Mark one or more.</p><div class="ltiles l2" id="ltl">${s.o.map((c,i)=>`<button data-ls="${i}" aria-pressed="false">${lab(c[0],c[1])}</button>`).join('')}</div><div id="lans"><p class="row"><button class="pri" data-lab="scheck" disabled>Check</button></p></div>`)}
+function tapSent(s,i,b){if(s.done)return;const on=!s.pick.has(i);on?s.pick.add(i):s.pick.delete(i);b.setAttribute('aria-pressed',on);$('[data-lab=scheck]').disabled=!s.pick.size}
+/* every case with this form counts as right; the one the sentence needs is only shown */
+function sentCheck(s){if(s.done||!s.pick.size)return;s.done=1;const [r,n,t,g,en]=SE[s.i],R=s.o.map(c=>s.c.some(z=>same2(z,c))),B=[r,n],oth=s.c.filter(c=>!same2(c,B));s.ok=!R.some((x,i)=>!x&&s.pick.has(i));rec(s.f,s.ok,Date.now()-s.t>25000);s.ok?run.ok++:run.bad++;
+ document.querySelectorAll('#ltl [data-ls]').forEach((b,i)=>{b.disabled=true;const p=s.pick.has(i);if(R[i]){b.classList.add(p?'hit':'also');if(oth.length&&same2(s.o[i],B)){b.classList.add('best');b.insertAdjacentHTML('beforeend','<span class="lbest">★ best fit here</span>')}}else b.classList.add(p?'miss':'off')});
+ const all=R.every((x,i)=>!x||s.pick.has(i));
+ $('#lans').innerHTML=`<div class="lrow lse"><div class="lmain"><p class="lfull">“${en}”</p>${oth.length?`<p class="small">${s.ok?(all?`Right, ${s.c.length>2?'all three':'both'}. `:'Right. The dashed one'+(R.filter((x,i)=>x&&!s.pick.has(i)).length>1?'s are':' is')+' possible too. '):'The green ones are possible. '}In this sentence, ${lab(r,n)} makes the most sense.</p>`:''}</div>${miniJ([B])}</div>${s.ok?'':hook(s.f)}<p class="row"><button class="say" data-say="${esc(dev(t))}">▶ listen</button><button class="pri" data-lab="next">Next</button></p>`;
+ const e=$('#lans [data-lab=next]');if(e)e.scrollIntoView({block:'nearest',behavior:'smooth'})}
 /* one-minute test */
 function dTest(s){run.test=1;if(!s.C){s.C=shf(E.map((_,i)=>i)).slice(0,8).map(f=>{const c=cells(f);return c[Math.floor(Math.random()*c.length)]});s.j=0;s.ok=0;s.t0=0}
  if(!s.t0){shell(`<div class="lk">One-minute test</div><h2>${X().tests.length?'How much is still there?':'What do you know already?'}</h2><p>Eight questions, all 17 forms to choose from. ${X().tests.length?'The result is compared with your first test.':'It is fine to know nothing. The same test comes back later and shows what this method achieved.'}</p><p class="row"><button class="pri" data-lab="tgo">Start the test</button><button data-lab="tskip">Skip</button></p>`,{noia:1});return}
@@ -4108,7 +4119,7 @@ function note(){const x=(S.exp||{}).adecl;if(!x||!x.s)return '';if(dueNow())retu
 document.addEventListener('click',e=>{const B=e.target.closest('#labbox [data-lab],#labbox [data-lt],#labbox [data-ls],#labbox [data-lh],#labbox td[data-c]');if(!B)return;const s=run&&run.q[run.i],d=B.dataset;
  if(d.lh!=null){const f=+d.lh;$('#lpeek').innerHTML=`<p class="lfull">${word(f,0,1)} <button class="say" data-say="${esc(dev(w(f)))}">▶ listen</button></p><p>${cells(f).map(([r,n])=>lab(r,n)).join('<br>')}</p>${hook(f)}`;return}
  if(d.lt!=null){const g=+d.lt;if(s.k=='ask')tapAsk(s,g,B);else if(s.k=='tap')tapTap(s,g,B);else if(s.k=='test')tapTest(s,g);return}
- if(d.ls!=null)return tapSent(s,+d.ls,B);
+ if(d.ls!=null)return tapSent(s,+d.ls,B);if(d.lab=='scheck')return sentCheck(s);
  if(d.c!=null){if(!s)return;const c=d.c;if(s.k=='tap'&&s.gap.includes(c)&&!s.m[c]){s.cur=c;dTap(s)}if(s.k=='tell'&&s.open&&+c[0]==s.rows[s.j]){s.m[c]=s.m[c]=='bad'?'hit':'bad';dTell(s)}return}
  const a=d.lab;
  if(a=='learn'||a=='weak'||a=='check')return start(a);
