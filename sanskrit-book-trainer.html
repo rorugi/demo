@@ -532,6 +532,7 @@ span.dv{font-size:1.4em;line-height:1}
  <h3>Changes</h3>
  <ul class="small"><li><b>0.8</b> Reading chapters: fourteen short verses and Yogasūtra book 1, with the sandhi undone and every compound split.</li><li><b>0.7</b> New name, orange light design, case tables laid out as in the book, comparison tables on cards.</li><li><b>0.6</b> All 40 chapters, statistics with learning time, steadier review sessions and mock exams.</li><li><b>0.5</b> Chapters 21–30, word origins, Settings page.</li><li><b>0.4</b> Example sentences, stem types, grammar terms in search.</li><li><b>0.3</b> Chapters 11–20 and the Top 100 extra words.</li><li><b>0.2</b> Search, light/dark mode, app install, own-server sync.</li><li><b>0.1</b> First version: FSRS-5 reviews, mock exams, Overview.</li></ul>
 <!-- FULL CHANGELOG (internal, not shown; add every version here, newest first)
+0.8.74 Ruki experiment: clearer wording on two cards (the snake s gets the fright and changes, not the cat).
 0.8.73 Case colours: ablative and locative are light blue now, so they differ from instrumental and dative (experiment and case diagram).
 0.8.72 Chapter 7: translations for all -aya- verbs on the causative and Class X cards and in the verb class table.
 0.8.71 Chapter 7 card “Which roots are cited in guṇa, and why?”: explains with a table what “the a goes after the vowel” means (uc → vac).
@@ -3611,7 +3612,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#svdlg').hidden)
 svRefreshUI();
 
 /* ================= VERSION / ABOUT ================= */
-const VERSION='0.8.73';
+const VERSION='0.8.74';
 $('#ver').textContent=VERSION;
 /* --- installable app + update check --- */
 {let inst=null;const ib=$('#instbtn');
@@ -4169,10 +4170,10 @@ const RK={id:'ruki',no:2,tab:'ruki: s → ṣ',name:'ruki rule',ref:'sandhi/spru
  title:'The ruki rule: s → ṣ',intro:'Six small rules, one story with a cat and a snake. Four short sessions, then you decide without thinking: <b>s</b>, <b>ṣ</b> or <b>ḥ</b>?',
  ask:'Does the marked s change?',lk:'s, ṣ or ḥ?',
  P:[
- {e:'🐈🐍',t:'Ruki frightens the snake',q:'When does s become ṣ?',a:'Directly after ⟨r⟩, ⟨u⟩, ⟨k⟩, ⟨i⟩: the letters of <b>ruki</b>.',h:'<b>Ruki</b> is a cat. When she sits right in front of the snake <b>s</b>, it gets a fright and curls up: <b>ṣ</b>.',w:'The dot under the ṣ is her paw print. Her name is the list: r, u, k, i. After these sounds the tongue is drawn back, and the s is said there too.'},
+ {e:'🐈🐍',t:'Ruki frightens the snake',q:'When does s become ṣ?',a:'Directly after ⟨r⟩, ⟨u⟩, ⟨k⟩, ⟨i⟩: the letters of <b>ruki</b>.',h:'<b>Ruki</b> is a cat, and <b>s</b> is a snake. When Ruki sits right in front of the snake, <b>the snake</b> gets a fright and curls up: <b>s → ṣ</b>.',w:'The dot under the ṣ is Ruki’s paw print. Her name is the list: r, u, k, i. After these sounds the tongue is drawn back, and the s is said there too.'},
  {e:'🐈🐈🐈',t:'Ruki’s family',q:'Who else belongs to the family?',a:'⟨ī⟩, ⟨ū⟩, ⟨ṛ⟩, ⟨e⟩, ⟨ai⟩, ⟨o⟩, ⟨au⟩: every vowel except a, ā.',h:'Ruki brings her family: every vowel with an <b>i</b>, <b>u</b> or <b>r</b> inside.',w:'⟨ī⟩, ⟨ū⟩, ⟨ṛ⟩ are close relatives. And ⟨e⟩ is a + i, ⟨o⟩ is a + u, so i and u also hide in ⟨e⟩, ⟨ai⟩, ⟨o⟩, ⟨au⟩.'},
  {e:'🐍💤',t:'No Ruki, no fright',q:'After a, ā, t, p …?',a:'The s stays: ⟨senāsu⟩, ⟨marutsu⟩.',h:'No Ruki anywhere. The snake stretches out and says “<b>Aaah</b>”.',w:'After ⟨a⟩ and ⟨ā⟩ the s stays. After t, p and the other consonants too: only k and r belong to Ruki.'},
- {e:'🐈🪟🐍',t:'Ruki behind glass',q:'ṃ or ḥ in between?',a:'Look through it, at the vowel before: ⟨haviḥṣu⟩, but ⟨manaḥsu⟩.',h:'<b>ṃ</b> and <b>ḥ</b> are only a window. The snake sees who sits behind it.',w:'Is it i, u or their family, the s still becomes ṣ: ⟨haviḥṣu⟩. Is it a or ā, nothing happens: ⟨manaḥsu⟩.'},
+ {e:'🐈🪟🐍',t:'Ruki behind glass',q:'ṃ or ḥ in between?',a:'Look through it, at the vowel before: ⟨haviḥṣu⟩, but ⟨manaḥsu⟩.',h:'<b>ṃ</b> and <b>ḥ</b> are only a window. The snake looks through and sees who sits behind the window.',w:'If it is i, u or their family, the s still becomes ṣ: ⟨haviḥṣu⟩. If it is a or ā, nothing happens: ⟨manaḥsu⟩.'},
  {e:'🐍🚪💨',t:'Out of the door',q:'At the end of the word?',a:'Never ṣ. The s becomes ⟨ḥ⟩: ⟨agniḥ⟩.',h:'At the <b>end of the word</b> the snake slips out of the door. Only its breath is left: <b>ḥ</b>.',w:'Check the end first. It does not matter which vowel stands before: ⟨agniḥ⟩, ⟨devaḥ⟩.'},
  {e:'🐈🐍🐕',t:'The dog behind the snake',q:'r right after the s?',a:'The s stays: ⟨tisraḥ⟩.',h:'Right behind the snake a dog growls <b>rrr</b>. Ruki does not dare, and the s stays.',w:'Only an r <b>directly</b> after the s protects it: ⟨tisraḥ⟩ “three” (feminine).'}],
  SES:[['Cat and snake',[0,2]],['Ruki’s family',[1]],['Window and door',[3,4]],['The dog, and the whole rule',[5]]],
