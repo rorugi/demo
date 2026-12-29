@@ -36,8 +36,8 @@ self.addEventListener('fetch', e => {
     })());
     return;
   }
-  // Das 3D-Zimmer ist groß und kommt erst bei Bedarf. ?v= ändert sich mit dem Inhalt, die alte Fassung fliegt dann raus.
-  if (/\/hindi-trainer-raum\.js$/.test(url.pathname)) {
+  // 3D-Bilder und Aufnahmen sind groß und kommen erst bei Bedarf. ?v= ändert sich mit dem Inhalt, die alte Fassung fliegt dann raus.
+  if (/\/hindi-trainer-(raum\.js|ton\/[\w-]+\.mp3)$/.test(url.pathname)) {
     e.respondWith((async () => {
       const cache = await caches.open(CACHE), hit = await cache.match(req.url);
       if (hit) return hit;
