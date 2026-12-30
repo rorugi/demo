@@ -1,0 +1,33 @@
+{
+  "id": "./quechua-trainer.html",
+  "name": "Quechua",
+  "short_name": "Quechua",
+  "description": "Quechua lernen von null bis A1: Wörter, Sätze, Endungen und Gespräche, mit Wiederholung nach FSRS.",
+  "lang": "de",
+  "start_url": "./quechua-trainer.html",
+  "scope": "./quechua-trainer",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f5fa",
+  "theme_color": "#2b2f8f",
+  "icons": [
+    {
+      "src": "quechua-trainer-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "quechua-trainer-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "quechua-trainer-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
