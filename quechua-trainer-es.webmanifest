@@ -1,0 +1,33 @@
+{
+  "id": "./quechua-trainer.html",
+  "name": "Quechua",
+  "short_name": "Quechua",
+  "description": "Aprende quechua de cero a A1: palabras, frases, sufijos y conversaciones, con repaso FSRS.",
+  "lang": "es",
+  "start_url": "./quechua-trainer-es.html",
+  "scope": "./quechua-trainer",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f5fa",
+  "theme_color": "#2b2f8f",
+  "icons": [
+    {
+      "src": "quechua-trainer-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "quechua-trainer-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "quechua-trainer-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
