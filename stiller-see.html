@@ -335,8 +335,8 @@ const groundY=(x,z,m=map)=>{let h=(fbm(x*.11+m.s,z*.11)-.5)*.9*(m.hill??1);if(m.
 const WY=-.3;const MOND={value:new V3(0,0,0)},UST={value:.3};
 const waterM=new T.ShaderMaterial({transparent:true,uniforms:{...SH,uS:UST,uMo:MOND,uH:{value:null},uWH:{value:new V2(1,1)},uY:{value:WY},a:{value:new C('#2f7f95')},b:{value:new C('#8fd0cf')},uL:{value:1},uFl:{value:0}},
  vertexShader:'varying vec3 w;uniform float uT,uFl;void main(){w=(modelMatrix*vec4(position,1.)).xyz;w.y+=uFl*(sin(w.x*.35+uT*1.3)*.22+sin(w.z*.28-uT)*.2);gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
- fragmentShader:`precision highp float;varying vec3 w;uniform sampler2D uH;uniform vec2 uWH;uniform float uT,uL,uFl,uS;uniform vec3 a,b,uMo;
- float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ fragmentShader:`precision highp float;precision highp int;varying vec3 w;uniform sampler2D uH;uniform vec2 uWH;uniform float uT,uL,uFl,uS;uniform vec3 a,b,uMo;
+ float h(vec2 p){uvec2 q=uvec2(ivec2(floor(p+.5)))*uvec2(1597334677u,3812015801u);uint m=(q.x^q.y)*1597334677u;m^=m>>15;m*=2246822519u;return float(m>>8)/16777216.;}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
  void main(){vec2 p=w.xz;float gr=texture2D(uH,clamp(p/uWH,0.,1.)).r*8.-4.;float d=w.y-gr;
   // Korbmuster aus geschwungenen Linien, wie Wasser in alten Miniaturen
   vec2 q=p*1.15+vec2(uT*.1,uT*.06)+n(p*.7+uT*.12)*(.25+1.9*uS);float c=step(.5,fract(q.x*.25+floor(q.y*.5)*.5));float l=abs(fract((c>.5?q.x+sin(q.y*3.)*.12:q.y+sin(q.x*3.)*.12)*2.)-.5);
@@ -439,7 +439,7 @@ const icon=id=>shoot('i'+id,()=>{const o=itemObj(id);o.rotation.y=.6;return o},6
 // ---------- Schleife, Kamera, Eingabe ----------
 // Flammen in drei flachen Toenen
 const flameO=new T.Mesh(new T.PlaneGeometry(1,1).translate(0,.5,0),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{...SH,k:{value:1}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`precision highp float;varying vec2 v;uniform float uT,k;float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ fragmentShader:`precision highp float;precision highp int;varying vec2 v;uniform float uT,k;float h(vec2 p){uvec2 q=uvec2(ivec2(floor(p+.5)))*uvec2(1597334677u,3812015801u);uint m=(q.x^q.y)*1597334677u;m^=m>>15;m*=2246822519u;return float(m>>8)/16777216.;}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
  void main(){vec2 p=vec2((v.x-.5)*2.,v.y);float s=n(vec2(p.x*2.6,p.y*2.6-uT*2.2))*.6+n(vec2(p.x*5.5+3.,p.y*5.-uT*3.6))*.4;float w=(1.-p.y)*(.62+.5*s)*smoothstep(-.02,.16,p.y+.06);float d=w-abs(p.x+(n(vec2(uT*1.4,p.y*2.))-.5)*.5*p.y)-p.y*.16;if(d<0.)discard;vec3 c=d>.3?vec3(1.9,1.5,.62):d>.14?vec3(1.7,.72,.12):vec3(.95,.18,.04);gl_FragColor=vec4(c,1.);}`}));flameO.visible=false;scene.add(flameO);
 const P={id:'P',x:0,z:0,sp:4.3};const cam0={x:0,z:0,y:0,zoom:1,tz:1,f:null};let time=0,busy=0,mode='title',pend=null,trail=[];const CD=new V3(1,1.02,1).normalize();
 let scl=Math.min(devicePixelRatio||1,innerWidth<800?2:1.5),ft=16,fc=0,last=0,VW=innerWidth,VH=innerHeight;
