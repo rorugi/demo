@@ -46,6 +46,18 @@ p{margin:0;color:var(--muted);max-width:60ch}
 .card h2{margin:0 0 4px;font-size:19px;font-weight:600}
 .card p{font-size:15px}
 .go{display:inline-block;margin-top:8px;color:var(--accent);font-weight:600;font-size:14px}
+/* Suche: bleibt beim Scrollen oben stehen */
+.suche{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;margin:-10px 0}
+.feld{position:relative}
+.feld input{width:100%;min-height:50px;padding:10px 52px 10px 46px;font:inherit;font-size:17px;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:12px;-webkit-appearance:none;appearance:none}
+.feld input::placeholder{color:var(--muted);opacity:1}
+.feld input::-webkit-search-cancel-button{display:none}
+.feld input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.feld svg{position:absolute;left:15px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--muted);pointer-events:none}
+.feld button{position:absolute;right:3px;top:50%;width:44px;height:44px;margin-top:-22px;border:0;border-radius:10px;background:none;color:var(--muted);font:inherit;font-size:22px;line-height:1;cursor:pointer}
+.feld button:focus-visible{outline:2px solid var(--accent)}
+#stand{font-size:14px;margin:0}#stand:not(:empty){margin-top:8px}
+[hidden]{display:none!important}
 @media (max-width:420px){.card{grid-template-columns:1fr}.thumb{width:100%;height:120px}}
 </style>
 </head>
@@ -55,6 +67,15 @@ p{margin:0;color:var(--muted);max-width:60ch}
     <h1>Demos</h1>
     <p>Kleine Experimente im Browser.</p>
   </header>
+
+  <form class="suche" role="search" id="suche" hidden>
+    <div class="feld">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input type="search" id="q" placeholder="App suchen" aria-label="App suchen" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      <button type="button" id="leer" aria-label="Suche leeren" hidden>×</button>
+    </div>
+    <p id="stand" role="status"></p>
+  </form>
 
   <a class="card" href="devanagari-writing.html">
     <div class="thumb sa" aria-hidden="true">क्ष</div>
@@ -265,5 +286,77 @@ p{margin:0;color:var(--muted);max-width:60ch}
     </div>
   </a>
 </main>
+<script>
+// Suche: blendet nur passende Karten ein. Sonderzeichen sind egal (aksara findet Akṣara, goetter findet Götter).
+(() => {
+  // Zusätzliche Suchwörter, die nicht auf der Karte stehen (deutsch und englisch)
+  const MEHR = {
+    'devanagari-writing': 'schreiben schrift strichfolge hindi sanskrit',
+    'devanagari-stroke-order': 'schreiben schrift strichfolge buchstaben alphabet hindi sanskrit',
+    'devanagari-writer': 'schreiben tippen tastatur umschrift transliteration',
+    'devanagari-ligatures': 'ligaturen konsonanten verbindungen schrift',
+    'devanagari-print-charts': 'drucken tabelle pdf schrift alphabet',
+    'font-style-explorer': 'schriftart schriften typografie',
+    'aksharaloka': 'game akshara vokabeln',
+    'glut-von-naimisha': 'game sanskrit mythology adventure götter shiva vishnu brahma 3d mahabharata',
+    'read-aloud': 'sprachausgabe tts stimme hören',
+    'hindi-trainer': 'sprache vokabeln language indien',
+    'quechua-trainer': 'sprache vokabeln language anden bolivia',
+    'urlaubssprache-vi': 'vietnam vietnamese sprache language reise',
+    'colombian-spanish': 'spanisch kolumbien colombia sprache dialekt',
+    'spanishverbs': 'spanish verbs konjugation grammatik sprache',
+    'spanische-regeln': 'spanish grammar grammatik sprache',
+    'sanskrit-reader': 'lesen text',
+    'sanskrit-sandhi': 'grammatik lautregeln',
+    'sanskrit-book-trainer': 'lernen grammatik vokabeln lehrbuch',
+    'veden-epen': 'mahabharata ramayana bhagavadgita indologie',
+    'indische-goetter': 'mythologie gods shiva vishnu hinduismus',
+    'indologie-pruefungsvorbereitung': 'quiz studium universität lernen',
+    '10-finger-system': 'tippen tastatur schreiben typing',
+    'ki-bildatlas': 'ai bilder kunst werbung',
+    'typewriter': 'typewriter schreiben text',
+    'ux-that-converts': 'design webdesign buch',
+    'notes': 'notizen zeichnen pdf stift handschrift'
+  };
+  const glatt = t => t.toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  // Umlaute zusätzlich als ae, oe, ue; ś und ṣ zusätzlich als sh
+  const index = t => {
+    const k = t.toLowerCase().normalize('NFC');
+    return [glatt(k), glatt(k.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')), glatt(k.replace(/[śṣ]/g, 'sh').replace(/ṛ/g, 'ri'))].join(' ');
+  };
+  const $ = id => document.getElementById(id), q = $('q');
+  const karten = [...document.querySelectorAll('a.card')].map(el => {
+    const name = el.getAttribute('href').replace(/\.html.*$/, '');
+    return { el, text: index(el.textContent + ' ' + name + ' ' + (MEHR[name] || '')) };
+  });
+  const treffer = () => karten.filter(k => !k.el.hidden);
+  function filtern() {
+    const worte = glatt(q.value).split(/\s+/).filter(Boolean);
+    for (const k of karten) k.el.hidden = !worte.every(w => k.text.includes(w));
+    const n = treffer().length;
+    $('leer').hidden = !q.value;
+    $('stand').textContent = !worte.length ? '' : n ? (n === 1 ? '1 App gefunden' : n + ' Apps gefunden') : 'Keine App gefunden. Versuch es mit einem kürzeren Wort.';
+  }
+  const leeren = () => { q.value = ''; try { history.replaceState(null, ''); } catch (e) {} filtern(); };
+  q.addEventListener('input', () => {
+    filtern();
+    try { history.replaceState({ q: q.value }, ''); } catch (e) {}
+    // Weiter unten getippt: zum ersten Treffer, das Feld bleibt oben stehen
+    const oben = document.querySelector('header').getBoundingClientRect().bottom + scrollY;
+    if (scrollY > oben) scrollTo(0, oben);
+  });
+  q.addEventListener('keydown', e => { if (e.key === 'Escape') leeren(); });
+  $('leer').addEventListener('click', () => { leeren(); q.focus(); });
+  // Eingabetaste öffnet den ersten Treffer
+  $('suche').addEventListener('submit', e => { e.preventDefault(); const t = treffer(); if (q.value.trim() && t.length) t[0].el.click(); });
+  // Taste / springt ins Suchfeld
+  addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q && !e.ctrlKey && !e.metaKey) { e.preventDefault(); q.focus(); } });
+  // Nach „Zurück“ gilt die letzte Suche weiter
+  q.value = history.state?.q || '';
+  addEventListener('pageshow', filtern);
+  $('suche').hidden = false;
+  filtern();
+})();
+</script>
 </body>
 </html>
