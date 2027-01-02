@@ -137,10 +137,12 @@ body:not(.title) #menu{opacity:0;visibility:hidden;transition:opacity .7s,visibi
 <main id="menu"><h1>Die Glut von Naimisha</h1><p id="load">Ein Abenteuer in den Geschichten des alten Indien. Der Erzähler verliert seine Worte, und nur du kannst sie zurückholen.</p><div id="mb"></div></main>
 <script type="module">
 const $=i=>document.getElementById(i);
+// Startfehler sichtbar machen: der dunkle Vorhang liegt sonst darueber
+const fehler=t=>{document.body.classList.add('title');$('veil').style.opacity=0;$('stage').style.background='#3a2418';$('load').textContent=t};
 let T;
 for(const u of ['https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js','https://unpkg.com/three@0.180.0/build/three.module.min.js'])
   try{T=await import(u);break}catch(e){}
-if(!T){$('load').textContent='Die 3D-Bibliothek konnte nicht geladen werden. Bitte prüfe die Verbindung und lade die Seite neu.';throw Error('three')}
+if(!T){fehler('Die 3D-Bibliothek konnte nicht geladen werden. Bitte prüfe die Verbindung und lade die Seite neu.');throw Error('three')}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const {Vector2:V2,Vector3:V3,Color:C,Matrix4:M4}=T;
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sst=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
@@ -149,7 +151,7 @@ const hash=(i,j)=>{const s=Math.sin(i*127.1+j*311.7)*43758.5453;return s-Math.fl
 const vn=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);let f=x-i,g=y-j;f=f*f*(3-2*f);g=g*g*(3-2*g);return lerp(lerp(hash(i,j),hash(i+1,j),f),lerp(hash(i,j+1),hash(i+1,j+1),f),g)};
 const fbm=(x,y)=>vn(x,y)*.55+vn(x*2.1+7,y*2.1+3)*.28+vn(x*4.3+1,y*4.3+9)*.17;
 let renderer;
-try{renderer=new T.WebGLRenderer({antialias:false,powerPreference:'high-performance'})}catch(e){$('load').textContent='Dieses Gerät stellt kein WebGL 2 bereit, deshalb kann das Spiel hier nicht laufen.';throw e}
+try{renderer=new T.WebGLRenderer({antialias:false,powerPreference:'high-performance'})}catch(e){fehler('Dieses Gerät stellt kein WebGL 2 bereit, deshalb kann das Spiel hier nicht laufen.');throw e}
 $('stage').append(renderer.domElement);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.autoClear=false;
 const scene=new T.Scene(),cam=new T.OrthographicCamera(-8,8,8,-8,-80,160);
